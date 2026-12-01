@@ -1,0 +1,282 @@
+diff --git a/src/rpd3d/convex_cell.cu b/src/rpd3d/convex_cell.cu
+index a075dc6..39510e6 100644
+--- a/src/rpd3d/convex_cell.cu
++++ b/src/rpd3d/convex_cell.cu
+@@ -110,109 +110,89 @@ __device__ ConvexCell::ConvexCell(const VoronoiCell& vc, Status* p_status) {
+   *status = vc.status;
+ }
+ 
+-// ###################  Classes   ######################
+-// ninwang: load #adjacent cells for cell's vertices and edges,
+-//          each cell is suppose to be a tet
+-__device__ ConvexCell::ConvexCell(
+-    const int p_seed, const float* p_pts, const size_t pitch,
+-    const float* p_weights, const uint* p_flags, Status* p_status,
+-    const int tid, const float* vert /*tet vertices*/, const int n_vert,
+-    const size_t vert_pitch, const int* idx /*tet indices*/,
+-    const size_t idx_pitch, const int* v_adjs, const int* e_adjs,
+-    const int* f_adjs, const int* f_ids)
+-    : pts_pitch(pitch), pts(p_pts), pts_weights(p_weights) {
+-  first_boundary_ = END_OF_LIST;
+-  FOR(i, _MAX_P_) boundary_next(i) = END_OF_LIST;
+-  voro_id = p_seed;
+-  if (pts_pitch)
+-    voro_seed = {pts[voro_id], pts[voro_id + pts_pitch],
+-                 pts[voro_id + (pts_pitch << 1)], 1};
+-  else
+-    voro_seed = {pts[3 * voro_id], pts[3 * voro_id + 1], pts[3 * voro_id + 2],
+-                 1};
+-  voro_seed.w = p_weights[voro_id];  // sq_radius
+-  voro_flag = p_flags[voro_id];
+-  tet_id = tid;
+-  status = p_status;
+-  *status = success;
+-
+-  // load dual vertices
+-  FOR(i, 4) {  // tet vertices
+-    float3 vertices[3];
+-    FOR(j, 3) {
+-      vertices[j] = {
+-          vert[idx[tid + (tet_faces_lvid[i][j] * idx_pitch)]],
+-          vert[idx[tid + (tet_faces_lvid[i][j] * idx_pitch)] + vert_pitch],
+-          vert[idx[tid + (tet_faces_lvid[i][j] * idx_pitch)] +
+-               (vert_pitch << 1)]};
+-    }
+-    // some tet faces are on boundary so only #adj=1
+-    // store another array f_adj.size() = idx.size() -> 4 faces/vertices per tet
+-    // matching tet_faces_lvid, for storing #adj for each face
+-    //
+-    // For face's unique id inherit from tet (and sf_mesh), we store {id, -1}.
+-    // For halfplane/clippping plane, we store {seed_id_min, seed_id_max}
+-    clip(i) = make_float7(tri2plane(vertices), f_adjs[tid * 4 + i],
+-                          f_ids[tid * 4 + i], UNK_FACE_ID);
+-    // int vids[3];
+-    // FOR(j, 3) { vids[j] = idx[tid + (tet_faces_lvid[i][j] * idx_pitch)]; }
+-    // if (voro_id == 1 && tet_id == 2849)
+-    //   printf(
+-    //       "after creation, clip %d, fid: %d, vids: (%d, %d, %d), #adj: %f, "
+-    //       "(%f, %f, %f, %f) \n",
+-    //       i, tid * 4 + i, vids[0], vids[1], vids[2], clip(i).h, clip(i).x,
+-    //       clip(i).y, clip(i).z, clip(i).w);
++// The weighted-cell predicate uses seed-local double planes. The exported
++// float planes retain the upstream representation used by other stages.
++struct TetInput {
++  const float* points;
++  size_t point_pitch;
++  const int* indices;
++  size_t tet_pitch;
++  int tet;
++  __device__ int vertex(int corner) const { return indices[tet + corner*tet_pitch]; }
++  __device__ float3 point(int corner) const {
++    int i = vertex(corner);
++    return {points[i], points[i+point_pitch], points[i+2*point_pitch]};
+   }
+-  nb_p = 4;
++};
+ 
+-  // load dual triangle (clip1, clip2, clip3, #adjacent_cells)
+-  int tr_adjs[4] = {UNK_INT, UNK_INT, UNK_INT, UNK_INT};
+-  FOR(lvid, 4) {
+-    int vid = idx[tid + (lvid * idx_pitch)];
+-    assert(vid < n_vert && vid >= 0);
+-    if (tr_adjs[lvid] != UNK_INT) continue;
+-    tr_adjs[lvid] = v_adjs[vid];
+-
+-    // if (voro_id == 0 && tid == 1)
+-    //   printf("after creation, tr %d, vid: %d, #adj: %d \n", lvid, vid,
+-    //          v_adjs[vid]);
++__device__ void ConvexCell::init_tet_faces(const TetInput& input, const int* adjs, const int* ids) {
++  nb_p = 4;
++  for (int i = 0; i < 4; ++i) {
++    float3 p[3];
++    for (int j = 0; j < 3; ++j) p[j] = input.point(tet_faces_lvid[i][j]);
++    const int f = 4*input.tet+i;
++    precise_faces[i] = power_clip::face(p, voro_seed);
++    clip(i) = make_float7(tri2plane(p), adjs[f], ids[f], UNK_FACE_ID);
+   }
++}
+ 
+-  // store 4 vertices as dual triangles
+-  // for each vertex, the triangle order matters (pointing outwards)
+-  // but the order of vertices does not matter
+-  // so (0,1,2) can either be ver(1) or ver(3)
+-  FOR(i, 4) assert(tr_adjs[i] != UNK_INT);
+-  ver(0) = make_uchar4(1, 3, 2, tr_adjs[0]);
+-  ver(1) = make_uchar4(0, 2, 3, tr_adjs[1]);  // yes!
+-  ver(2) = make_uchar4(0, 3, 1, tr_adjs[2]);
+-  ver(3) = make_uchar4(0, 1, 2, tr_adjs[3]);  // yes!
++__device__ void ConvexCell::init_tet_vertices(const TetInput& input, const int* adjs, int n_vert) {
+   nb_v = 4;
++  const uchar3 incident[] = {{1,3,2}, {0,2,3}, {0,3,1}, {0,1,2}};
++  for (int i = 0; i < 4; ++i) {
++    const int id = input.vertex(i);
++    assert(id >= 0 && id < n_vert && adjs[id] != UNK_INT);
++    ver(i) = make_uchar4(incident[i], adjs[id]);
++  }
++}
+ 
+-  // load edges, (clip1, clip2, #adjacent_cells)
++__device__ void ConvexCell::init_tet_edges(const TetInput& input, const int* adjs, int n_vert) {
++  const uchar2 incident[] = {{2,3}, {1,3}, {1,2}, {0,3}, {0,2}, {0,1}};
+   nb_e = 0;
+-  for (uint lv1 = 0; lv1 < 4; lv1++) {
+-    for (uint lv2 = lv1 + 1; lv2 < 4; lv2++) {
+-      int v1 = idx[tid + (lv1 * idx_pitch)];
+-      int v2 = idx[tid + (lv2 * idx_pitch)];
+-      assert(v1 < n_vert && v2 < n_vert);
+-      int e_adj = get_e_adj(e_adjs, n_vert, v1, v2);
+-      assert(e_adj != UNK_INT);
+-      // e.g. vertices (0,1) share faces/clip (1,2)
+-      if (lv1 == 0 && lv2 == 1) edge(nb_e) = make_uchar3(2, 3, e_adj);
+-      if (lv1 == 0 && lv2 == 2) edge(nb_e) = make_uchar3(1, 3, e_adj);
+-      if (lv1 == 0 && lv2 == 3) edge(nb_e) = make_uchar3(1, 2, e_adj);
+-      if (lv1 == 1 && lv2 == 2) edge(nb_e) = make_uchar3(0, 3, e_adj);
+-      if (lv1 == 1 && lv2 == 3) edge(nb_e) = make_uchar3(0, 2, e_adj);
+-      if (lv1 == 2 && lv2 == 3) edge(nb_e) = make_uchar3(0, 1, e_adj);
+-      nb_e++;
++  for (int i = 0; i < 4; ++i) {
++    for (int j = i+1; j < 4; ++j) {
++      int adj = get_e_adj(adjs, n_vert, input.vertex(i), input.vertex(j));
++      assert(adj != UNK_INT);
++      edge(nb_e) = make_uchar3(incident[nb_e].x, incident[nb_e].y, adj);
++      ++nb_e;
+     }
+   }
+-  assert(nb_e == 6);
++}
+ 
+-  euler = UNK_FLOAT;
++__device__ ConvexCell::ConvexCell(int seed, const float* sites, size_t pitch, const float* weights,
++    const uint* flags, Status* result, int tid, const float* points, int n_vert, size_t point_pitch,
++    const int* idx, size_t tet_pitch, const int* v_adjs, const int* e_adjs, const int* f_adjs, const int* f_ids)
++    : pts_pitch(pitch), pts(sites), pts_weights(weights), status(result), voro_id(seed), tet_id(tid),
++      voro_flag(flags[seed]), first_boundary_(END_OF_LIST), euler(UNK_FLOAT) {
++  *status = success;
++  voro_seed = point_from_index(seed);
++  FOR(i, _MAX_P_) boundary_next(i) = END_OF_LIST;
++  TetInput input{points, point_pitch, idx, tet_pitch, tid};
++  init_tet_faces(input, f_adjs, f_ids);
++  init_tet_vertices(input, v_adjs, n_vert);
++  init_tet_edges(input, e_adjs, n_vert);
+ }
+ 
++__device__ double4 ConvexCell::predicate_plane(int id) const {
++  if (id < 4) return precise_faces[id];
++  const int2 pair = clip_id2(id);
++  if (pair.y == UNK_FACE_ID) return power_clip::translated(clip4(id), voro_seed);
++  const int other = pair.x == voro_id ? pair.y : pair.x;
++  return power_clip::bisector(voro_seed, point_from_index(other));
++}
++
++__device__ bool ConvexCell::weighted_conflict(uchar3 vertex) const {
++  const double4 a = predicate_plane(vertex.x), b = predicate_plane(vertex.y);
++  const double4 c = predicate_plane(vertex.z), d = predicate_plane(nb_p-1);
++  if (power_clip::equal(d, a) || power_clip::equal(d, b) || power_clip::equal(d, c)) return false;
++  const double det = power_clip::side(a, b, c, d);
++#ifdef USE_ARITHMETIC_FILTER
++  if (fabs(det) <= power_clip::det_uncertainty(a,b,c,d)) *status = needs_exact_predicates;
++#endif
++  return det > 0;
++}
++
++
+ __device__ bool ConvexCell::is_security_radius_reached_legacy(float4 last_neig,
+                                                               bool is_debug) {
+   // finds furthest voro vertex distance2
+@@ -500,7 +480,7 @@ __device__ bool ConvexCell::cc_vertex_is_in_conflict_double(
+ }
+ 
+ // pts_weights stores sq_radii (defaults 1)
+-__device__ float4 ConvexCell::point_from_index(int idx) {
++__device__ float4 ConvexCell::point_from_index(int idx) const {
+   if (pts_pitch)
+     return {pts[idx], pts[idx + pts_pitch], pts[idx + (pts_pitch << 1)],
+             pts_weights[idx]};
+diff --git a/src/rpd3d/convex_cell.h b/src/rpd3d/convex_cell.h
+index 133ce1a..acc8214 100644
+--- a/src/rpd3d/convex_cell.h
++++ b/src/rpd3d/convex_cell.h
+@@ -16,6 +16,9 @@
+ 
+ #include "common_cuda.h"
+ #include "voronoi_common.h"
++#include "power_clip.cuh"
++
++struct TetInput;
+ 
+ // [no use]
+ struct VoronoiCell {
+@@ -150,15 +153,21 @@ struct ConvexCell {
+                                                     bool is_debug = false);
+   __device__ bool is_security_radius_reached(float4 last_neig,
+                                              bool is_debug = false);
+-  __device__ float4 point_from_index(int idx);
++  __device__ float4 point_from_index(int idx) const;
+   __device__ void print_info() const;
+   __device__ void print_info_detail() const;
+   __device__ void print_vs() const;
+   __device__ float get_cell_euler();  // TODO: no use
+ 
++  double4 precise_faces[4];
++  __device__ void init_tet_faces(const TetInput&, const int*, const int*);
++  __device__ void init_tet_vertices(const TetInput&, const int*, int);
++  __device__ void init_tet_edges(const TetInput&, const int*, int);
++  __device__ double4 predicate_plane(int id) const;
++  __device__ bool weighted_conflict(uchar3 vertex) const;
+   __device__ bool cc_vertex_is_in_conflict(uchar3 v, float4 eqn,
+                                            bool is_debug) const {
+-    // return cc_vertex_is_in_conflict_float(v, eqn, is_debug);
++    if (pts_weights) return weighted_conflict(v);
+     return cc_vertex_is_in_conflict_double(v, eqn, is_debug);
+   }
+   __device__ bool cc_vertex_is_in_conflict_float(uchar3 v, float4 eqn,
+diff --git a/src/rpd3d/power_clip.cuh b/src/rpd3d/power_clip.cuh
+new file mode 100644
+index 0000000..661a343
+--- /dev/null
++++ b/src/rpd3d/power_clip.cuh
+@@ -0,0 +1,44 @@
++#pragma once
++#include <cfloat>
++#include "common_cuda.h"
++
++namespace power_clip {
++__device__ inline double3 difference(float3 a, float3 b) {
++  return {double(a.x) - b.x, double(a.y) - b.y, double(a.z) - b.z};
++}
++__device__ inline float3 xyz(float4 p) { return {p.x, p.y, p.z}; }
++__device__ inline double dot(double3 a, double3 b) {
++  return a.x*b.x + a.y*b.y + a.z*b.z;
++}
++__device__ inline double4 face(const float3* p, float4 seed) {
++  const double3 u = difference(p[1], p[0]), v = difference(p[2], p[0]);
++  const double3 n = {u.y*v.z-u.z*v.y, u.z*v.x-u.x*v.z, u.x*v.y-u.y*v.x};
++  return {n.x, n.y, n.z, dot(n, difference(xyz(seed), p[0]))};
++}
++__device__ inline double4 bisector(float4 seed, float4 neighbor) {
++  const double3 d = difference(xyz(seed), xyz(neighbor));
++  return {d.x, d.y, d.z, 0.5*(dot(d,d) + (double(seed.w)-neighbor.w))};
++}
++__device__ inline double side(double4 a, double4 b, double4 c, double4 d) {
++  return det4x4(a.x,b.x,c.x,d.x, a.y,b.y,c.y,d.y,
++                a.z,b.z,c.z,d.z, a.w,b.w,c.w,d.w);
++}
++__device__ inline double4 translated(float4 p, float4 origin) {
++  const double shift = double(p.x)*origin.x + double(p.y)*origin.y + double(p.z)*origin.z;
++  return {p.x, p.y, p.z, shift + p.w};
++}
++__device__ inline bool equal(double4 p, double4 q) {
++  return p.x == q.x && p.y == q.y && p.z == q.z && p.w == q.w;
++}
++#ifdef USE_ARITHMETIC_FILTER
++__device__ inline double largest(double a, double b, double c, double d) {
++  return fmax(fmax(fabs(a), fabs(b)), fmax(fabs(c), fabs(d)));
++}
++__device__ inline double det_uncertainty(double4 a, double4 b, double4 c, double4 d) {
++  const double sx = largest(a.x, b.x, c.x, d.x), sy = largest(a.y, b.y, c.y, d.y);
++  const double sz = largest(a.z, b.z, c.z, d.z), sw = largest(a.w, b.w, c.w, d.w);
++  // Bound roundoff in the 24-term determinant of the supplied plane coefficients.
++  return 512.0*DBL_EPSILON*sx*sy*sz*sw;
++}
++#endif
++}  // namespace power_clip

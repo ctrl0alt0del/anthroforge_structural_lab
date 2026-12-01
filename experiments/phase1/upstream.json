@@ -53,7 +53,8 @@
   "libmat": {
     "url": "https://github.com/ningnawang/libmat",
     "commit": "7f3097a37aed9a09e21dc601934dd4f47178c604",
-    "license": "GPL-3.0"
+    "license": "GPL-3.0",
+    "weighted_clipping": "The lab checkout applies libmat-power-clip.patch by default. --historical-clipping reproduces the original Phase 1 predicate."
   },
   "platform": {
     "distribution": "Ubuntu 22.04 WSL2",

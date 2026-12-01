@@ -51,6 +51,21 @@ def check(name, expected, members):
         raise ValueError(name)
 
 
+def verify_power_clip():
+    folder = Path("benchmarks/mattopo-power-clip")
+    record = json.loads((folder/"results.json").read_text(encoding="utf-8"))
+    runs = record["verified_runs"]
+    members = {}
+    for name, run in runs.items():
+        path = folder/run["archive"]
+        check(path.as_posix(), run["archive_sha256"], members)
+        add_members(path, members)
+        check(f"runs/phase1-clip-verified/mattopo/{name}/result.ma", run["aligned_thinned_sha256"], members)
+    recovery = record["historical_archive_replay"]
+    check("runs/phase1-clip-verified/archive-replay/scapula/result.ma", recovery["aligned_sha256"], members)
+    print(f"Verified {len(runs)} repaired MATTopo runs and the archived scapula recovery")
+
+
 def main():
     members = archive_index()
     records = [p for p in ROOT.glob("*/*.json") if p.parent.name != "archives"]
@@ -61,6 +76,7 @@ def main():
         if [x["resolution"] for x in record["measurements"]] != [144, 216]:
             raise ValueError(path)
     print(f"Verified {len(records)} measurements, {len(members)} archived files")
+    verify_power_clip()
 
 
 if __name__ == "__main__":

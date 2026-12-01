@@ -29,7 +29,7 @@ The published tool revisions and MATFP external dependency commits are recorded 
 ```sh
 ROOT=$PWD
 EXT=/opt/aflab-reproduction  # choose a writable empty directory on Linux storage
-python3 experiments/phase1/checkout.py "$EXT"
+python3 experiments/phase1/checkout.py "$EXT" --historical-clipping
 cmake -S experiments/cgal -B "$EXT/cgal-build" -G Ninja -DCMAKE_BUILD_TYPE=Release
 cmake --build "$EXT/cgal-build" -j2
 cmake -S "$EXT/QMAT" -B "$EXT/QMAT/build" -G Ninja -DCMAKE_BUILD_TYPE=Release
@@ -78,6 +78,31 @@ python tools/phase1_compare.py runs/phase1-sensitivity runs/sensitivity-check --
 ```
 
 The ordinary scapula allocation failure is preserved in its specimen archive. GNU time reports wall time and peak process RSS. The MATFP timing starts after preprocessing, and RSS excludes GPU memory. The per-run `frame.txt` and aligned exports allow reconstruction on the original benchmark grid. Re-execution can change timestamps or element order. Artifact SHA-256 values identify the recorded run. The aggregate CSV and experiment matrix use those recorded results.
+
+## Replay the repaired scapula extraction
+
+The original comparison above uses the historical clipping predicate. For the corrected run, start in the repository root. Use the saved primary `runs/phase1-official/mattopo/scapula/quality.msh` or regenerate it with the default `tools/phase1_tetrahedra.py` command above. The hash check below identifies the exact input. The old and new CUDA fixture builds can also be compared by running the fixture command against each libmat checkout. The historical fixture exits 1 with six missing pairs of endpoints. The corrected fixture exits 0 with two endpoints in all 18 checks.
+
+```sh
+ROOT=$PWD
+EXT=/opt/aflab-power-clip-reproduction  # fresh Linux directory
+export PATH=/usr/local/cuda-12.2/bin:$PATH
+python3 experiments/phase1/checkout.py "$EXT"
+LIB="$EXT/MATTopo/extern/libmat"
+git -C "$LIB" apply "$ROOT/experiments/phase1/patches/libmat-batches.patch"
+cmake -S "$EXT/MATTopo" -B "$EXT/MATTopo/build" -G Ninja -DAUTO_DOWNLOAD=OFF -DCMAKE_BUILD_TYPE=Release -DCUDA_TOOLKIT_ROOT_DIR=/usr/local/cuda-12.2
+cmake --build "$EXT/MATTopo/build" --target MATTOPO -j2
+nvcc -O3 -DNDEBUG --use_fast_math -arch=sm_89 -I"$LIB/include" -I"$LIB/src/rpd3d" -I/usr/include/eigen3 experiments/phase1/test_power_clip.cu -o "$EXT/test-power-clip"
+"$EXT/test-power-clip"
+echo '9d0ffb4eaf0c3841aec28fe28e40817f12b51aeb360b1efb08a855b6a9f29312  runs/phase1-official/mattopo/scapula/quality.msh' | sha256sum -c -
+for name in scapula femur ring; do
+  bash experiments/phase1/run_topo.sh "$name" "$EXT/MATTopo/build/bin/MATTOPO" "$EXT/serial" runs/phase1-clip-verified
+  python tools/phase1_frames.py mattopo "runs/phase1-clip-verified/mattopo/$name"
+  build/aflab_homology "runs/phase1-clip-verified/mattopo/$name/result.ma"
+done
+```
+
+The [repair record](../../benchmarks/mattopo-power-clip/results.json) lists the inputs, geometry hashes and topology. Each ZIP alongside it contains the corresponding raw complex, thinned mesh, aligned exports and run logs.
 
 ## Regenerate the illustrated web report
 

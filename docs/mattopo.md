@@ -1,6 +1,6 @@
 # MATTopo GPU execution
 
-The [measured build and run instructions](../experiments/phase1/README.md) cover the RTX 4080, pinned MATTopo and libmat revisions, CUDA 12.2, TetGen and the optional batched transfer path. GPU extraction ran on all eight specimens. The [decision report](phase1-decision.md) records the primary scapula thinning failure and the successful alternative tetrahedralization.
+The [measured build and run instructions](../experiments/phase1/README.md) cover the RTX 4080, pinned MATTopo and libmat revisions, CUDA 12.2, TetGen and the optional batched transfer path. GPU extraction ran on all eight specimens. The [decision report](phase1-decision.md) records the historical failure, the alternative tetrahedralization and the [verified GPU clipping repair on the original input](phase1-decision.md#repair-and-verification-on-the-original-scapula).
 
 ## Original setup notes from the imported handoff
 

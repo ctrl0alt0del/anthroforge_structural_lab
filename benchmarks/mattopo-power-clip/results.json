@@ -1,0 +1,214 @@
+{
+  "scope": "Weighted CUDA power-cell clipping and thinning on the Phase 1 quality tetrahedralizations. The original comparison is retained separately.",
+  "mattopo_commit": "747245ad0a5d58c86f4773338fcf14d85811c777",
+  "libmat_commit": "7f3097a37aed9a09e21dc601934dd4f47178c604",
+  "configuration": {
+    "input_options": "pYq1.4Q",
+    "initial_spheres": 2048,
+    "mode": "non_cad",
+    "thinning_threshold": 0.1,
+    "threads": 4,
+    "batch_transfer": true,
+    "platform": "RTX 4080, sm_89, CUDA 12.2, GCC 11, WSL2",
+    "execution_note": "Runs used for timing were serial. An overlapping development run was killed by the WSL host OOM killer."
+  },
+  "frozen_site_diagnosis": {
+    "input_tet": 259443,
+    "adjacent_tets": [
+      59431,
+      372699
+    ],
+    "sites": [
+      1707,
+      1708,
+      1709
+    ],
+    "length_in_1000_unit_frame": 4.9598328061179834e-05,
+    "cause": "tri2plane -> plane_from_point_and_normal rounds the face offset -dot(P, n) to binary32 in global coordinates, reversing a weighted clipping sidedness decision.",
+    "tested_side": "Site 1707, vertex (bisector with site 1708, tet face 3, tet face 0), candidate bisector with site 1709. Positive indicates conflict. Values are determinants, not distances.",
+    "side_tests": [
+      {
+        "predicate": "historical",
+        "determinant": -10.550503719,
+        "checks_with_both_endpoints_in_bridge": 0
+      },
+      {
+        "predicate": "double seed-local tetrahedron faces only",
+        "determinant": 7.6727979746,
+        "checks_with_both_endpoints_in_bridge": 6
+      },
+      {
+        "predicate": "double seed-local bisectors only",
+        "determinant": -7.8419198672,
+        "checks_with_both_endpoints_in_bridge": 0
+      },
+      {
+        "predicate": "double seed-local tetrahedron faces and bisectors",
+        "determinant": 10.381381841,
+        "checks_with_both_endpoints_in_bridge": 6
+      },
+      {
+        "predicate": "reanchor historical face normals to a face vertex in double, preserve historical bisectors",
+        "determinant": 7.673219615,
+        "checks_with_both_endpoints_in_bridge": 6
+      }
+    ],
+    "checks_per_bridge": 6,
+    "flanking_checks_with_two_endpoints": {
+      "historical": 12,
+      "fixed": 12
+    },
+    "adaptive_rerun": {
+      "historical_triple_still_a_face": false,
+      "minimum_power_site_at_old_interval_in_rerun": 2379,
+      "power_advantage_at_endpoints": [
+        11.624445039873288,
+        11.624438335138748
+      ],
+      "method": "Exact rational power comparison at the original endpoints using the final active sites at GPU input precision. For any pair of sites their power difference is affine along the segment."
+    },
+    "decisive_face": {
+      "tet_local_face": 0,
+      "oriented_tet_corner_indices": [
+        2,
+        1,
+        3
+      ],
+      "oriented_input_vertex_ids": [
+        50723,
+        83890,
+        50544
+      ],
+      "historical_global_offset": -86808.6484375,
+      "global_offset_from_same_normal_and_face_vertex_in_double": -86808.64042340522,
+      "determinant_with_only_this_offset_reanchored": 6.3795650952,
+      "checks_with_both_endpoints_when_only_this_offset_changes": 6,
+      "checks_with_both_endpoints_when_only_face_1_2_or_3_changes": [
+        0,
+        0,
+        0
+      ],
+      "diagnostic_log": "runs/phase1-clip-verified/diagnosis/scapula/per-face-offsets.log"
+    }
+  },
+  "historical_archive_replay": {
+    "original_raw_ma_dup_sha256": "eaffd57f85397545d5cd2370511017d48cc4c92b08e331273276b6cc14575984",
+    "corrected_raw_ma_dup_sha256": "2409af1bd133925ec8298855c78cf156194a538cfec66f65c880b25c4ab63aa0",
+    "single_field_change": "Active face 5918, sites 1707,1708,1709: change the last field (multiplicity) from 2 to 1 on a copy. The exact continuous power-edge chain warrants this correction for this archive.",
+    "threshold": 0.1,
+    "use_stored_face_importance": true,
+    "original_exit": 1,
+    "original_exception": "map::at",
+    "corrected_exit": 0,
+    "topology": {
+      "vertices": 2372,
+      "edges": 7250,
+      "faces": 4879,
+      "betti_z2": [
+        1,
+        0,
+        0
+      ],
+      "boundary2_rank": 4879,
+      "peeled_faces": 4879,
+      "residual_faces": 0
+    },
+    "aligned_sha256": "a02ba45e8c91e7fe9ba8019fd52fc06bde3a80f2d537a1f37bdd64c46f54f1cb",
+    "control": "The same CPU replay on the alternative tetrahedralization reproduced the archived thinned .ma byte for byte.",
+    "control_upstream_thinned_sha256": "0a637bcb7f52ae0733a954fc97e7bb0b1c258f3d68ba96cbf5b403d2826bb0fa"
+  },
+  "verified_runs": {
+    "scapula": {
+      "tetrahedra": 407385,
+      "tet_mesh_sha256": "9d0ffb4eaf0c3841aec28fe28e40817f12b51aeb360b1efb08a855b6a9f29312",
+      "reference_boundary_sha256": "c11f4d9cefa775be6962e8c8354ce80d45c9e7e5b332f8b2e290571eeeeab6d3",
+      "exit_code": 0,
+      "wall_time": "2:57.68",
+      "peak_process_rss_kib": 12044552,
+      "unpaired_active_duplicate_faces": 0,
+      "thinned": {
+        "vertices": 2378,
+        "edges": 7208,
+        "faces": 4831,
+        "betti_z2": [
+          1,
+          0,
+          0
+        ],
+        "boundary2_rank": 4831,
+        "peeled_faces": 4831,
+        "residual_faces": 0
+      },
+      "aligned_thinned_sha256": "220a7e409cd402e77d876ec610e9b78ac8402fa862a4e8be210c0e42747beb95",
+      "upstream_sha256": {
+        "raw_geometry": "896304d669e97742f99aa3c281f2b65c783a2d91719b338585ea13fdc13ede7c",
+        "raw_with_multiplicities": "39b684426beacce0956beca41dbebbea09287e6b3cd431119f8fd564f06255e2",
+        "thinned_geometry": "e1f2a220a469b653b1d076fd3182a0b2f391383956b50b81028fbdb96cab7f60"
+      },
+      "independent_build_replay": "Raw .ma, raw .ma_dup, and thinned .ma all matched byte for byte.",
+      "archive": "scapula.zip",
+      "archive_sha256": "7df38a6186a34d4d051fcd03e666c023dee2d3b3995a346986ad7606303dcac1"
+    },
+    "femur": {
+      "tetrahedra": 51174,
+      "tet_mesh_sha256": "73eae43c589276f8fe2c3653c43de7a2266c27aecfac8997749852bc839eba12",
+      "reference_boundary_sha256": "74365bfe4e9eec9be406a6c7f4edaa1a0196f56c979f6adaf4f4241af9b05647",
+      "exit_code": 0,
+      "wall_time": "1:01.15",
+      "peak_process_rss_kib": 3478128,
+      "unpaired_active_duplicate_faces": 0,
+      "thinned": {
+        "vertices": 2221,
+        "edges": 7377,
+        "faces": 5157,
+        "betti_z2": [
+          1,
+          0,
+          0
+        ],
+        "boundary2_rank": 5157,
+        "peeled_faces": 5157,
+        "residual_faces": 0
+      },
+      "aligned_thinned_sha256": "94da4afc88219bc3690368f35a60e0e913bfbae4507a18a3bc37dba7cfa1e94d",
+      "upstream_sha256": {
+        "raw_geometry": "94fb2828e96a7f403e0f5172346a8438205e9116a8b33543691aa21c1ef8429e",
+        "raw_with_multiplicities": "76d3276de1e13461cc92cf732abde36728041183c6fe725cd46dbc1053ce9f77",
+        "thinned_geometry": "dbaf6fd304f2dc1c657304762d636c71140a3ac24707fa86d4afc686139c71e4"
+      },
+      "archive": "femur.zip",
+      "archive_sha256": "8baa34f0db7c9f334690515b86683859d13947d492fed30b5c3d3eed34e30139"
+    },
+    "ring": {
+      "tetrahedra": 15425,
+      "tet_mesh_sha256": "ba98acba31f174edfc209a52c2ade21540ae175121a75f142d4e7e640dcfac1c",
+      "reference_boundary_sha256": "a4282c8162d010f4a416d426bf95630199d366ef858474beb7e99215c46338fb",
+      "exit_code": 0,
+      "wall_time": "0:09.32",
+      "peak_process_rss_kib": 1424468,
+      "unpaired_active_duplicate_faces": 0,
+      "thinned": {
+        "vertices": 1696,
+        "edges": 5341,
+        "faces": 3645,
+        "betti_z2": [
+          1,
+          1,
+          0
+        ],
+        "boundary2_rank": 3645,
+        "peeled_faces": 3645,
+        "residual_faces": 0
+      },
+      "aligned_thinned_sha256": "09733699eaf4cf1ddaa6f51e07d27ff2ffa0225f349df7c64f9533ebb5c88826",
+      "upstream_sha256": {
+        "raw_geometry": "b8d84bd2d519a2eced49f51fc5525d23af221a1fdc2d1d3351cced35247c6d16",
+        "raw_with_multiplicities": "d4d49437a710a798272b090583bf5b3c791c3ffaad54ede996fffe1761af4577",
+        "thinned_geometry": "3df90339fb3ba7f327e6969063242dac4606741e49bcbf7293e5f9816a7607c8"
+      },
+      "independent_build_replay": "Raw .ma, raw .ma_dup, and thinned .ma all matched byte for byte.",
+      "archive": "ring.zip",
+      "archive_sha256": "cad3cd44d446255f0a803abc065ec407ddff8196fbcb50bc424a25508c5486a1"
+    }
+  }
+}

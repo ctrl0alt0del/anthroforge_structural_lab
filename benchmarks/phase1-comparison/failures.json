@@ -9,6 +9,7 @@
     "log": "runs/phase1-batch/mattopo/scapula/work/stdout.log",
     "exit_code": 1,
     "reason": "Full-array allocation exhausted GPU memory. Batched transfers completed raw extraction on the same 407385 tetrahedra. Upstream thinning terminated before a processed mesh was exported.",
+    "subsequent_repair": "../mattopo-power-clip/results.json",
     "diagnosis": {
       "stage": "tetrahedron-face thinning on the CPU after successful batched extraction",
       "release_exception": "std::out_of_range (map::at)",

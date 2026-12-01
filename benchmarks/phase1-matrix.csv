@@ -30,7 +30,7 @@ E04,MATTopo,femur,measured,"Betti [1, 0, 0]; medium surface gate True; official/
 E04,MATTopo,pelvis,measured,"Betti [1, 1, 0]; medium surface gate True; official/mattopo-pelvis.json"
 E04,MATTopo,rib,measured,"Betti [1, 0, 0]; medium surface gate True; official/mattopo-rib.json"
 E04,MATTopo,ring,measured,"Betti [1, 1, 0]; medium surface gate True; official/mattopo-ring.json"
-E04,MATTopo,scapula,raw_measured_thinning_failed,Full-boundary alternative tetrahedralization completed; see sensitivity/ and failures.json
+E04,MATTopo,scapula,raw_measured_thinning_failed,Historical run and alternative retained in sensitivity/ and failures.json. Patched original input thinned successfully with Betti [1 0 0]. See mattopo-power-clip/results.json
 E05,Q-MAT simplification,bent_plate,measured,"Betti [6, 0, 0]; medium surface gate False; official/qmat-bent_plate.json"
 E05,Q-MAT simplification,branch,domain_exceeds_50M_voxels,"Betti [1, 0, 9]; medium surface gate False; official/qmat-branch.json"
 E05,Q-MAT simplification,curved_tube,measured,"Betti [1, 0, 0]; medium surface gate True; official/qmat-curved_tube.json"

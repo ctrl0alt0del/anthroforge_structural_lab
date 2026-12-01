@@ -2,7 +2,7 @@
 
 Phase 1 closed on 1 December 2026. MATTopo is the candidate for Phase 2 simplification on the initial eight specimens. Seven primary runs produced qualifying thinned meshes. The scapula required a second boundary-preserving tetrahedralization to complete thinning. Keep its primary failure, raw result and successful alternative in the comparison. Read the [decision and measurements](phase1-decision.md), [48-row experiment matrix](../benchmarks/phase1-matrix.csv) and [reproduction guide](../experiments/phase1/README.md).
 
-The [scapula thinning diagnosis](phase1-decision.md#why-the-primary-scapula-thinning-stopped) traces a missing restricted power-edge segment to an unpaired medial face and confirms the exception with the archived CPU input.
+The [scapula clipping repair](phase1-decision.md#repair-and-verification-on-the-original-scapula) fixes a rounded tetrahedron face-plane offset in libmat. On the original 407,385 tetrahedra the corrected GPU extractor thinned to 2,378 vertices with Betti numbers (1, 0, 0). A separately recovered copy of the original raw archive also thinned successfully. The updated checkout applies the repair by default. [Rerun evidence](../benchmarks/mattopo-power-clip/results.json)
 
 The [interactive atlas](phase1-report.html) includes matched views of the input, medial mesh and reconstructed solid, plus the stage-by-stage CGAL screen and filterable records. Open the HTML in a browser.
 
