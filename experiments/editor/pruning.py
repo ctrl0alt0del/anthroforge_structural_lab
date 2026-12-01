@@ -164,7 +164,7 @@ def comparison(key, chosen):
     _,before = shape(key,())
     new,after = shape(key,chosen)
     loss = original & ~new
-    return dict(before=before,after=after,loss=skin(case,lattice,loss),lostSheet=removed_sheet(key,chosen),
+    return dict(before=before,after=after,loss=skin(specimen(key),lattice,loss),lostSheet=removed_sheet(key,chosen),
                 lost=int(loss.sum()),originalVoxels=int(original.sum()))
 
 
