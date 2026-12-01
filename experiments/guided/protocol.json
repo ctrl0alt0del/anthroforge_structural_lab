@@ -1,0 +1,10 @@
+{
+  "scope": "Paired MATTopo pilot, eight small bumps and an independent ridge; unchanged Phase 2 thresholds.",
+  "marks": "Blind operator views contain only raised geometry. Separately evaluate generator-centre simulated clicks and a geometry-derived ridge stroke. Never infer operator seconds from compute time.",
+  "patch": "Surface-edge geodesic radius = max(0.035 input diagonal, 5.5 median edge lengths). Minimize cotangent bi-Laplacian energy for normal displacements inside the disk, fixed exterior, inward-only, maximum 0.3 brush radius. Reduce source radii by change in signed boundary clearance.",
+  "stroke": "Protect sphere-shell owners adjacent to the geodesic stroke ribbon, including incident original triangles. Preserve a named source-vertex polyline.",
+  "budget": "E13 original scores and 75% then 50% checkpoints. Prevent intersecting endpoint meshes by replay with localized locks, then allow 75% and original as validation fallbacks. Recheck ring/pelvis opening at 144 and 216.",
+  "comparators": "Historical E13, guarded unmarked control, guarded marked candidate. Use the same unmarked guarded paired base for both latter arms.",
+  "collateral": "Report inward mirrored probes, global IoU and chord errors and opening coverage. Reject a claimed useful bump result if extra inward probe loss exceeds 5 percentage points vs guarded unmarked or global IoU falls more than one point against the clean reference at 216.",
+  "timing": "Measure wall time separately. Human trial records active viewing/marking time, from loading each surface until accept/skip; pauses on hidden tab."
+}

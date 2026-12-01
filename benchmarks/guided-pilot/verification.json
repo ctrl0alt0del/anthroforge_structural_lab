@@ -1,0 +1,37 @@
+{
+  "archive_sha256": "7a108215aa9a1a353770047308fbcd9fe9964fb2cf021bccaa6bc7552a2b9e51",
+  "exact_replays": 27,
+  "ridge": {
+    "owners": 23,
+    "incident_faces": 121
+  },
+  "files": {
+    "bent_plate/base/result.ma": "a5a4df9f62c1575740b1f0406c636fb7b420b4c499ca7b777f908d429812b626",
+    "bent_plate/auto/result.ma": "82c7b14174e9452a589c0baa1d9942ef9db1fbd3819d596002e11c4265a358ea",
+    "bent_plate/simulated/result.ma": "a85f60a804d9fb876da20c231fd94f488ebdacf77f4b1df503d9e0eac57e3804",
+    "branch/base/result.ma": "341419c3fdb51b1c6598da1b43c96484b7259b4ab150dc6b7bdcff2fdb1c1112",
+    "branch/auto/result.ma": "d26efc31ebb045645eed30eebf85316ba90d93489a813babf77d91ac3e75b1ab",
+    "branch/simulated/result.ma": "2e0a2b5c44517264744870bb7fa5752ca006fcb5adccf3b11f4f9c2d0f33516b",
+    "curved_tube/base/result.ma": "9da6d44e04102ae55bb820315c8ab4ecb732a1e2236852869a8cb9b500b69142",
+    "curved_tube/auto/result.ma": "e79e12dacf51a9482135d6bdce15eec5e2c9ec5888b585a458b14503fa746af1",
+    "curved_tube/simulated/result.ma": "d155000c28402753962dd18bc6c0475cc7a64c0dd00aba0d54b3eacc53eef91f",
+    "femur/base/result.ma": "3fc95ea57769d85b73c9068fac532a24e0285733fab844b5baddb7638ac42163",
+    "femur/auto/result.ma": "3cadbe6a476fd3f523fc5a7b90b3750f4848abeadc3ee3e46d64aa3c07223dbb",
+    "femur/simulated/result.ma": "a2cb96f5bd63c0055f049b21e211417f2471dc715a0cc6c1e07b3d09e173ae73",
+    "pelvis/base/result.ma": "0fb5b40be8c7bc777b45870b4d7d76a7b170d6555151b7ea4b97cd339426152c",
+    "pelvis/auto/result.ma": "d1877d07b3337a55b43afbe144743a7244b90b1bfc03ebf950555e1a6a80b6e4",
+    "pelvis/simulated/result.ma": "482a65c9ae2b2936764f02b3745aa7d34853e1abf546dffcb31ae80f2c600854",
+    "rib/base/result.ma": "e93b0f2dc9f19b45734a0c3b2412537c4c0910a345f4f57ada31935a2fa86c76",
+    "rib/auto/result.ma": "d50c3948a9eb994e9c506795ef2a1a5d9fd169740788bdad750f72fcf57a63cd",
+    "rib/simulated/result.ma": "bf1a70f9c15569e6ae8cea3f98c7d89df1b20fde7e287bb574d5e692e5b2e1e9",
+    "ring/base/result.ma": "edb0fbfff707c3eb35c45691aca98c0e1526e997a6055b9d908da3509c32905d",
+    "ring/auto/result.ma": "c6978b4b6e4eb744e093d7488e6fae826e88f86e60b2a3df3220372f9ee65462",
+    "ring/simulated/result.ma": "7a703042054be47384aaae88730f0f9a237bf772f430aef565271008b962c9a8",
+    "scapula/base/result.ma": "40c2bb384e3a6dd0f200c538212121ea24027bab2bbe99477182964155841d77",
+    "scapula/auto/result.ma": "b146367b6d36e9ebdce6d0ddfe89f5ca79ca390b9f351e3e0a8cb52135953c6a",
+    "scapula/simulated/result.ma": "9bcaf7c9dfe0c925280b884161547740f11e63609021ef191b624dcbe640e0ac",
+    "plate_control/base/result.ma": "b34b2c77d6fa491f6c2ee700f6646bf94d6af7a9931cceefaa9fdce592425728",
+    "plate_control/auto/result.ma": "8ac2b8669566d2cf21433704156b143a4d09bf210d62f314d0a95ef026f71008",
+    "plate_control/simulated/result.ma": "61329341eef3e6ad09225cdc324e8f14a262ae58bc70717ed16349de64151d06"
+  }
+}

@@ -6,3 +6,4 @@ E10,Digital scale axis and power-cell sensitivity,measured_bump_rejection_with_r
 E11,Persistence across scale axes,measured_on_both_extractor_families,phase2/summary.csv
 E12,Signed reconstruction error after vertex-star removal,measured_highest_half_budget_overlap_on_two_baselines,phase2/summary.csv
 E13,Combined percentile ranks,measured_failed_predeclared_acceptance,phase2/gates.json
+guided,Guarded E13 with one surface click or ridge stroke,zero_of_seven_informative_bumps_meet_feature_and_collateral_limits_ridge_stars_preserved,guided-pilot/results.json

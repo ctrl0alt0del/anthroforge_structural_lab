@@ -10,6 +10,8 @@ A follow-up tested editable CGAL-guided lofts on all eight unchanged inputs at f
 
 Phase 2 E07–E13 were executed across 57 input complexes. All half-budget E13 outputs reproduced. The score retained the controlled ridge and both measured openings, but seven informative bumps persisted and only the ring passed every baseline criterion. Half-budget sheet intersections were detected on all eight baselines. The tested rule remains unqualified for automatic preprocessing. [Results and limitations](phase2-results.md) · [Illustrated report with matched views and local cuts](phase2-results.html) · [Reproduction commands](../experiments/phase2/README.md) · [Experiment matrix](../benchmarks/phase2-matrix.csv)
 
+The [guided simplification pilot](guided-pilot.md) tested eight centred clicks and one ridge stroke against the guarded unmarked control. None of seven informative bumps met both feature and local material-preservation limits. The ridge stroke protected 23 centres and 121 incident triangles. All 27 endpoint sheets reproduced with zero detected crossings. Blind operator effort is pending. [Local trial](http://127.0.0.1:63371/guided-input/) · [Reproduction](../experiments/guided/README.md)
+
 The project-local WSL distribution for reruns is `AFStructuralLab`, with upstream checkouts and builds in `/opt/aflab`. Use the tracked archives to recover geometry on a fresh checkout.
 
 ---
