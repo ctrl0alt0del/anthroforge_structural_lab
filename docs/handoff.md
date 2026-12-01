@@ -4,6 +4,8 @@ Phase 1 closed on 1 December 2026. MATTopo is the candidate for Phase 2 simplifi
 
 The [interactive atlas](phase1-report.html) includes matched views of the input, medial mesh and reconstructed solid, plus the stage-by-stage CGAL screen and filterable records. Open the HTML in a browser.
 
+A follow-up tested editable CGAL-guided lofts on all eight unchanged inputs at four profile budgets. The rib reached 91.7% volume overlap. The scapula reached 66.2% and retained self-intersections. Rebuilds, profile archives, topology checks and the single-ring rib edit are in the [loft experiment](cgal-guided-loft.md).
+
 Phase 2 remains open. Its first experiment compares simplification against the recorded raw outputs using reconstruction, topology, local thickness and localized holes. The project-local WSL distribution for reruns is `AFStructuralLab`, with upstream checkouts and builds in `/opt/aflab`. Use the tracked archives to recover geometry on a fresh checkout.
 
 ---

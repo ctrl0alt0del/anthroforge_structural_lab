@@ -6,6 +6,8 @@
 
 The initial benchmark contains four anatomical specimens and four synthetic controls. The [experiment matrix](../benchmarks/phase1-matrix.csv) gives all 48 experiment–specimen dispositions. The [measurement table](../benchmarks/phase1-comparison/summary.csv) covers 26 historical results, 32 matched-site controls and 48 upstream stage outputs or dispositions. Two ring replay and two scapula sensitivity records are reported separately. Source hashes, raw geometry, failure logs, diagrams and reproduction commands accompany the results. [Evidence archives](../benchmarks/phase1-comparison/archives) · [Reproduction guide](../experiments/phase1/README.md)
 
+A follow-up uses the same CGAL graphs to loft measured source profiles. The dense loft improved the rib from 46.1% to 91.7% overlap. On the scapula it reached 66.2% with 1,268 intersecting triangle pairs. [CGAL loft experiment](cgal-guided-loft.md)
+
 ## Comparison on the eight baseline surfaces
 
 “Topology” means the expected Betti numbers of the exported, abstract medial vertex–edge–face complex over Z₂. “Surface” means the Phase 0 medium bidirectional surface P95 threshold. “Both” requires both on the same specimen. Missing or rejected outputs count against eight. IoU medians use the available volume measurements. [Per-run measurements and thresholds](../benchmarks/phase1-comparison/summary.csv)

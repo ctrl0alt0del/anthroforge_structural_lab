@@ -1,0 +1,323 @@
+{
+  "specimen": "ring",
+  "inputs_sha256": {
+    "baseline.obj": "a4282c8162d010f4a416d426bf95630199d366ef858474beb7e99215c46338fb",
+    "centres.xyz": "d9a2a7bcfa2433286ee0d9401fc6317a3378feac4b74fc4c377205e46e6e3460",
+    "edges.txt": "216dfe8645cf1135658676f4fb355d843d2929df9b38636c136dd1d59e27fb04",
+    "source.map": "27c5137bec2eeddd506147b6589e60257b3886b142dfa1e13f716f8e31e9f2d7"
+  },
+  "variants": [
+    {
+      "configuration": "8x12",
+      "branches": 1,
+      "lofts": 1,
+      "rings": 14,
+      "requested": 14,
+      "missing": 0,
+      "center_outside": 0,
+      "multiple_loops": 14,
+      "rejected_contours": 0,
+      "open_parts": 0,
+      "inconsistent_winding": 0,
+      "self_intersecting_pairs": [
+        0
+      ],
+      "measurements": [
+        {
+          "resolution": 144,
+          "pitch": 0.006944444444444444,
+          "iou": 0.9030197030268418,
+          "chord_relative_error_median": 0.05263157894736842,
+          "chord_relative_error_p95": 0.5886363636363554,
+          "projected_hole": {
+            "axis": 0,
+            "reference_pixels": 2794,
+            "reference_opening_covered": 0.9670722977809592
+          },
+          "occupied": 76914,
+          "reference_voxel_betti": [
+            1,
+            1,
+            0
+          ],
+          "solid_voxel_betti": [
+            1,
+            1,
+            0
+          ],
+          "samples_per_direction": 4096,
+          "mean": 0.0037382618252368403,
+          "rms": 0.004692692422376819,
+          "p95": 0.009069184431842216,
+          "sampled_hausdorff": 0.012931604821347616,
+          "reference_to_variant_mean": 0.003644483205953475,
+          "variant_to_reference_mean": 0.0038320404445202055
+        },
+        {
+          "resolution": 216,
+          "pitch": 0.004629629629629629,
+          "iou": 0.9036999940043944,
+          "chord_relative_error_median": 0.058823529411764705,
+          "chord_relative_error_p95": 0.6,
+          "projected_hole": {
+            "axis": 0,
+            "reference_pixels": 6284,
+            "reference_opening_covered": 0.9681731381285805
+          },
+          "occupied": 259815,
+          "reference_voxel_betti": [
+            1,
+            1,
+            0
+          ],
+          "solid_voxel_betti": [
+            1,
+            1,
+            0
+          ],
+          "samples_per_direction": 4096,
+          "mean": 0.0036080059459126347,
+          "rms": 0.004520268560566141,
+          "p95": 0.00890108879129836,
+          "sampled_hausdorff": 0.011781423616467257,
+          "reference_to_variant_mean": 0.0035951843601332192,
+          "variant_to_reference_mean": 0.0036208275316920507
+        }
+      ]
+    },
+    {
+      "configuration": "8x32",
+      "branches": 1,
+      "lofts": 1,
+      "rings": 14,
+      "requested": 14,
+      "missing": 0,
+      "center_outside": 0,
+      "multiple_loops": 14,
+      "rejected_contours": 0,
+      "open_parts": 0,
+      "inconsistent_winding": 0,
+      "self_intersecting_pairs": [
+        0
+      ],
+      "measurements": [
+        {
+          "resolution": 144,
+          "pitch": 0.006944444444444444,
+          "iou": 0.9174796604796956,
+          "chord_relative_error_median": 0.046875,
+          "chord_relative_error_p95": 0.45719696969696555,
+          "projected_hole": {
+            "axis": 0,
+            "reference_pixels": 2794,
+            "reference_opening_covered": 0.9645669291338582
+          },
+          "occupied": 80298,
+          "reference_voxel_betti": [
+            1,
+            1,
+            0
+          ],
+          "solid_voxel_betti": [
+            1,
+            1,
+            0
+          ],
+          "samples_per_direction": 4096,
+          "mean": 0.003210363235415254,
+          "rms": 0.003945155018582207,
+          "p95": 0.0076600303050356556,
+          "sampled_hausdorff": 0.011157934567724574,
+          "reference_to_variant_mean": 0.0031140620932296357,
+          "variant_to_reference_mean": 0.0033066643776008724
+        },
+        {
+          "resolution": 216,
+          "pitch": 0.004629629629629629,
+          "iou": 0.9176515639414458,
+          "chord_relative_error_median": 0.03571428571428571,
+          "chord_relative_error_p95": 0.5,
+          "projected_hole": {
+            "axis": 0,
+            "reference_pixels": 6284,
+            "reference_opening_covered": 0.9643539147040102
+          },
+          "occupied": 270893,
+          "reference_voxel_betti": [
+            1,
+            1,
+            0
+          ],
+          "solid_voxel_betti": [
+            1,
+            1,
+            0
+          ],
+          "samples_per_direction": 4096,
+          "mean": 0.003147656475986569,
+          "rms": 0.0038442097345725112,
+          "p95": 0.007455944039280683,
+          "sampled_hausdorff": 0.010777660893721019,
+          "reference_to_variant_mean": 0.003067900189874349,
+          "variant_to_reference_mean": 0.0032274127620987893
+        }
+      ]
+    },
+    {
+      "configuration": "24x12",
+      "branches": 1,
+      "lofts": 1,
+      "rings": 42,
+      "requested": 42,
+      "missing": 0,
+      "center_outside": 0,
+      "multiple_loops": 42,
+      "rejected_contours": 0,
+      "open_parts": 0,
+      "inconsistent_winding": 0,
+      "self_intersecting_pairs": [
+        0
+      ],
+      "measurements": [
+        {
+          "resolution": 144,
+          "pitch": 0.006944444444444444,
+          "iou": 0.9541989329543675,
+          "chord_relative_error_median": 0.045454545454545456,
+          "chord_relative_error_p95": 0.3333333333333333,
+          "projected_hole": {
+            "axis": 0,
+            "reference_pixels": 2794,
+            "reference_opening_covered": 0.9992841803865425
+          },
+          "occupied": 79232,
+          "reference_voxel_betti": [
+            1,
+            1,
+            0
+          ],
+          "solid_voxel_betti": [
+            1,
+            1,
+            0
+          ],
+          "samples_per_direction": 4096,
+          "mean": 0.0018934688029297643,
+          "rms": 0.002263716786891694,
+          "p95": 0.004063998253577538,
+          "sampled_hausdorff": 0.006119689568707433,
+          "reference_to_variant_mean": 0.00180524587608488,
+          "variant_to_reference_mean": 0.0019816917297746485
+        },
+        {
+          "resolution": 216,
+          "pitch": 0.004629629629629629,
+          "iou": 0.9558972161211406,
+          "chord_relative_error_median": 0.034482758620689655,
+          "chord_relative_error_p95": 0.3333333333333333,
+          "projected_hole": {
+            "axis": 0,
+            "reference_pixels": 6284,
+            "reference_opening_covered": 0.9993634627625716
+          },
+          "occupied": 267699,
+          "reference_voxel_betti": [
+            1,
+            1,
+            0
+          ],
+          "solid_voxel_betti": [
+            1,
+            1,
+            0
+          ],
+          "samples_per_direction": 4096,
+          "mean": 0.0017750096094454506,
+          "rms": 0.0020295682569618236,
+          "p95": 0.0035295852735396727,
+          "sampled_hausdorff": 0.005271991214370383,
+          "reference_to_variant_mean": 0.001714528269066453,
+          "variant_to_reference_mean": 0.0018354909498244482
+        }
+      ]
+    },
+    {
+      "configuration": "24x32",
+      "branches": 1,
+      "lofts": 1,
+      "rings": 42,
+      "requested": 42,
+      "missing": 0,
+      "center_outside": 0,
+      "multiple_loops": 42,
+      "rejected_contours": 0,
+      "open_parts": 0,
+      "inconsistent_winding": 0,
+      "self_intersecting_pairs": [
+        0
+      ],
+      "measurements": [
+        {
+          "resolution": 144,
+          "pitch": 0.006944444444444444,
+          "iou": 0.9900715520553208,
+          "chord_relative_error_median": 0.0,
+          "chord_relative_error_p95": 0.08333333333333333,
+          "projected_hole": {
+            "axis": 0,
+            "reference_pixels": 2794,
+            "reference_opening_covered": 0.9953471725125268
+          },
+          "occupied": 82734,
+          "reference_voxel_betti": [
+            1,
+            1,
+            0
+          ],
+          "solid_voxel_betti": [
+            1,
+            1,
+            0
+          ],
+          "samples_per_direction": 4096,
+          "mean": 0.0010699766982741276,
+          "rms": 0.0013447638203447749,
+          "p95": 0.0027058229809005597,
+          "sampled_hausdorff": 0.003977073322925386,
+          "reference_to_variant_mean": 0.0010342758432398493,
+          "variant_to_reference_mean": 0.0011056775533084058
+        },
+        {
+          "resolution": 216,
+          "pitch": 0.004629629629629629,
+          "iou": 0.9908855836218319,
+          "chord_relative_error_median": 0.0,
+          "chord_relative_error_p95": 0.0625,
+          "projected_hole": {
+            "axis": 0,
+            "reference_pixels": 6284,
+            "reference_opening_covered": 0.9944302991725016
+          },
+          "occupied": 279007,
+          "reference_voxel_betti": [
+            1,
+            1,
+            0
+          ],
+          "solid_voxel_betti": [
+            1,
+            1,
+            0
+          ],
+          "samples_per_direction": 4096,
+          "mean": 0.0008093041166461395,
+          "rms": 0.0009835906020947026,
+          "p95": 0.0018540825849977839,
+          "sampled_hausdorff": 0.003180856897212217,
+          "reference_to_variant_mean": 0.0007812643939884095,
+          "variant_to_reference_mean": 0.0008373438393038695
+        }
+      ]
+    }
+  ]
+}

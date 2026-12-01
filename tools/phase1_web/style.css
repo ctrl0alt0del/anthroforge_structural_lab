@@ -16,3 +16,4 @@ header{background:#102623;color:#ebf7ee;border-bottom:1px solid #375049}.header-
 @media(max-width:370px){nav{gap:8px}nav a{font-size:11px}.brand{font-size:14px}.hero-figure figcaption{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{header,.cta,.atlas-toolbar,.register-controls,.camera,button,.range-label,input{display:none}.wrap{width:96%}.hero,.verdict,.tinted,footer{print-color-adjust:exact}.hero-inner{padding-block:20px}.section{padding-block:22px}.triptych,.split-case,.plot-card{break-inside:avoid}.register{max-height:none}.scroll{overflow:visible}}
+.loft-edit{margin-top:28px}.loft-profile{display:block;background:#12312a;border-radius:3px;width:100%;height:180px;margin-top:12px}.loft-profile path{stroke-width:1.3px}.header-inner nav{flex-wrap:wrap;row-gap:0}#loft-comparison td{font-variant-numeric:tabular-nums}

@@ -1,0 +1,23 @@
+<section class="tinted" id="loft"><div class="wrap section">
+<div class="section-head"><div><p class="eyebrow">Cross-section experiment</p><h2>Loft along the CGAL graph</h2></div>
+<p>Follow the gold guide through the original mesh. Each green loop is a measured cross-section. Joining corresponding points on adjacent loops produces the blue reconstruction.</p></div>
+<div class="atlas-toolbar">
+<label>Specimen<select id="loft-case"></select></label>
+<label>Intervals per input diagonal<select id="loft-density"><option>8</option><option selected>24</option></select></label>
+<label>Points per profile<select id="loft-count"><option>12</option><option selected>32</option></select></label>
+<label>Camera<select id="loft-view"><option value="broad">Broad view</option><option value="oblique">Oblique view</option></select></label></div>
+<div class="triptych" id="loft-panels"></div>
+<div class="atlas-stats" id="loft-stats" aria-live="polite"></div>
+<p class="view-note" id="loft-validity"></p>
+<p class="view-note"><a id="loft-download">Download editable profiles for this specimen</a> · Four configurations, including station centers, section axes, ordered 2D controls and branch connectivity.</p>
+<h3 class="subhead">What did the profiles add?</h3>
+<div class="scroll"><table id="loft-comparison"><caption class="sr">Reconstruction metrics at the selected station density and point count</caption><thead><tr><th>Specimen</th><th>CGAL with radii · IoU</th><th>CGAL with loft · IoU</th><th>MATTopo · IoU</th><th>Loft surface P95¹</th><th>Loft chord error P95</th><th>Intersecting pairs²</th></tr></thead><tbody></tbody></table></div>
+<p class="small">¹ In units of the original input diagonal. IoU measures the volume shared by reconstruction and reference divided by their combined volume. ² Triangle pairs within individual branch lofts. The blue surface shows their voxel union at resolution 216. On the scapula, MATTopo uses its successful alternate thinning run.</p>
+<div class="comparison-grid loft-edit"><div class="plot-card"><h3>Edit one rib section</h3>
+<label class="range-label" for="loft-scale">Scale around the guide center <output id="loft-scale-value"></output></label>
+<input type="range" min="0" max="2" value="1" step="1" id="loft-scale" aria-label="Rib section scale">
+<svg viewBox="-120 -62 240 124" class="loft-profile" role="img" aria-label="Measured rib control polygon with original outline and selected scale"><path id="loft-original" fill="none" stroke="#ffbd79" stroke-dasharray="3 2"/><path id="loft-edited" fill="#79ddb835" stroke="#8ceac9"/><g id="loft-control-points" fill="#acffdb"></g><circle r="2.2" fill="white"/></svg>
+<p class="small" id="loft-edit-readout" aria-live="polite"></p></div>
+<div class="method-copy"><h3>Where the loft breaks down</h3><p>On the curved tube and ring, the dense loft recovered the reference topology at both measurement resolutions. On the scapula, a cross-section can intersect several portions of the blade. Keeping one outline per station and joining branches independently produced folded surfaces.</p>
+<p>The rib edit replays one saved profile with its neighbors held fixed. The green polygon shows the chosen scale, the dashed outline shows the original and the white dot marks the guide center. The measured volume change comes from rebuilding all branches after the edit.</p></div></div>
+</div></section>

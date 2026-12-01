@@ -2,6 +2,8 @@
 
 The CPU core, Python evaluator and research executables are separate builds. The eight inputs are the normalized, accepted `baseline.obj` meshes under `benchmarks/phase0-v2/meshes`. Each `source.json` stores the source-space inverse transform. Keep the original inventory local and verify it with `python tools/inventory.py verify --require-all`.
 
+For the subsequent graph-guided reconstruction test, see the [CGAL loft results and replay commands](../../docs/cgal-guided-loft.md).
+
 ## Inspect the recorded run
 
 The per-specimen archives in `benchmarks/phase1-comparison/archives` contain project-relative paths. Extract them at the root of a **fresh checkout**. This restores captured geometry, correspondence maps, stages and execution logs. Raw and processed mixed-dimensional outputs each have a `result.ma`. CGAL supplies a map to the original vertices at every stage. Sampled Voronoi supplies the sites and pole correspondence. Q-MAT, MATFP and MATTopo have no equivalent complete input-vertex map in these exports. Input tetrahedra are regenerable from the recorded boundary and tetrahedralization hashes. Pass `--homology build/Release/aflab_homology.exe` on Windows or `--homology build/aflab_homology` in a single-config Linux build.

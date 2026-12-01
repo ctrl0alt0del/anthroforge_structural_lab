@@ -6,6 +6,7 @@ import csv
 import json
 from pathlib import Path
 from zipfile import ZipFile
+from loft_data import loft_data
 
 HERE = Path(__file__).resolve().parent
 BASE = Path("benchmarks/phase1-comparison")
@@ -48,7 +49,7 @@ def dataset(hosted):
     with (BASE/"summary.csv").open(newline="") as stream:
         summary = list(csv.DictReader(stream))
     return dict(records=records(), failures=json.loads((BASE/"failures.json").read_text()), gates=gates,
-                stages=stages(), summary=summary, source=SOURCE, media=media(hosted))
+                stages=stages(), summary=summary, source=SOURCE, media=media(hosted), loft=loft_data(hosted))
 
 
 def build(hosted=None):
@@ -56,7 +57,7 @@ def build(hosted=None):
     if len(data["records"]) != 109 or "pelvis-source-broad" not in data["media"]:
         raise ValueError("Missing Phase 1 records or rendered meshes")
     page = (HERE/"page.html").read_text(encoding="utf8")
-    for name in ("style.css", "report.js"):
+    for name in ("style.css", "report.js", "loft.html", "loft.js"):
         page = page.replace("{{"+name+"}}", (HERE/name).read_text(encoding="utf8"))
     content = json.dumps(data, separators=(",", ":")).replace("<", "\\u003c")
     page = page.replace("{{dataset}}", content)
