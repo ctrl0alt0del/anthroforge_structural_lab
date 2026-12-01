@@ -2,6 +2,10 @@
 
 **The experiments are complete. The combined simplifier failed the Phase 2 acceptance test.** At half the MATTopo vertex count it retained the long ridge on a controlled plate and kept both measured openings. It also retained most small bumps. Seven of eight baseline specimens exceeded at least one fidelity tolerance. These results leave automatic protrusion rejection open. [Frozen protocol](../experiments/phase2/protocol.json) · [All gate outcomes](../benchmarks/phase2/gates.json)
 
+![Four aligned views of the same scapula showing the source surface, CGAL graph, original MATTopo sheet, and half-size MATTopo sheet](../benchmarks/phase2/scapula-structures.png)
+
+The brown CGAL branches trace paths inside the bone. The green MATTopo triangles form an internal sheet that extends across the blade. All four panels use the same camera and scale. The last panel shows the sheet after E13 merged half of its vertices.
+
 ## What changed on the scapula
 
 The repaired Phase 1 scapula starts with 2,378 medial vertices, 4,831 sheet triangles and 96.26% volume overlap with the reference bone. All five mesh simplifiers reached 1,189 vertices. Keeping vertices that supported more sampled surface area gave **95.69%** overlap. Keeping the vertices with the largest relative radii gave **80.54%**. The combined score gave **94.62%** with 2,681 sheet triangles. Thin parts of this specimen can carry substantial surface area even when their medial balls are small. [Per-setting measurements](../benchmarks/phase2/summary.csv)
@@ -24,6 +28,12 @@ The cross-section shows the upper surfaces of two independently extracted plates
 
 E08, E09, E11, E12 and E13 use identical edge contractions and size checkpoints. A low-ranked vertex can merge into a higher-ranked neighbor when the simplicial link test passes and surviving triangles keep their orientation. Scores are computed once on the starting complex. Output vertices retain original positions and radii. E07 uses length cutoffs, and E10 has its own scale and spatial resolution. A 50% retention setting halves the number of medial vertices. It has no fixed anatomical meaning. [Contraction algorithm](../tools/phase2_collapse.py) · [Scoring implementation](../tools/phase2_scores.py) · [Original E07 investigation](phase2.md)
 
+![Scapula silhouettes colored by the local discrepancy between the reference solid and every simplification output](../benchmarks/phase2/scapula-methods.png)
+
+The maps look straight through the scapular blade. At each pixel, green means the two solids occupy the same depths. Orange and red show increasing disagreement, including both missing bone and excess material. Relative-radius pruning (E08) shows a band of error along the blade margins. Surface coverage (E09) keeps more of those margins.
+
+All panels use one 216-sample PCA grid. The mesh scores use their half-vertex outputs, E07 uses the 5% length cutoff, and E10 uses its scale-1.25 ball set extracted at resolution 144. Sampling those fixed balls on this common grid gives a separate display measurement from E10’s native-grid result in the table.
+
 ## Which shapes survived the half-budget cut
 
 Overlap is intersection volume divided by union volume against the input solid on the finer grid (216 samples per reference diagonal). Baseline acceptance required the size target and abstract topology, plus voxel topology and three fidelity tests at **both** 144 and 216. The allowable increases were one percentage point of volume-overlap loss, 0.5% of the reference diagonal in 95th-percentile surface distance, and five percentage points in 95th-percentile relative thickness error. The thickness measurement uses chords through the shape along its three PCA coordinate axes. [Full metric definitions](../tools/phase1_fidelity.py)
@@ -41,11 +51,23 @@ Overlap is intersection volume divided by union volume against the input solid o
 
 Both the ring and pelvis kept one tunnel in the abstract complex and in the reconstructed solid on both grids. Their projected openings retained **99.59%** and **99.77%** of the reference opening pixels on the finer grid. The unaltered bent plate itself voxelized with a small tunnel at both resolutions. Its reduced solid had none on the finer grid. This shows the sensitivity of a strict voxel-topology comparison on a thin plate.
 
+![Input and reduced silhouettes of the ring and pelvis with the measured opening marked on each](../benchmarks/phase2/projected-openings.png)
+
+Dark teal marks the reference opening. On each reduced silhouette, red marks reference opening pixels that closed. The viewing axis for each specimen is the one used in its measured opening test.
+
 A separate embedding diagnostic found **12–53 intersecting triangle pairs on every half-budget E13 sheet**, including 16 on the scapula and 53 on the ring. It found zero on each of the eight starting sheets. The local orientation and connectivity checks allow distant triangles to cross. This finding matters for downstream sheet editing even where the fidelity gate passed. The diagnostic uses a floating-point BVH and trims shared boundaries. [Intersection counts and example face IDs](../benchmarks/phase2/embedding.csv)
+
+![A marked location on the reduced scapula, a zoom of two intersecting sheet triangles, and a perpendicular cut showing them crossing](../benchmarks/phase2/sheet-intersection.png)
+
+The red circle locates one of the 16 reported pairs on the reduced scapula. The enlarged green and orange triangles have no common vertex. Purple marks their intersection segment. A cut through its midpoint shows the two faces crossing inside the sheet.
 
 ## Small bumps versus a meaningful ridge
 
 Each paired test sampled 4,096 points in material added to the input surface. A positive probe lies outside the base medial solid and inside the variant medial solid at the same coordinate. A small bump passed if at most 20% of those points remained positive after simplification and the center-set displacement stayed within 2% of the reference diagonal at its 95th percentile. We required at least 50% positive contrast before simplification to credit the filter with rejecting a bump.
+
+![Locations of the artificial femur bump and plate ridge, each beside a magnified section through the added material](../benchmarks/phase2/bump-and-ridge.png)
+
+Each red circle marks the center of the cut. The dashed line traces the original surface and the solid line traces the raised surface. Within the added layer, green marks material distinguished by the two reduced representations and tan marks the remainder. The percentages summarize all 4,096 probes across each feature. The cuts use different horizontal and vertical magnifications to make the shallow femur bump visible. The axes give distances in benchmark units.
 
 ![Paired positive probes for eight small MATTopo bump variants and one long ridge before and after half-budget simplification](../benchmarks/phase2/perturbations.png)
 

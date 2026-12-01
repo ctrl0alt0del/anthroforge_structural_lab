@@ -8,7 +8,7 @@ The [interactive atlas](phase1-report.html) includes matched views of the input,
 
 A follow-up tested editable CGAL-guided lofts on all eight unchanged inputs at four profile budgets. The rib reached 91.7% volume overlap. The scapula reached 66.2% and retained self-intersections. Rebuilds, profile archives, topology checks and the single-ring rib edit are in the [loft experiment](cgal-guided-loft.md).
 
-Phase 2 E07–E13 were executed across 57 input complexes. All half-budget E13 outputs reproduced. The score retained the controlled ridge and both measured openings, but seven informative bumps persisted and only the ring passed every baseline criterion. Half-budget sheet intersections were detected on all eight baselines. The tested rule remains unqualified for automatic preprocessing. [Results and limitations](phase2-results.md) · [Reproduction commands](../experiments/phase2/README.md) · [Experiment matrix](../benchmarks/phase2-matrix.csv)
+Phase 2 E07–E13 were executed across 57 input complexes. All half-budget E13 outputs reproduced. The score retained the controlled ridge and both measured openings, but seven informative bumps persisted and only the ring passed every baseline criterion. Half-budget sheet intersections were detected on all eight baselines. The tested rule remains unqualified for automatic preprocessing. [Results and limitations](phase2-results.md) · [Illustrated report with matched views and local cuts](phase2-results.html) · [Reproduction commands](../experiments/phase2/README.md) · [Experiment matrix](../benchmarks/phase2-matrix.csv)
 
 The project-local WSL distribution for reruns is `AFStructuralLab`, with upstream checkouts and builds in `/opt/aflab`. Use the tracked archives to recover geometry on a fresh checkout.
 

@@ -14,8 +14,47 @@ p:has(img){max-width:none;margin:24px 0}img{display:block;width:100%;height:auto
 .table-scroll{overflow:auto;margin:20px 0}table{border-collapse:collapse;width:100%;min-width:575px;font-size:15px;line-height:1.5}td,th{padding:.8em;text-align:left;vertical-align:top;border-bottom:1px solid var(--rule)}thead{background:#e7eeea;color:#173b34}
 tbody tr:nth-child(even){background:#f1f5f1}td:first-child{font-weight:600;min-width:120px}td:nth-child(3){min-width:140px}
 @media(max-width:600px){main{padding:20px 18px 50px}header{padding:14px 18px}h1+p{font-size:18px}}
-@media print{header{color:var(--ink);background:transparent;padding:0}main{padding:0}h2{break-after:avoid}img,tr{break-inside:avoid}.table-scroll{overflow:visible}}
+.figure-open{display:block;position:relative;padding:0;border:0;width:100%;background:transparent;cursor:zoom-in}
+.figure-open:focus-visible,dialog button:focus-visible{outline:3px solid #c95827;outline-offset:3px}
+.figure-open::after{content:"Enlarge";position:absolute;right:8px;bottom:8px;background:#fff;color:var(--green);border:1px solid var(--rule);border-radius:3px;padding:2px 8px;font:13px/1.6 "Inter",Arial,sans-serif}
+dialog{width:min(95vw,1820px);max-width:95vw;max-height:94vh;padding:12px;border:1px solid var(--rule);background:var(--paper)}
+dialog::backdrop{background:#102c29c9}.viewer-actions{display:flex;justify-content:flex-end;gap:8px;margin-bottom:8px}
+dialog button{padding:5px 12px;border:1px solid var(--rule);background:white;color:var(--green);cursor:pointer;font:inherit}
+.figure-view{max-height:78vh;overflow:auto}.figure-view img{width:100%;height:auto;max-height:78vh;object-fit:contain;border:0}
+.figure-view.actual img{width:auto;max-width:none;max-height:none}
+@media print{.figure-open::after,dialog{display:none}header{color:var(--ink);background:transparent;padding:0}main{padding:0}h2{break-after:avoid}img,tr{break-inside:avoid}.table-scroll{overflow:visible}}
 </style>
 </head>
-<body><header>AnthroForge Structural Lab</header><main><!-- report --></main></body>
+<body><header>AnthroForge Structural Lab</header><main><!-- report --></main>
+<dialog aria-label="Enlarged illustration"><div class="viewer-actions">
+<button type="button" id="size" aria-pressed="false">Actual size</button><button type="button" id="close">Close</button>
+</div><div class="figure-view"><img alt=""></div></dialog>
+<script>
+const viewer = document.querySelector("dialog");
+const frame = viewer.querySelector(".figure-view");
+const preview = frame.querySelector("img");
+const size = document.querySelector("#size");
+function setActual(actual) {
+  frame.classList.toggle("actual", actual);
+  size.setAttribute("aria-pressed", String(actual));
+  size.textContent = actual ? "Fit to window" : "Actual size";
+}
+function showFigure(image) {
+  preview.alt = image.alt;
+  preview.src = image.currentSrc;
+  setActual(false);
+  viewer.showModal();
+}
+for (const image of document.querySelectorAll("main img")) {
+  const button = document.createElement("button");
+  button.className = "figure-open";
+  button.setAttribute("aria-label", "Enlarge " + image.alt);
+  button.setAttribute("aria-haspopup", "dialog");
+  image.replaceWith(button);
+  button.append(image);
+  button.addEventListener("click", () => showFigure(image));
+}
+size.addEventListener("click", () => setActual(!frame.classList.contains("actual")));
+document.querySelector("#close").addEventListener("click", () => viewer.close());
+</script></body>
 </html>
