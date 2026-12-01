@@ -12,7 +12,7 @@ Phase 2 E07–E13 were executed across 57 input complexes. All half-budget E13 o
 
 The [guided simplification pilot](guided-pilot.md) tested eight centred clicks and one ridge stroke against the guarded unmarked control. None of seven informative bumps met both feature and local material-preservation limits. The ridge stroke protected 23 centres and 121 incident triangles. All 27 endpoint sheets reproduced with zero detected crossings. Blind operator effort is pending. [Local trial](http://127.0.0.1:63371/guided-input/) · [Reproduction](../experiments/guided/README.md)
 
-The [feature-removal prototype](http://127.0.0.1:63372/) now opens on the original scapula. Its default selection deletes five terminal projections, removes 2.59% of represented volume, and preserves abstract and voxel topology. The separate [mesh and radius editor](http://127.0.0.1:63372/mesh-editor) retains the previous point and stroke operations. [Setup and geometry](../experiments/editor/README.md)
+Anatomical review rejected the terminal-branch deletion as scattered scapula patches. Phase 2 remains failed. The [one-click acromion trial](http://127.0.0.1:63372/?example=acromion) instead selects a connected region on the original surface. Four acromion clicks agreed and measured neighboring structures were spared. The exact root and broader applicability remain unverified. [Implementation and reproduction](../experiments/editor/README.md) · [Probe measurements](../experiments/editor/acromion-results.json)
 
 The project-local WSL distribution for reruns is `AFStructuralLab`, with upstream checkouts and builds in `/opt/aflab`. Use the tracked archives to recover geometry on a fresh checkout.
 

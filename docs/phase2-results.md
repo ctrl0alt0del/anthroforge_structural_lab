@@ -8,7 +8,15 @@ The brown CGAL branches trace paths inside the bone. The green MATTopo triangles
 
 A subsequent pilot tested one centred click to smooth a bump and one stroke to protect a ridge. [Illustrated guided pilot](guided-pilot.md) · [Open the follow-up in the local atlas](http://127.0.0.1:63371/guided-pilot.html)
 
-The [terminal feature-removal prototype](http://127.0.0.1:63372/) uses CGAL branches to select MATTopo support for deletion. Its five-feature scapula preview removes 2.59% of represented volume. The femur bump and controlled plate ridge produced no eligible terminal projections. [Measurements on ten inputs](../experiments/editor/removal-results.json)
+**The terminal-branch prototype also failed anatomical review.** Its default scapula selection removed scattered patches from the blade margins and processes. Terminal disappearance and 2.59% volume loss did not establish that a coherent protrusion had been identified. [Archived experiment](http://127.0.0.1:63372/terminal-trial) · [Original measurements](../experiments/editor/removal-results.json)
+
+### A single click on the scapular acromion
+
+Four different points on the original acromion selected exactly the same 19,102 triangles with one closed boundary. The selected region contains all 826 sampled vertices near the matching clavicle and none of the 1,280 within 3 mm of the matching humerus. The inferred boundary had 93.5% vertex-set overlap (intersection over union) with a rough, independently specified planar boundary at the spine. The precise proximal extent awaits anatomical review. [Run the example](http://127.0.0.1:63372/?example=acromion) · [Reference measurements](../experiments/editor/acromion-results.json)
+
+![Actual single-click acromion selection in orange on the source scapula at left, with the MATTopo removal preview at right](../experiments/editor/acromion-selection.png)
+
+The validated preview removes 376 of 2,378 medial centres and 12.40% of represented volume. The sampled coracoid tip, glenoid contact, medial spine and inferior blade retained all their measured occupied voxels. One extra display voxel of support at the attachment prevented a small spurious tunnel in the first cut. This is one guided specimen-level result. Phase 2 acceptance remains failed.
 
 ## What changed on the scapula
 

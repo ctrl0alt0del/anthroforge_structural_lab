@@ -1,0 +1,62 @@
+{
+  "source_sha256": "c11f4d9cefa775be6962e8c8354ce80d45c9e7e5b332f8b2e290571eeeeab6d3",
+  "clavicle_sha256": "f340050375ea4397a85082fb7bd68ea553d52f4718656599804ecf8f4c7768be",
+  "humerus_sha256": "6e26ad2b9794b136000abe2cc0b54cade989b943214e2149732cc2db2e337dce",
+  "click_vertices": [
+    10211,
+    2725,
+    2686,
+    4811
+  ],
+  "selected_faces": 19102,
+  "area_fraction": 0.09724086461097886,
+  "approximate_reference_vertex_iou": 0.9349031920460492,
+  "metrics": {
+    "removed": 376,
+    "fraction": 0.12404961984793918,
+    "inset": 1,
+    "vertices": 2002,
+    "faces": 4065,
+    "iou": 0.8419519189700408,
+    "betti": [
+      1,
+      0,
+      0
+    ],
+    "crossings": 0,
+    "opening": null
+  },
+  "native_sha256": "984cf1dfc78a65c3a0be0e6429dab74d9aa090ea1fc79d60a4a2755d9d2c3e5d",
+  "probes": {
+    "coracoid_tip": {
+      "source_vertices": 305,
+      "selected_vertices": 0,
+      "original_voxels_within_4mm": 111,
+      "removed_voxels_within_4mm": 0
+    },
+    "medial_spine": {
+      "source_vertices": 40,
+      "selected_vertices": 0,
+      "original_voxels_within_4mm": 265,
+      "removed_voxels_within_4mm": 0
+    },
+    "inferior_blade": {
+      "source_vertices": 305,
+      "selected_vertices": 0,
+      "original_voxels_within_4mm": 130,
+      "removed_voxels_within_4mm": 0
+    },
+    "clavicular_contact": {
+      "source_vertices": 826,
+      "selected_vertices": 826,
+      "original_voxels_within_4mm": 307,
+      "removed_voxels_within_4mm": 307
+    },
+    "humeral_contact": {
+      "source_vertices": 1280,
+      "selected_vertices": 0,
+      "original_voxels_within_4mm": 1107,
+      "removed_voxels_within_4mm": 0
+    }
+  }
+}

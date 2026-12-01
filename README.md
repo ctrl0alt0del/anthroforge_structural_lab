@@ -1,6 +1,6 @@
 # AnthroForge Structural Lab
 
-[Open the bone feature-removal prototype](http://127.0.0.1:63372/) · [Prototype setup and controls](experiments/editor/README.md)
+[Try one-click acromion selection](http://127.0.0.1:63372/?example=acromion) · [Prototype setup and controls](experiments/editor/README.md)
 
 A portable C++17/CMake research sandbox for inverse procedural mesh modeling: mixed-dimensional medial complexes, multiscale simplification, axial parameterization and eventually editable SCPs. Phase 0 and the initial Phase 1 extraction comparison are complete. The [Phase 1 decision](docs/phase1-decision.md) compares six experiments across eight specimens and identifies MATTopo as the Phase 2 research candidate.
 

@@ -2,13 +2,13 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Feature removal · AnthroForge</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/editor.css"><link rel="stylesheet" href="/features.css">
 <script type="importmap">{"imports":{"three":"/lib/three.module.js"}}</script></head>
-<body><header><strong><i></i> AnthroForge</strong><span>Structural Lab</span><a href="/mesh-editor">Mesh &amp; radius editor ↗</a></header>
-<main><div class="title"><div><p>Phase 2 / Structural simplification</p><h1>Remove bone features</h1></div>
+<body><header><strong><i></i> AnthroForge</strong><span>Structural Lab</span><a href="/">Single-point feature editor ↗</a><a href="/mesh-editor">Mesh &amp; radius editor ↗</a></header>
+<main><div class="title"><div><p>Archived Phase 2 experiment</p><h1>Terminal-branch removal</h1></div>
 <label class="case">Specimen<select id="case"><optgroup label="Anatomical inputs"><option value="scapula">Scapula</option><option value="rib">Rib</option><option value="femur">Femur</option><option value="pelvis">Pelvis</option></optgroup>
 <optgroup label="Controls"><option value="branch">Y branch · remove one arm</option><option value="ring">Ring</option><option value="curved_tube">Curved tube</option><option value="bent_plate">Bent plate</option><option value="femur_bump">Femur · added bump</option><option value="ridge">Plate · long ridge</option></optgroup></select></label></div>
 <div class="layout"><aside><h2>Terminal projections</h2>
 <label for="limit">Preselect by individual volume</label><select id="limit"><option value="0">Choose individually</option><option value=".0025">Up to 0.25% each</option><option value=".005">Up to 0.5% each</option><option value=".01" selected>Up to 1% each</option><option value=".02">Up to 2% each</option><option value=".05">Up to 5% each</option></select>
-<p class="hint">Checked projections are marked for removal. Uncheck any feature you want to keep.</p>
+<p class="hint">The scapula trial selected scattered patches and failed anatomical review. Checked entries replay graph-tip deletions.</p>
 <fieldset id="list" aria-label="Projections to remove"></fieldset><p id="none" hidden>No distinct terminal projection passed the removal test on this input. Broad ridges and shallow bumps can share support with the surrounding bone.</p>
 <div class="actions"><button id="apply" disabled>Apply removal</button><button id="undo" disabled>Undo removal</button></div>
 <div id="exports"><label for="format">Export applied result</label><div><select id="format"><option value="ma">Medial structure (.ma)</option><option value="obj">Represented solid (.obj)</option></select><button id="download" disabled>Save ↓</button></div></div></aside>

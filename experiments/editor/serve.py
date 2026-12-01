@@ -11,12 +11,13 @@ from urllib.parse import urlsplit
 
 from model import CASES_BY_ID, recipe, result, specimen
 from display import inputs, section, view
+from part_edit import part_operation
 from pruning import catalogue, comparison, exported, selection, signature
 
 HERE = Path(__file__).resolve().parent
 THREE = Path(os.environ.get("AFLAB_THREE",HERE/"node_modules/three"))
-ASSETS = {"/":"features.html","/mesh-editor":"index.html",**{"/"+p:p for p in
-          ("editor.css","editor.js","viewport.js","section.js","features.js","features.css")}}
+ASSETS = {"/":"pick.html","/terminal-trial":"features.html","/mesh-editor":"index.html",**{"/"+p:p for p in
+          ("editor.css","editor.js","viewport.js","section.js","features.js","features.css","pick.js","pick.css","scapula-example.json")}}
 LIBRARIES = {"three.module.js":"build/three.module.js","three.core.js":"build/three.core.js",
              "OrbitControls.js":"examples/jsm/controls/OrbitControls.js"}
 LOCK = threading.Lock()
@@ -46,21 +47,34 @@ def feature_data(route, key, data):
     return "application/json",json.dumps(response,separators=(",",":"),allow_nan=False).encode()
 
 
+def part_response(route, key, data):
+    response = part_operation(route,key,data)
+    if isinstance(response,tuple):
+        return response
+    return "application/json",json.dumps(response,separators=(",",":"),allow_nan=False).encode()
+
+
 def operation(route, data):
     key = data["case"]
     if key not in CASES_BY_ID:
         raise ValueError("Unknown Phase 2 specimen.")
+    if route in ("/api/part-input","/api/part-pick","/api/part-preview","/api/part-export"):
+        return part_response(route,key,data)
     if route in ("/api/features","/api/prune","/api/prune-export"):
         return feature_data(route,key,data)
     if route=="/api/export":
         return "application/octet-stream",result(key,recipe(key,data["draft"]))[1]
     if route=="/api/input":
         response = inputs(key)
-    elif route=="/api/preview":
-        response = preview(key,data)
     else:
-        raise ValueError("Unknown editor operation.")
+        return legacy_preview(route,key,data)
     return "application/json",json.dumps(response,separators=(",",":"),allow_nan=False).encode()
+
+
+def legacy_preview(route, key, data):
+    if route!="/api/preview":
+        raise ValueError("Unknown editor operation.")
+    return "application/json",json.dumps(preview(key,data),separators=(",",":"),allow_nan=False).encode()
 
 
 class Editor(BaseHTTPRequestHandler):

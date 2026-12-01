@@ -189,3 +189,36 @@ export function focusRegion(point,span) {
 export function resetGeometry() {
     roots.forEach(clear);clear(marks);clear(lossGroup);pickMesh=null;sourceData=null;render();
 }
+
+export function showPart(source, selection, solid) {
+    roots.forEach(clear);clear(marks);clear(lossGroup);
+    sourceData=source;marks.visible=true;
+    pickMesh=build(roots[0],source,false,0xd8cba8);
+    build(roots[1],solid,false,0xd8cba8);
+    if(selection) {
+        const pos=pickMesh.geometry.attributes.position;
+        const geo=indexed(pos,array(selection,Uint32Array));
+        geo.setAttribute("normal",pickMesh.geometry.attributes.normal);
+        const mat=new T.MeshPhongMaterial({color:0xe57539,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
+        primitive(roots[0],geo,mat,T.Mesh);
+    }
+    render();
+}
+
+export function clickSurface(callback) {
+    let press=null;
+    canvas.addEventListener("pointerdown",e=>{press=e.button===0?[e.clientX,e.clientY,e.pointerId]:null;});
+    canvas.addEventListener("pointercancel",()=>{press=null;});
+    canvas.addEventListener("pointerup",e=>{
+        const start=press;press=null;
+        if(!start || e.pointerId!==start[2] || Math.hypot(e.clientX-start[0],e.clientY-start[1])>4) return;
+        const id=hit(e);
+        if(id!==null) callback(id);
+    });
+}
+
+export function orient(direction,up) {
+    camera.up.fromArray(up).normalize();
+    camera.position.fromArray(direction).normalize().multiplyScalar(2.3);
+    camera.zoom=1;orbit.target.set(0,0,0);orbit.update();render();
+}
