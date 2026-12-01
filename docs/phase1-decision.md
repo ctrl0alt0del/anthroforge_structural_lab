@@ -1,5 +1,7 @@
 # Phase 1 decision — raw structural extraction
 
+[Open the interactive Phase 1 atlas](phase1-report.html) to compare the meshes, reconstructions and individual run records in a browser.
+
 **Carry MATTopo’s mixed-dimensional medial mesh into Phase 2 as the primary research candidate.** On the common configuration it produced connected, correctly looped, thinned meshes on seven of eight specimens. Each met the pre-existing fine surface-error threshold. The eighth specimen, the scapula, produced a usable raw mesh but failed during thinning. A second tetrahedralization of the same boundary yielded a thinned scapula with the expected topology and a volumetric IoU of 0.964. Tetrahedralization sensitivity is a qualification condition for this method.
 
 The initial benchmark contains four anatomical specimens and four synthetic controls. The [experiment matrix](../benchmarks/phase1-matrix.csv) gives all 48 experiment–specimen dispositions. The [measurement table](../benchmarks/phase1-comparison/summary.csv) covers 26 historical results, 32 matched-site controls and 48 upstream stage outputs or dispositions. Two ring replay and two scapula sensitivity records are reported separately. Source hashes, raw geometry, failure logs, diagrams and reproduction commands accompany the results. [Evidence archives](../benchmarks/phase1-comparison/archives) · [Reproduction guide](../experiments/phase1/README.md)

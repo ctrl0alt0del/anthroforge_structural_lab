@@ -2,6 +2,8 @@
 
 A portable C++17/CMake research sandbox for inverse procedural mesh modeling: mixed-dimensional medial complexes, multiscale simplification, axial parameterization and eventually editable SCPs. Phase 0 and the initial Phase 1 extraction comparison are complete. The [Phase 1 decision](docs/phase1-decision.md) compares six experiments across eight specimens and identifies MATTopo as the Phase 2 research candidate.
 
+Open the [illustrated Phase 1 atlas](docs/phase1-report.html) in a browser to compare eight specimens, inspect all 70 CGAL contraction stages and filter the measured run records. The HTML file also works offline.
+
 ## Continue in Codex (v0.4.1 handoff)
 
 Start at [AGENTS.md](AGENTS.md), [local research handoff](docs/handoff.md) and [full eight-phase roadmap](docs/roadmap.md). They preserve the research objective, algorithm comparison, E01–E19 experiment IDs, acceptance hypotheses, current limitations and next local steps. The [48-row experiment matrix](benchmarks/phase1-matrix.csv) records the completed Phase 1 comparison.

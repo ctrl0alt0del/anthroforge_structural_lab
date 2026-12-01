@@ -2,6 +2,8 @@
 
 Phase 1 closed on 1 December 2026. MATTopo is the candidate for Phase 2 simplification on the initial eight specimens. Seven primary runs produced qualifying thinned meshes. The scapula required a second boundary-preserving tetrahedralization to complete thinning. Keep its primary failure, raw result and successful alternative in the comparison. Read the [decision and measurements](phase1-decision.md), [48-row experiment matrix](../benchmarks/phase1-matrix.csv) and [reproduction guide](../experiments/phase1/README.md).
 
+The [interactive atlas](phase1-report.html) includes matched views of the input, medial mesh and reconstructed solid, plus the stage-by-stage CGAL screen and filterable records. Open the HTML in a browser.
+
 Phase 2 remains open. Its first experiment compares simplification against the recorded raw outputs using reconstruction, topology, local thickness and localized holes. The project-local WSL distribution for reruns is `AFStructuralLab`, with upstream checkouts and builds in `/opt/aflab`. Use the tracked archives to recover geometry on a fresh checkout.
 
 ---

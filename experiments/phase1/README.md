@@ -76,3 +76,14 @@ python tools/phase1_compare.py runs/phase1-sensitivity runs/sensitivity-check --
 ```
 
 The ordinary scapula allocation failure is preserved in its specimen archive. GNU time reports wall time and peak process RSS. The MATFP timing starts after preprocessing, and RSS excludes GPU memory. The per-run `frame.txt` and aligned exports allow reconstruction on the original benchmark grid. Re-execution can change timestamps or element order. Artifact SHA-256 values identify the recorded run. The aggregate CSV and experiment matrix use those recorded results.
+
+## Regenerate the illustrated web report
+
+Open `docs/phase1-report.html` directly in a browser for the offline edition. To rebuild it, restore the evidence archives as described above, then run these commands from the repository root in the Phase 1 Python environment.
+
+```sh
+python tools/phase1_web/figures.py
+python tools/phase1_web/build.py
+```
+
+The figure generator derives both views from each reference specimen’s principal axes and uses one orthographic camera per view for all stages. For each nonempty reconstruction it checks the occupied-voxel count against the finer recorded measurement. The standalone build embeds the figures and data. For a static web server, pass `--site <output-directory>` to the second command to write an index and separately loadable images. Both editions link to the same pinned research records.
