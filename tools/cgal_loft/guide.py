@@ -10,27 +10,27 @@ def unit(vector):
     return vector / length
 
 
-def walk(start, neighbor, adjacency, remaining):
+def walk(start, neighbor, adjacency, remaining, stops=()):
     chain = [start, neighbor]
     remaining.remove(tuple(sorted(chain)))
-    while chain[-1] != start and len(adjacency[chain[-1]]) == 2:
+    while chain[-1] != start and chain[-1] not in stops and len(adjacency[chain[-1]]) == 2:
         after = next(i for i in adjacency[chain[-1]] if i != chain[-2])
         remaining.remove(tuple(sorted((chain[-1], after))))
         chain.append(after)
     return chain
 
 
-def chains(edges):
+def chains(edges, stops=()):
     remaining = {tuple(sorted(map(int, pair))) for pair in edges}
     adjacency = defaultdict(set)
     for a, b in remaining:
         adjacency[a].add(b)
         adjacency[b].add(a)
     paths = []
-    for start in sorted(i for i in adjacency if len(adjacency[i]) != 2):
+    for start in sorted(i for i in adjacency if len(adjacency[i]) != 2 or i in stops):
         for neighbor in sorted(adjacency[start]):
             if tuple(sorted((start, neighbor))) in remaining:
-                paths.append(walk(start, neighbor, adjacency, remaining))
+                paths.append(walk(start, neighbor, adjacency, remaining, stops))
     while remaining:
         paths.append(walk(*min(remaining), adjacency, remaining))
     return paths, {i for i in adjacency if len(adjacency[i]) == 1}

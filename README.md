@@ -91,6 +91,10 @@ python tools/render_inventory.py --dataset runs/phase0-reproduction --out runs/p
 
 `aflab_intersections` is a C++17 BVH triangle intersection diagnostic, built by CMake. If using a custom build directory, set `AFLAB_INTERSECTIONS` to its executable path. It is not an exact-predicate certificate. The approximate isotropic remesher runs on CPU with stage-level topology/intersection rejection. The experiment runner rejects intentionally damaged inputs unless explicitly permitted. See [Phase 0 protocol](docs/phase0.md) and `benchmarks/phase0-v2/acceptance.json` for measured limits and Phase 1 provisional thresholds. All implementation and validation here ran on Linux; Windows compilation remains untested.
 
+## Phase 2 simplification
+
+The [first branch-length experiment](docs/phase2.md) measures the geometry and topology retained when short terminal branches are removed from CGAL and MATTopo outputs.
+
 ## Phase 1 extraction comparison
 
 The [decision report](docs/phase1-decision.md) gives the measured outcomes, [visual comparisons](benchmarks/phase1-comparison/anatomy.png) and the qualification for Phase 2. The [reproduction guide](experiments/phase1/README.md) covers the upstream executables, measured configurations and evidence archives.

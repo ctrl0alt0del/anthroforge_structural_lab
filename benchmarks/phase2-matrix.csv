@@ -1,0 +1,8 @@
+experiment,strategy,status,evidence
+E07,Terminal branch length,baseline_sweep_and_two_CGAL_bump_controls_measured,phase2-e07/summary.csv
+E08,Relative medial radius,planned,
+E09,Original surface coverage,planned,
+E10,Scale Axis Transform,planned,
+E11,Persistence across abstraction levels,planned,
+E12,Reconstruction error after feature removal,planned,
+E13,Combined significance score,planned,

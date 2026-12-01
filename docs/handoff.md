@@ -8,7 +8,9 @@ The [interactive atlas](phase1-report.html) includes matched views of the input,
 
 A follow-up tested editable CGAL-guided lofts on all eight unchanged inputs at four profile budgets. The rib reached 91.7% volume overlap. The scapula reached 66.2% and retained self-intersections. Rebuilds, profile archives, topology checks and the single-ring rib edit are in the [loft experiment](cgal-guided-loft.md).
 
-Phase 2 remains open. Its first experiment compares simplification against the recorded raw outputs using reconstruction, topology, local thickness and localized holes. The project-local WSL distribution for reruns is `AFStructuralLab`, with upstream checkouts and builds in `/opt/aflab`. Use the tracked archives to recover geometry on a fresh checkout.
+Phase 2 is in progress. [E07 results](phase2.md) cover 130 settings on archived CGAL graphs, raw and thinned MATTopo meshes, and two CGAL bump controls. At 10%, length pruning removed two meaningful femur graph branches and found zero eligible branches on the eight thinned MATTopo meshes. E08 relative medial radius is next. [Phase 2 matrix](../benchmarks/phase2-matrix.csv)
+
+The project-local WSL distribution for reruns is `AFStructuralLab`, with upstream checkouts and builds in `/opt/aflab`. Use the tracked archives to recover geometry on a fresh checkout.
 
 ---
 

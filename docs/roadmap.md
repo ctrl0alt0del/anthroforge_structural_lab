@@ -33,7 +33,9 @@ The [decision report](phase1-decision.md) evaluates eight baseline specimens, th
 
 MATTopo qualifies as the primary Phase 2 research candidate on seven primary cases. The raw scapula was recovered using batched GPU transfers. Upstream thinning failed on that tessellation and passed on a second tetrahedralization of the identical boundary. The surface-error, thickness, reconstruction, localized openings and topology measurements remain separate. Q-MAT+ has no measured release in this comparison. See the [reproduction guide](../experiments/phase1/README.md) for versions, patches, commands, archives and hardware.
 
-## Phase 2 — Structural simplification and protrusion rejection (planned)
+## Phase 2 — Structural simplification and protrusion rejection (in progress)
+
+The [first E07 sweep](phase2.md) measures terminal branch length on the eight baseline specimens and two synthetic Y bump controls. The [Phase 2 matrix](../benchmarks/phase2-matrix.csv) tracks E07–E13.
 
 | ID | Experiment |
 |---|---|
