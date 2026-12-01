@@ -12,14 +12,14 @@ from features import connected_region, network, peel
 from model import specimen
 from pruning import lattice_mask, reference, save_subset, shape, skin, subset, validate
 from medial_volume import surface_from_mask
-from surface_parts import parts, pick
+from surface_parts import parts, single_boundary
+from selection_control import Settings, resolve, rim_vertices, settings
+from relief import capped_surface, relief
 
 
 def attachment(case, patch, faces):
     mesh = case.surface
-    adj = mesh.face_adjacency
-    edges = mesh.face_adjacency_edges[faces[adj[:,0]]!=faces[adj[:,1]]]
-    rim = mesh.vertices[np.unique(edges)]
+    rim = mesh.vertices[rim_vertices(mesh,faces)]
     centre = rim.mean(0)
     normal = np.linalg.svd(rim-centre,full_matrices=False)[2][-1]
     normal *= np.sign((mesh.vertices[patch].mean(0)-centre)@normal)
@@ -61,6 +61,11 @@ def edit(key, index):
     case = specimen(key)
     _,vertices,faces = parts(key)[index]
     members,heights = attachment(case,vertices,faces)
+    return checked_cut(key,members,heights)
+
+
+def checked_cut(key, members, heights):
+    case = specimen(key)
     graph = network(case.model)
     pitch = reference(key)[0][1]
     for inset in (0,1,2):
@@ -85,24 +90,60 @@ def source_hash(key):
     return sha256(specimen(key).path.read_bytes()).hexdigest()
 
 
-def picked_data(key, vertex):
-    index = pick(key,vertex)
-    faces = parts(key)[index][2]
+def picked_data(key, vertex, options=Settings("part")):
+    patch = resolve(key,vertex,options)
     surface = specimen(key).surface
-    return dict(triangles=encoded(surface.faces[faces],"<u4"),count=int(faces.sum()),
-                area=float(surface.area_faces[faces].sum()/surface.area))
+    return dict(triangles=encoded(surface.faces[patch.faces],"<u4"),count=int(patch.faces.sum()),
+                method=patch.method,area=float(surface.area_faces[patch.faces].sum()/surface.area))
+
+
+@lru_cache(maxsize=16)
+def extended_cut(key, vertex, options):
+    case = specimen(key)
+    patch = resolve(key,vertex,options)
+    if not single_boundary(case.surface,patch.faces):
+        raise ValueError("Surface selected. This region needs more than one attachment cut.")
+    sites = case.model[0]
+    members,planar = attachment(case,patch.vertices,patch.faces)
+    try:
+        return checked_cut(key,members,planar)
+    except ValueError:
+        rim = case.surface.vertices[rim_vertices(case.surface,patch.faces)]
+        return checked_cut(key,members,cKDTree(rim).query(sites)[0])
+
+
+@lru_cache(maxsize=12)
+def relief_edit(key, vertex, options):
+    case = specimen(key)
+    region = resolve(key,vertex,options)
+    target,count = capped_surface(case.surface,relief(key,vertex,options.scale),region.vertices)
+    stats = dict(changed=count,fraction=float(1-target.volume/case.surface.volume))
+    return target,stats
+
+
+def relief_response(route, key, vertex, options, kind):
+    target,stats = relief_edit(key,vertex,options)
+    if route=="/api/part-preview":
+        return dict(solid=geometry(specimen(key),target.vertices,target.faces),stats=stats,method="relief")
+    if kind!="obj":
+        raise ValueError("A surface relief edit exports the edited source surface as OBJ.")
+    return "text/plain",target.export(file_type="obj").encode()
 
 
 def part_operation(route, key, data):
     if route=="/api/part-input":
         return source_data(key)
     vertex = data.get("vertex")
+    options = settings(data.get("settings",{"mode":"part"}))
     if route=="/api/part-pick":
-        return picked_data(key,vertex)
-    native,mask,stats = edit(key,pick(key,vertex))
+        return picked_data(key,vertex,options)
+    patch = resolve(key,vertex,options)
+    if patch.method=="relief":
+        return relief_response(route,key,vertex,options,data.get("format"))
+    native,mask,stats = extended_cut(key,vertex,options) if options.reach else edit(key,patch.index)
     lattice,_ = reference(key)
     if route=="/api/part-preview":
-        return dict(solid=skin(specimen(key),lattice,mask),stats=stats)
+        return dict(solid=skin(specimen(key),lattice,mask),stats=stats,method="part")
     return export_part(native,mask,lattice,data.get("format"))
 
 

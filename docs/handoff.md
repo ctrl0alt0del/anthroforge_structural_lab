@@ -14,6 +14,8 @@ The [guided simplification pilot](guided-pilot.md) tested eight centred clicks a
 
 Anatomical review rejected the terminal-branch deletion as scattered scapula patches. Phase 2 remains failed. The [one-click acromion trial](http://127.0.0.1:63372/?example=acromion) instead selects a connected region on the original surface. Four acromion clicks agreed and measured neighboring structures were spared. The exact root and broader applicability remain unverified. [Implementation and reproduction](../experiments/editor/README.md) · [Probe measurements](../experiments/editor/acromion-results.json)
 
+The [adjustable picker](http://127.0.0.1:63372/?example=ridge) adds a geodesic boundary offset and a separate scale for low surface details. A formerly excluded scapula root point now selects the wider patch. The plate ridge has a validated source-surface edit, while the femur bump was selectable but failed cap validation. Replay `experiments/editor/check_extent.py` with the paired shoulder inputs. [Measurements](../experiments/editor/extent-results.json)
+
 The project-local WSL distribution for reruns is `AFStructuralLab`, with upstream checkouts and builds in `/opt/aflab`. Use the tracked archives to recover geometry on a fresh checkout.
 
 ---

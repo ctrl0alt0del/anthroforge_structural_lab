@@ -1,0 +1,81 @@
+{
+  "scapula": {
+    "original_faces": 19102,
+    "extended_faces": 26199,
+    "extended_area": 0.14462648336718437,
+    "root_click": 19065,
+    "root_inside_original": false,
+    "root_click_matches": true,
+    "stats": {
+      "removed": 497,
+      "fraction": 0.17650696642293282,
+      "inset": 0,
+      "vertices": 1881,
+      "faces": 3806,
+      "iou": 0.7920216176605295,
+      "betti": [
+        1,
+        0,
+        0
+      ],
+      "crossings": 0,
+      "opening": null
+    },
+    "probes": {
+      "coracoid_tip": {
+        "source_vertices": 305,
+        "selected_vertices": 0,
+        "original_voxels_within_4mm": 111,
+        "removed_voxels_within_4mm": 0
+      },
+      "medial_spine": {
+        "source_vertices": 40,
+        "selected_vertices": 0,
+        "original_voxels_within_4mm": 265,
+        "removed_voxels_within_4mm": 0
+      },
+      "inferior_blade": {
+        "source_vertices": 305,
+        "selected_vertices": 0,
+        "original_voxels_within_4mm": 130,
+        "removed_voxels_within_4mm": 0
+      },
+      "clavicular_contact": {
+        "source_vertices": 826,
+        "selected_vertices": 826,
+        "original_voxels_within_4mm": 307,
+        "removed_voxels_within_4mm": 307
+      },
+      "humeral_contact": {
+        "source_vertices": 1280,
+        "selected_vertices": 0,
+        "original_voxels_within_4mm": 1107,
+        "removed_voxels_within_4mm": 0
+      }
+    }
+  },
+  "ridge": {
+    "reach_percent": 0.5,
+    "fit_radius_percent": 25,
+    "crest_clicks": [
+      18,
+      2351,
+      1679,
+      2423
+    ],
+    "identical_selections": true,
+    "faces": 172,
+    "recall_above_12pct_peak": 1.0,
+    "outside_vertex_drift": 0.0,
+    "volume_removed_over_added": 0.8941791655067937,
+    "changed": 113,
+    "fraction": 0.07237839222088205
+  },
+  "femur_bump": {
+    "source_area": 0.0046711261567432515,
+    "recall_above_12pct_peak": 0.9382716049382716,
+    "selected_vertices": 94,
+    "cap_passed": false,
+    "reason": "Surface selected. This cap would fold or open the mesh. Adjust the fit radius or boundary."
+  }
+}

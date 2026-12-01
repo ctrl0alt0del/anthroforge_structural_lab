@@ -6,3 +6,10 @@
 
 #compare{position:absolute;left:calc(50% + 8px);bottom:8px;font-size:11px;background:#334e47;color:white;border:0;padding:4px 8px}
 @media(max-width:600px){#compare{bottom:38px;max-width:44%}}
+
+.selection-controls{display:grid;grid-template-columns:minmax(145px,.6fr) 1fr 1fr;gap:clamp(10px,2vw,34px);align-items:start;border-top:1px solid #d5dcd1;padding:12px 0}
+.selection-controls label{display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px 8px}.selection-controls select,.selection-controls input,.selection-controls small{grid-column:1/-1;width:100%;margin:0}
+.selection-controls input{height:20px}.selection-controls output{font-variant-numeric:tabular-nums}.selection-controls small{font-size:11px;font-weight:400}
+.selection-controls label:has(:disabled){opacity:.6}@media(max-width:650px){.selection-controls{grid-template-columns:1fr 1fr}.selection-controls label:first-child{grid-column:1/-1;grid-template-columns:auto minmax(120px,1fr)}.selection-controls select{grid-column:2;width:auto}.selection-controls small{font-size:10px}}
+
+#focus{position:absolute;left:8px;bottom:8px;font-size:11px;background:#334e47;color:white;border:0;padding:4px 8px}

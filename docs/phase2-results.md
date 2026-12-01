@@ -18,6 +18,16 @@ Four different points on the original acromion selected exactly the same 19,102 
 
 The validated preview removes 376 of 2,378 medial centres and 12.40% of represented volume. The sampled coracoid tip, glenoid contact, medial spine and inferior blade retained all their measured occupied voxels. One extra display voxel of support at the attachment prevented a small spurious tunnel in the first cut. This is one guided specimen-level result. Phase 2 acceptance remains failed.
 
+### Adjustable boundaries and raised surface details
+
+A +8% surface-distance offset expands the scapula selection from 19,102 to 26,199 triangles. A point toward the root, outside the neutral patch, now selects that same enlarged patch. Its removal passed both topology grids and retained all occupied samples near the four protected landmarks. The offset was chosen for inspection; the full anatomical boundary has not been established. [Try the wider acromion](http://127.0.0.1:63372/?example=acromion)
+
+![Acromion selection extended toward the scapular spine and the corresponding removal preview](../experiments/editor/acromion-extended.png)
+
+The plate ridge has a long attachment along its base and produced no proposal in the original protrusion search. With a 25% relief fit radius and +0.5% boundary offset, four crest clicks selected the same region. All 91 control vertices above 12% of peak added height were selected. The surface edit reduced volume by 89.4% of the known added volume. Ridge edits export as a source-surface OBJ. On the femur control a smaller radius captured most of the added bump, but the cap failed the fold check. [Inspect the small bump](http://127.0.0.1:63372/?example=bump). Phase 2 remains unqualified across bones. [Try the plate ridge](http://127.0.0.1:63372/?example=ridge) · [Full measurements](../experiments/editor/extent-results.json)
+
+![Orange shows the selected ridge along the curved plate. The right view shows the edited source surface.](../experiments/editor/ridge-selection.png)
+
 ## What changed on the scapula
 
 The repaired Phase 1 scapula starts with 2,378 medial vertices, 4,831 sheet triangles and 96.26% volume overlap with the reference bone. All five mesh simplifiers reached 1,189 vertices. Keeping vertices that supported more sampled surface area gave **95.69%** overlap. Keeping the vertices with the largest relative radii gave **80.54%**. The combined score gave **94.62%** with 2,681 sheet triangles. Thin parts of this specimen can carry substantial surface area even when their medial balls are small. [Per-setting measurements](../benchmarks/phase2/summary.csv)

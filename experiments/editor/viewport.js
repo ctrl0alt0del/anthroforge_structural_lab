@@ -222,3 +222,10 @@ export function orient(direction,up) {
     camera.position.fromArray(direction).normalize().multiplyScalar(2.3);
     camera.zoom=1;orbit.target.set(0,0,0);orbit.update();render();
 }
+
+export function focusPart(triangles) {
+    if(!triangles || !pickMesh) return;
+    const pos=pickMesh.geometry.attributes.position,box=new T.Box3(),point=new T.Vector3();
+    for(const id of array(triangles,Uint32Array)) box.expandByPoint(point.fromBufferAttribute(pos,id));
+    focusRegion(box.getCenter(new T.Vector3()).toArray(),box.getSize(new T.Vector3()).length());
+}

@@ -9,3 +9,4 @@ E13,Combined percentile ranks,measured_failed_predeclared_acceptance,phase2/gate
 guided,Guarded E13 with one surface click or ridge stroke,zero_of_seven_informative_bumps_meet_feature_and_collateral_limits_ridge_stars_preserved,guided-pilot/results.json
 guided_prune,CGAL terminal guides with MATTopo support deletion,measured_ten_inputs_rejected_scattered_scapula_patches,../experiments/editor/removal-results.json
 point_pick,Single surface click with closed attachment contour and guarded medial deletion,one_scapula_four_clicks_agree_anatomical_boundary_unreviewed_phase2_failed,../experiments/editor/acromion-results.json
+point_extent,Geodesic boundary offset and scaled relief fit,wider_scapula_and_ridge_edit_measured_femur_bump_selectable_cap_rejected,../experiments/editor/extent-results.json

@@ -1,0 +1,20 @@
+{
+  "sourceHash": "3522ed1722b3cfb6a4a0d2f6d60fc6e18669eace6b5655d79d5a72193487c566",
+  "vertex": 661,
+  "direction": [
+    0.16,
+    0.71,
+    0.69
+  ],
+  "up": [
+    0,
+    0,
+    1
+  ],
+  "name": "bump",
+  "settings": {
+    "mode": "relief",
+    "scale": 6,
+    "reach": 0
+  }
+}

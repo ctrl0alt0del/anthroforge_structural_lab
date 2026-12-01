@@ -17,7 +17,7 @@ from pruning import catalogue, comparison, exported, selection, signature
 HERE = Path(__file__).resolve().parent
 THREE = Path(os.environ.get("AFLAB_THREE",HERE/"node_modules/three"))
 ASSETS = {"/":"pick.html","/terminal-trial":"features.html","/mesh-editor":"index.html",**{"/"+p:p for p in
-          ("editor.css","editor.js","viewport.js","section.js","features.js","features.css","pick.js","pick.css","scapula-example.json")}}
+          ("editor.css","editor.js","viewport.js","section.js","features.js","features.css","pick.js","pick.css","scapula-example.json","ridge-example.json","bump-example.json")}}
 LIBRARIES = {"three.module.js":"build/three.module.js","three.core.js":"build/three.core.js",
              "OrbitControls.js":"examples/jsm/controls/OrbitControls.js"}
 LOCK = threading.Lock()
