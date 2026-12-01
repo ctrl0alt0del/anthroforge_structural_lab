@@ -2,6 +2,8 @@
 
 Phase 1 closed on 1 December 2026. MATTopo is the candidate for Phase 2 simplification on the initial eight specimens. Seven primary runs produced qualifying thinned meshes. The scapula required a second boundary-preserving tetrahedralization to complete thinning. Keep its primary failure, raw result and successful alternative in the comparison. Read the [decision and measurements](phase1-decision.md), [48-row experiment matrix](../benchmarks/phase1-matrix.csv) and [reproduction guide](../experiments/phase1/README.md).
 
+The [scapula thinning diagnosis](phase1-decision.md#why-the-primary-scapula-thinning-stopped) traces a missing restricted power-edge segment to an unpaired medial face and confirms the exception with the archived CPU input.
+
 The [interactive atlas](phase1-report.html) includes matched views of the input, medial mesh and reconstructed solid, plus the stage-by-stage CGAL screen and filterable records. Open the HTML in a browser.
 
 A follow-up tested editable CGAL-guided lofts on all eight unchanged inputs at four profile budgets. The rib reached 91.7% volume overlap. The scapula reached 66.2% and retained self-intersections. Rebuilds, profile archives, topology checks and the single-ring rib edit are in the [loft experiment](cgal-guided-loft.md).

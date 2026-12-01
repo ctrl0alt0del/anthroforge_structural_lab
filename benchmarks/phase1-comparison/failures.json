@@ -8,6 +8,66 @@
     "stderr": "runs/phase1-final/mattopo/scapula/work/stderr.log",
     "log": "runs/phase1-batch/mattopo/scapula/work/stdout.log",
     "exit_code": 1,
-    "reason": "Full-array allocation exhausted GPU memory. Batched transfers completed raw extraction on the same 407385 tetrahedra. Upstream thinning terminated before a processed mesh was exported."
+    "reason": "Full-array allocation exhausted GPU memory. Batched transfers completed raw extraction on the same 407385 tetrahedra. Upstream thinning terminated before a processed mesh was exported.",
+    "diagnosis": {
+      "stage": "tetrahedron-face thinning on the CPU after successful batched extraction",
+      "release_exception": "std::out_of_range (map::at)",
+      "stack": [
+        "MainGuiWindow::auto_all_non_cad",
+        "prune",
+        "prune_tets_while_iteration",
+        "postprocess_dupcnt_tet_face"
+      ],
+      "lookup": "mat.dup_f2e.at(fid)",
+      "index_base": 0,
+      "medial_tet_id": 1437,
+      "face_id": 5918,
+      "sphere_ids": [
+        1707,
+        1708,
+        1709
+      ],
+      "face_multiplicity": 2,
+      "incident_edge_ids": [
+        6155,
+        6156,
+        6162
+      ],
+      "incident_edge_multiplicities": [
+        1,
+        1,
+        1
+      ],
+      "duplicate_face_to_edge_map_size": 0,
+      "primary_input_tet_mesh_sha256": "9d0ffb4eaf0c3841aec28fe28e40817f12b51aeb360b1efb08a855b6a9f29312",
+      "primary_raw_ma_dup_sha256": "eaffd57f85397545d5cd2370511017d48cc4c92b08e331273276b6cc14575984",
+      "full_debugger_replay_and_component_trace_matched_primary_raw_bytes": true,
+      "reported_power_edge_components_input_tet_ids": [
+        [
+          130340,
+          71349,
+          366108,
+          59431
+        ],
+        [
+          372699
+        ]
+      ],
+      "missing_bridge_input_tet_id": 259443,
+      "missing_bridge_vertex_ids": [
+        50837,
+        83890,
+        50723,
+        50544
+      ],
+      "bridge_length_in_mattopo_normalized_units": 4.9598328061179834e-05,
+      "exact_arithmetic_check": "Clip the common equal-power line to each input tetrahedron. Consecutive intervals share exact endpoints. The bridge interval has positive length and these same three sites tie for minimum power at both ends among all 2377 active sites.",
+      "alternative_raw_ma_dup_sha256": "23d4efae5fb4865a132e31e7096f860c265dc57db33baecacb7f516a9c40f9ff",
+      "alternative_cpu_replay_output": {
+        "vertices": 2375,
+        "edges": 7178,
+        "faces": 4804
+      }
+    }
   }
 ]
