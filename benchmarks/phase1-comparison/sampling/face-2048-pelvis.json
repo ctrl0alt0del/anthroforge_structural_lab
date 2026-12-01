@@ -1,0 +1,94 @@
+{
+  "specimen": "pelvis",
+  "method": "face-2048",
+  "metric_version": "2-fixed-reference-grid",
+  "surface": "benchmarks/phase0-v2/meshes/pelvis/baseline.obj",
+  "medial": "runs/phase1-sampling/face-2048/pelvis/result.ma",
+  "input_sha256": "0c7f8ec63d7b2dc6904796ded80eb9e276ca0e5ae5bc28db811e6550a21c1ff4",
+  "medial_sha256": "50dbe4147f285f63765a5d402a0cdda8fbb3b028c30505a02811a1943a47930b",
+  "topology": {
+    "vertices": 5907,
+    "edges": 16085,
+    "faces": 10175,
+    "betti_z2": [
+      6,
+      9,
+      0
+    ],
+    "boundary2_rank": 10175,
+    "peeled_faces": 10175,
+    "residual_faces": 0
+  },
+  "measurements": [
+    {
+      "resolution": 144,
+      "pitch": 0.007012694903093857,
+      "shape": [
+        56,
+        85,
+        114
+      ],
+      "iou": 0.8708205015398153,
+      "chord_relative_error_median": 0.07692307692307693,
+      "chord_relative_error_p95": 1.0,
+      "projected_hole": {
+        "axis": 1,
+        "reference_pixels": 193,
+        "reference_opening_covered": 1.0
+      },
+      "occupied": 31714,
+      "reference_voxel_betti": [
+        1,
+        1,
+        0
+      ],
+      "solid_voxel_betti": [
+        4,
+        13,
+        0
+      ],
+      "samples_per_direction": 4096,
+      "mean": 0.0026554754578219588,
+      "rms": 0.00443349132378216,
+      "p95": 0.009057474090467957,
+      "sampled_hausdorff": 0.037581493207582806,
+      "reference_to_variant_mean": 0.0029148464335533534,
+      "variant_to_reference_mean": 0.002396104482090564
+    },
+    {
+      "resolution": 216,
+      "pitch": 0.004675129935395905,
+      "shape": [
+        82,
+        125,
+        169
+      ],
+      "iou": 0.8712010514199884,
+      "chord_relative_error_median": 0.08333333333333333,
+      "chord_relative_error_p95": 1.0,
+      "projected_hole": {
+        "axis": 1,
+        "reference_pixels": 442,
+        "reference_opening_covered": 1.0
+      },
+      "occupied": 106834,
+      "reference_voxel_betti": [
+        1,
+        1,
+        0
+      ],
+      "solid_voxel_betti": [
+        5,
+        12,
+        0
+      ],
+      "samples_per_direction": 4096,
+      "mean": 0.0024474145128268506,
+      "rms": 0.0042936031597293955,
+      "p95": 0.008979549193479453,
+      "sampled_hausdorff": 0.037436692595378775,
+      "reference_to_variant_mean": 0.002688154545551035,
+      "variant_to_reference_mean": 0.002206674480102666
+    }
+  ]
+}

@@ -1,4 +1,8 @@
-# MATTopo: local GPU execution
+# MATTopo GPU execution
+
+The [measured build and run instructions](../experiments/phase1/README.md) cover the RTX 4080, pinned MATTopo and libmat revisions, CUDA 12.2, TetGen and the optional batched transfer path. GPU extraction ran on all eight specimens. The [decision report](phase1-decision.md) records the primary scapula thinning failure and the successful alternative tetrahedralization.
+
+## Original setup notes from the imported handoff
 
 Upstream: https://github.com/ningnawang/MATTopo (GPL-3.0)
 Build configuration: https://github.com/ningnawang/MATTopo/blob/master/CMakeLists.txt

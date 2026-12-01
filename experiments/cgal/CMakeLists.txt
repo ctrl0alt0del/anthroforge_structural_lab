@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.16)
+project(aflab_cgal LANGUAGES CXX)
+find_package(CGAL REQUIRED)
+find_package(Eigen3 REQUIRED)
+include(CGAL_Eigen3_support)
+add_executable(aflab_cgal extract.cpp)
+target_compile_features(aflab_cgal PRIVATE cxx_std_17)
+target_link_libraries(aflab_cgal PRIVATE CGAL::CGAL CGAL::Eigen3_support)

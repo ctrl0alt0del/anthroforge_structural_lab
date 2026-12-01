@@ -1,6 +1,16 @@
-# Local research handoff — v0.4.1 documentation update
+# Structural Lab research handoff
 
-## Current state
+Phase 1 closed on 1 December 2026. MATTopo is the candidate for Phase 2 simplification on the initial eight specimens. Seven primary runs produced qualifying thinned meshes. The scapula required a second boundary-preserving tetrahedralization to complete thinning. Keep its primary failure, raw result and successful alternative in the comparison. Read the [decision and measurements](phase1-decision.md), [48-row experiment matrix](../benchmarks/phase1-matrix.csv) and [reproduction guide](../experiments/phase1/README.md).
+
+Phase 2 remains open. Its first experiment compares simplification against the recorded raw outputs using reconstruction, topology, local thickness and localized holes. The project-local WSL distribution for reruns is `AFStructuralLab`, with upstream checkouts and builds in `/opt/aflab`. Use the tracked archives to recover geometry on a fresh checkout.
+
+---
+
+## Historical handoff at v0.4.1
+
+The following notes describe the imported handoff before the local Phase 1 experiments.
+
+### State at import
 
 The cloud research session built a portable C++17/CMake lab with Python/SciPy/VTK utilities. All original atlas meshes are already present; do not download substitutes. Phase 0 is accepted for the initial inventory (96 variants). Phase 1 is **in progress**: 26 executed CPU runs across two independent baselines, no official CGAL or MATTopo results. Q-MAT/Q-MAT+ and MATFP remain untested. This update adds documentation only; existing measurements and code are unchanged.
 

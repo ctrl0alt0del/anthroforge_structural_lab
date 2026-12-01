@@ -1,0 +1,10 @@
+-r ../../requirements-phase0.txt
+numpy==2.2.6
+scipy==1.15.3
+vtk==9.7.2
+trimesh==4.12.2
+scikit-image==0.25.2
+matplotlib==3.10.9
+numba==0.68.1
+meshpy==2026.1.1
+meshio==5.3.5

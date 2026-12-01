@@ -1,0 +1,72 @@
+{
+  "specimen": "bent_plate",
+  "method": "cmcf",
+  "metric_version": "2-fixed-reference-grid",
+  "surface": "benchmarks/phase1-cpu-remesh/cmcf/bent_plate/input.obj",
+  "medial": "benchmarks/phase1-cpu-remesh/cmcf/bent_plate/result.ma",
+  "input_sha256": "73d7f8095193c267c7c1260d0f0afe400f597648d37d9d2497ed7344476b2279",
+  "medial_sha256": "4f29e20b2927e0bc91cc205e7ee63ce97eed9f6191e73c2dba42e0048131941d",
+  "topology": {
+    "vertices": 3,
+    "edges": 2,
+    "faces": 0,
+    "betti_z2": [
+      1,
+      0,
+      0
+    ],
+    "boundary2_rank": 0,
+    "peeled_faces": 0,
+    "residual_faces": 0
+  },
+  "measurements": [
+    {
+      "resolution": 144,
+      "pitch": 0.007170049827625902,
+      "shape": [
+        33,
+        87,
+        121
+      ],
+      "iou": 0.0,
+      "chord_relative_error_median": 1.0,
+      "chord_relative_error_p95": 1.0,
+      "projected_hole": null,
+      "occupied": 0,
+      "reference_voxel_betti": [
+        1,
+        0,
+        0
+      ],
+      "solid_voxel_betti": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "resolution": 216,
+      "pitch": 0.004780033218417268,
+      "shape": [
+        46,
+        128,
+        178
+      ],
+      "iou": 0.0,
+      "chord_relative_error_median": 1.0,
+      "chord_relative_error_p95": 1.0,
+      "projected_hole": null,
+      "occupied": 0,
+      "reference_voxel_betti": [
+        1,
+        0,
+        0
+      ],
+      "solid_voxel_betti": [
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

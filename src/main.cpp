@@ -84,10 +84,10 @@ void inspect(const Medial& m) {
              <<",\n  \"isolated_vertices\": "<<isolated<<",\n  \"connected_components\": "<<components
              <<",\n  \"euler_characteristic\": "<<chi<<"\n}\n";
 }
-void demo_plate(const fs::path& dir) {
-    constexpr std::size_t nx=6,ny=10;
-    Medial m; Surface s;
-    auto idx=[](std::size_t i,std::size_t j){return j*(nx+1)+i;};
+namespace plate {
+constexpr std::size_t nx=6, ny=10;
+std::size_t idx(std::size_t i, std::size_t j) { return j*(nx+1)+i; }
+void vertices(Medial& m, Surface& s) {
     for(std::size_t j=0;j<=ny;++j) for(std::size_t i=0;i<=nx;++i){
         double v=static_cast<double>(j)/ny, u=2.*i/nx-1.;
         double x=u*(1.5-.92*v)+.28*v, y=3.8*v, z=.6*u*u+.22*u*v+.2*v;
@@ -96,6 +96,8 @@ void demo_plate(const fs::path& dir) {
         // Vertical offset defines the synthetic reference, not a true computed MAT.
         s.vertices.push_back({x,y,z+r});
     }
+}
+void faces(Medial& m, Surface& s) {
     auto n=m.vertices.size();
     for(auto a:m.vertices) s.vertices.push_back({a.p.x,a.p.y,a.p.z-a.r});
     for(std::size_t j=0;j<ny;++j) for(std::size_t i=0;i<nx;++i){
@@ -104,9 +106,18 @@ void demo_plate(const fs::path& dir) {
         s.faces.push_back({a,b,c});s.faces.push_back({a,c,d});
         s.faces.push_back({a+n,c+n,b+n});s.faces.push_back({a+n,d+n,c+n});
     }
+}
+void walls(Surface& s, std::size_t n) {
     auto wall=[&](std::size_t a,std::size_t b){s.faces.push_back({a,a+n,b+n});s.faces.push_back({a,b+n,b});};
     for(std::size_t i=0;i<nx;++i){wall(idx(i,0),idx(i+1,0));wall(idx(i+1,ny),idx(i,ny));}
     for(std::size_t j=0;j<ny;++j){wall(idx(nx,j),idx(nx,j+1));wall(idx(0,j+1),idx(0,j));}
+}
+}
+void demo_plate(const fs::path& dir) {
+    Medial m; Surface s;
+    plate::vertices(m,s);
+    plate::faces(m,s);
+    plate::walls(s,m.vertices.size());
     auto e=face_edges(m);m.edges.assign(e.begin(),e.end());
     write_obj(dir/"bent_plate.obj",s);write_ma(dir/"bent_plate.ma",m);
 }

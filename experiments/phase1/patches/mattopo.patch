@@ -1,0 +1,99 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index c244f1c..01bf3a3 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -1,6 +1,6 @@
+ # ###############################################################################
+ cmake_minimum_required(VERSION 3.16 FATAL_ERROR)
+-set(CMAKE_CUDA_ARCHITECTURES 61 75)
++set(CMAKE_CUDA_ARCHITECTURES 89)
+ project(MATTOPO LANGUAGES CXX CUDA)
+ 
+ # ###############################################################################
+diff --git a/src/io_api.cxx b/src/io_api.cxx
+index 04e72f9..194a3a0 100644
+--- a/src/io_api.cxx
++++ b/src/io_api.cxx
+@@ -161,7 +161,7 @@ void get_mat_clean(const MedialMesh& mat, std::vector<Vector4>& vertices,
+ void export_ma_clean(const std::string& maname, const MedialMesh& mat) {
+   std::string ma_name_full =
+       "../out/mat/mat_" + maname + "_" + get_timestamp() + ".ma";
+-  printf("start saving mat .m file: %s \n", ma_name_full);
++  printf("start saving mat .m file: %s \n", ma_name_full.c_str());
+ 
+   std::vector<Vector4> vertices;
+   std::vector<aint2> edges;
+@@ -177,7 +177,7 @@ void export_ma_ply(const std::string& maname, const MedialMesh& mat) {
+   std::string ma_name_full =
+       "../out/mat/mat_" + maname + "_" + get_timestamp() + ".ply";
+   // std::string ma_name_full = "../out/mat/mat_" + maname + ".ply";
+-  printf("start saving mat .ply file: %s \n", ma_name_full);
++  printf("start saving mat .ply file: %s \n", ma_name_full.c_str());
+ 
+   std::vector<Vector4> vertices;
+   std::vector<aint2> edges;
+diff --git a/src/main_gui.cxx b/src/main_gui.cxx
+index 14ebc70..d752491 100644
+--- a/src/main_gui.cxx
++++ b/src/main_gui.cxx
+@@ -30,11 +30,6 @@ MainGuiWindow::MainGuiWindow() {
+ MainGuiWindow::~MainGuiWindow() {
+   // we delete here since we allocate memory
+   // (called new) for each of these variables
+-  delete params;
+-  delete tet_mesh;
+-  delete sf_mesh;
+-  delete all_medial_spheres;
+-  delete rpd3d;
+ 
+   this->instance_ = nullptr;
+ }
+@@ -555,6 +550,8 @@ void MainGuiWindow::auto_all_non_cad() {
+   //                   true /*is_save_type*/, true /*is_load_deleted*/,
+   //                   true /*is_save_dup_cnt*/);
+ 
++  export_ma_clean("raw", *(instance_->mmesh));
++  export_ma_dup_cnt("raw", *(instance_->mmesh));
+   // thinning
+   prune(*(instance_->all_medial_spheres), *(instance_->mmesh),
+         instance_->given_thinning_thres, true /*is_dup_cnt*/,
+diff --git a/src/main_voronoi.cpp b/src/main_voronoi.cpp
+index 5c1aa8d..5ad7aee 100644
+--- a/src/main_voronoi.cpp
++++ b/src/main_voronoi.cpp
+@@ -132,6 +132,10 @@ int main(int argc, char** argv) {
+     std::cerr << tet_mesh_file << ": could not load file" << std::endl;
+     return 1;
+   }
++  std::ofstream frame("frame.txt");
++  frame.precision(17);
++  frame << params.xmin_orig << " " << params.ymin_orig << " " << params.zmin_orig << " "
++        << params.scale_maxside_orig / params.scale_max << std::endl;
+   load_v2tets(tet_mesh.tet_vertices, tet_mesh.tet_indices, tet_mesh.v2tets);
+   // for (int i = 0; i < tet_mesh.tet_indices.size() / 4; i++) {
+   //   if (tet_mesh.tet_indices[i * 4] == 768 ||
+@@ -265,24 +269,20 @@ int main(int argc, char** argv) {
+     //     get_only_file_name(tet_mesh.tet_path_with_ext, false
+     //                        /*withExtension*/);
+     // export_ma_ply(name_no_ext, mmesh);
+-    main_gui.show(false /*is_compute_rpd*/);
+   } else if (load_file_flag == 2) {
+     // load medial mesh .ma_dup
+     load_ma_dup_cnt(file_path, all_medial_spheres, mmesh);
+     mmesh.validate_mmesh_dup_cnt();
+-    main_gui.show(false /*is_compute_rpd*/);
+   } else if (load_file_flag == 3) {
+     printf("processing NON_CAD model\n");
+     // for non_cad models
+     params.thres_concave = 0.8;
+     params.thres_convex = 40;
+     main_gui.auto_all_non_cad();
+-    main_gui.show(false /*is_compute_rpd*/);
+   } else {
+     // for cad models
+     printf("processing CAD model\n");
+     main_gui.auto_all();
+-    main_gui.show(false /*is_compute_rpd*/);
+   }
+ 
+   cudaFree(initptr);

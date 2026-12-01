@@ -1,10 +1,10 @@
 # AnthroForge Structural Lab
 
-A portable C++17/CMake research sandbox for inverse procedural mesh modeling: mixed-dimensional medial complexes, multiscale simplification, axial parameterization and eventually editable SCPs. Phase 0 is complete; Phase 1 contains executed CPU extraction baselines and quantitative comparison results.
+A portable C++17/CMake research sandbox for inverse procedural mesh modeling: mixed-dimensional medial complexes, multiscale simplification, axial parameterization and eventually editable SCPs. Phase 0 and the initial Phase 1 extraction comparison are complete. The [Phase 1 decision](docs/phase1-decision.md) compares six experiments across eight specimens and identifies MATTopo as the Phase 2 research candidate.
 
 ## Continue in Codex (v0.4.1 handoff)
 
-Start at [AGENTS.md](AGENTS.md), [local research handoff](docs/handoff.md) and [full eight-phase roadmap](docs/roadmap.md). They preserve the research objective, algorithm comparison, E01–E19 experiment IDs, acceptance hypotheses, current limitations and next local steps. Phase 1 remains in progress; the handoff update is documentation-only.
+Start at [AGENTS.md](AGENTS.md), [local research handoff](docs/handoff.md) and [full eight-phase roadmap](docs/roadmap.md). They preserve the research objective, algorithm comparison, E01–E19 experiment IDs, acceptance hypotheses, current limitations and next local steps. The [48-row experiment matrix](benchmarks/phase1-matrix.csv) records the completed Phase 1 comparison.
 
 ## Setup
 
@@ -57,7 +57,7 @@ Pre-generated analytic fixtures and preview PNGs are in `examples/`. The bent pl
 
 ## 3. CUDA experiments
 
-Keep external research implementations separate from the CPU core. See [MATTopo setup notes](docs/mattopo.md) and [research protocol](docs/research.md). No MATTopo source, build or CUDA code is bundled; the published implementation is GPL-3.0. The cloud environment had no exposed GPU or `nvcc`.
+Keep external research implementations separate from the CPU core. See [MATTopo setup notes](docs/mattopo.md) and [research protocol](docs/research.md). No MATTopo source, build or CUDA code is bundled; the published implementation is GPL-3.0. The local comparison used an RTX 4080 under WSL2 with CUDA 12.2. [Measured build and execution](experiments/phase1/README.md)
 
 ```text
 inventory/                 immutable original data store
@@ -89,7 +89,11 @@ python tools/render_inventory.py --dataset runs/phase0-reproduction --out runs/p
 
 `aflab_intersections` is a C++17 BVH triangle intersection diagnostic, built by CMake. If using a custom build directory, set `AFLAB_INTERSECTIONS` to its executable path. It is not an exact-predicate certificate. The approximate isotropic remesher runs on CPU with stage-level topology/intersection rejection. The experiment runner rejects intentionally damaged inputs unless explicitly permitted. See [Phase 0 protocol](docs/phase0.md) and `benchmarks/phase0-v2/acceptance.json` for measured limits and Phase 1 provisional thresholds. All implementation and validation here ran on Linux; Windows compilation remains untested.
 
-## Phase 1 started (v0.4)
+## Phase 1 extraction comparison
+
+The [decision report](docs/phase1-decision.md) gives the measured outcomes, [visual comparisons](benchmarks/phase1-comparison/anatomy.png) and the qualification for Phase 2. The [reproduction guide](experiments/phase1/README.md) covers the upstream executables, measured configurations and evidence archives.
+
+### Historical CPU baseline (v0.4)
 
 See [Phase 1 research report](docs/phase1.md). The 26 CPU runs cover cMCF+graph and raw interior Voronoi on the eight original controls/specimens, and both methods on five isotropic-remesh variants. These are **not** the official CGAL or MATTopo outputs. The original inventory and the accepted Phase 0 dataset are unchanged.
 
@@ -105,4 +109,4 @@ python tools/phase1_sheet_view.py --run runs/phase1-remesh --out runs/phase1-ana
 build/aflab_homology runs/phase1-remesh/voronoi/pelvis/result.ma
 ```
 
-The batch runner currently targets the Linux/WSL single-config CMake build layout. Use the `.ma` geometry, stage `.npy` arrays, surface correspondences and run logs in `benchmarks/phase1-cpu-baseline` and `benchmarks/phase1-cpu-remesh`. Combined metrics and visual reports are in `benchmarks/phase1-cpu-analysis`. Official CGAL, MATTopo, Q-MAT and MATFP remain pending.
+The batch runner currently targets the Linux/WSL single-config CMake build layout. Use the `.ma` geometry, stage `.npy` arrays, surface correspondences and run logs in `benchmarks/phase1-cpu-baseline` and `benchmarks/phase1-cpu-remesh`. Combined metrics and visual reports are in `benchmarks/phase1-cpu-analysis`. Official CGAL, MATTopo, Q-MAT and MATFP outcomes are in the [completed comparison](docs/phase1-decision.md).

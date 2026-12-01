@@ -1,0 +1,49 @@
+# Phase 1 decision — raw structural extraction
+
+**Carry MATTopo’s mixed-dimensional medial mesh into Phase 2 as the primary research candidate.** On the common configuration it produced connected, correctly looped, thinned meshes on seven of eight specimens. Each met the pre-existing fine surface-error threshold. The eighth specimen, the scapula, produced a usable raw mesh but failed during thinning. A second tetrahedralization of the same boundary yielded a thinned scapula with the expected topology and a volumetric IoU of 0.964. Tetrahedralization sensitivity is a qualification condition for this method.
+
+The initial benchmark contains four anatomical specimens and four synthetic controls. The [experiment matrix](../benchmarks/phase1-matrix.csv) gives all 48 experiment–specimen dispositions. The [measurement table](../benchmarks/phase1-comparison/summary.csv) covers 26 historical results, 32 matched-site controls and 48 upstream stage outputs or dispositions. Two ring replay and two scapula sensitivity records are reported separately. Source hashes, raw geometry, failure logs, diagrams and reproduction commands accompany the results. [Evidence archives](../benchmarks/phase1-comparison/archives) · [Reproduction guide](../experiments/phase1/README.md)
+
+## Comparison on the eight baseline surfaces
+
+“Topology” means the expected Betti numbers of the exported, abstract medial vertex–edge–face complex over Z₂. “Surface” means the Phase 0 medium bidirectional surface P95 threshold. “Both” requires both on the same specimen. Missing or rejected outputs count against eight. IoU medians use the available volume measurements. [Per-run measurements and thresholds](../benchmarks/phase1-comparison/summary.csv)
+
+| Method | Topology | Surface | Both | Median IoU | Interpretation |
+|---|---:|---:|---:|---:|---|
+| cMCF plus graph contraction | 8/8 | 0/8 | 0/8 | 0.146 | Retains graph topology while losing much of the shape. |
+| Official CGAL graph (E01) | 8/8 | 2/8 | 2/8 | 0.424 | Useful curve comparator. The ring and branching tube pass both checks. |
+| Interior sampled Voronoi (E03) | 3/8 | 7/8 | 3/8 | 0.974 | Strong raw geometric coverage with high complexity and spurious cycles. |
+| MATTopo after thinning (E04) | 7/8 | 7/8 | 7/8 | 0.980 | Preserves the ring and pelvic openings. Common-input scapula thinning fails. |
+| Q-MAT after simplification (E05) | 4/8 | 5/8 | 4/8 | 0.923 | Compact on simple cases. Scapula retains 33 false cycles. One branch centre escaped the entire source domain. |
+| MATFP after thinning (E06) | 2/8 | 6/8 | 1/8 | 0.979 | Retains much of the thin scapular geometry, but its medial mesh splits into eight components. The branching tube passes both checks. |
+
+E02 used CGAL’s actual contraction steps and complete input-vertex mappings. Of 70 saved stages, at least one meets the opposing-surface screen on the rib, curved tube, branch and ring. All stages fail the screen on the femur, scapula, pelvis and bent plate. That screen requires retained extent ≥80%, thin-pair median separation ≤20% of its initial value and ≤5% outside midpoints. CGAL reconstructs only 19.4% IoU on the scapula and 9.5% on the pelvis under the measured nearest-boundary radii. [CGAL stage archives](../benchmarks/phase1-comparison/archives)
+
+E05 used the available 2015 Q-MAT simplifier on the preserved E03 input with a target of half the input vertices, capped at 200. Its branching-tube result contains a centre roughly 1.43 million input diagonals from the origin. The geometry and homology are retained, and the volume evaluator records why that domain exceeded its grid limit. Q-MAT+ is a separate 2019 algorithm. No verified Q-MAT+ executable or source was identified in the consulted releases, so its performance is unmeasured. [Q-MAT implementation](https://github.com/ningnawang/QMAT) · [Q-MAT+ paper](https://doi.org/10.1016/j.cagd.2019.04.007)
+
+## MATTopo by specimen
+
+P95 uses the input’s normalized coordinate units, with the original input bounding-box diagonal equal to one. The chord column is the 95th percentile absolute relative error of occupied chord lengths along three PCA axes. A value of 0.33 means a third of the reference chord length. Values below use the finer grid. [Common configuration](../benchmarks/phase1-comparison/official) · [Scapula sensitivity run](../benchmarks/phase1-comparison/sensitivity)
+
+| Specimen and stage | Medial vertices | IoU | Surface P95 | Chord error P95 |
+|---|---:|---:|---:|---:|
+| Rib, thinned | 2,327 | 0.979 | 0.0016 | 0.167 |
+| Femur, thinned | 2,219 | 0.980 | 0.0019 | 0.200 |
+| Scapula, primary raw | 2,377 | 0.963 | 0.0021 | 0.333 |
+| Scapula, alternative thinned | 2,375 | 0.964 | 0.0020 | 0.333 |
+| Pelvis, thinned | 2,187 | 0.973 | 0.0022 | 0.222 |
+| Curved tube, thinned | 1,312 | 0.987 | 0.0018 | 0.115 |
+| Bent plate, thinned | 2,330 | 0.978 | 0.0022 | 0.111 |
+| Branch, thinned | 1,290 | 0.984 | 0.0020 | 0.100 |
+| Ring, thinned | 1,696 | 0.993 | 0.0018 | 0.053 |
+
+The primary tetrahedralization preserved all surface vertices and boundary triangles and used 407,385 tetrahedra on the scapula. Full-array GPU transfers exhausted memory. Batched transfers completed raw extraction and exported both the clean medial geometry and the version containing tetrahedra and multiplicities. The upstream internal topology check reported a pass, then thinning terminated before producing a mesh. On the same input boundary, TetGen’s boundary-preserving configuration without the quality option used 190,123 tetrahedra and completed thinning at the same sphere budget and threshold. The batched and full-array ring results have identical aligned SHA-256 hashes at both stages. [Failure record](../benchmarks/phase1-comparison/failures.json) · [Ring replay](../benchmarks/phase1-comparison/repeat)
+
+## What the measurements establish
+
+- **Site controls.** Each specimen used the same exact reference triangles at 1,024 and 2,048 sites, with either area-proportional sampling or equal probability per face. Area sampling raised median IoU from 0.924 to 0.963 as the budget doubled. Equal-face sampling rose from 0.882 to 0.937. Correct abstract topology changed from 5/8 to 4/8 under area sampling and from 4/8 to 5/8 under equal-face sampling. Increasing site density improves reconstruction on this set without guaranteeing topology. [Matched-site results](../benchmarks/phase1-comparison/sampling)
+- **Reconstruction.** The evaluator rasterizes the union of linearly interpolated spheres over every medial vertex, free edge and triangle. The reference mesh and reconstruction share a lattice anchored to the source in its PCA frame. At 144 and 216 samples per PCA bounding-box diagonal, maximum absolute IoU change across measurable primary and historical cases was below 0.008. Surface distances use 4,096 area-sampled points in each direction to the opposing triangulated surface. A missing chord midpoint incurs unit relative error. Local chord error remains substantial in thin areas despite small global surface distances. [Evaluator](../tools/phase1_fidelity.py)
+- **Topology and openings.** The target solid has one tunnel in the ring and pelvis and none elsewhere. The processed MATTopo projections cover 99.7% and 100% of their respective reference openings. This overlap measures the location of the largest projected aperture. The evaluator also reports solid components, tunnels and cavities on the occupied grid, alongside the voxelized reference. At the finer grid the input bent plate itself acquires an artificial tunnel. Grid topology and projection overlap have limited resolution. Raw pre-thinning exports can contain boundaries of filled tetrahedra. Their 2-complex Betti counts describe the serialized faces and cannot certify the complete 3-complex. [Raw and processed records](../benchmarks/phase1-comparison/official)
+- **Visual checks.** In a shared view, CGAL traces the rib axis but loses the sheet of the scapula. Q-MAT leaves gaps across the scapular blade. MATFP and raw MATTopo retain a sheet across that blade, while MATFP loses the middle of the curved-tube control. MATTopo’s dense mesh on the shaft and ring also demonstrates the remaining simplification problem. These views show medial centres, edges and faces. [Anatomical comparison](../benchmarks/phase1-comparison/anatomy.png) · [Synthetic controls](../benchmarks/phase1-comparison/controls.png)
+
+Phase 1 closes the initial extraction comparison. Phase 2 can use the saved raw complexes to test which features can be removed while retaining topology, local thickness and significant openings. The atlas contains one specimen per anatomical class. Population generalization, full perturbation stability, exact local thickness and editable SCP fitting remain later research questions.

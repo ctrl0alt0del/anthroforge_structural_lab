@@ -1,6 +1,10 @@
-# Phase 1 — initial CPU extraction results (v0.4)
+# Phase 1 — structural extraction
 
-**Status: started, not complete.** E01 and E02 have independent CPU baselines, E03 has a raw sampled Voronoi approximation, and E04–E06 are not executed. The original four BodyParts3D meshes remain immutable. Input variants and coordinate transforms come from the accepted Phase 0 dataset. No anatomy-specific extraction parameters or significance pruning were used.
+The initial eight-specimen research comparison is complete. The [Phase 1 decision](phase1-decision.md) records the upstream results, failures, reconstruction measurements and qualification for Phase 2. The [reproduction guide](../experiments/phase1/README.md) identifies the exact inputs, patches and evidence archives.
+
+## Historical CPU results at v0.4
+
+The original four BodyParts3D meshes remain immutable. Input variants and coordinate transforms come from the accepted Phase 0 dataset. No anatomy-specific extraction parameters or significance pruning were used.
 
 ## Experiment contract
 

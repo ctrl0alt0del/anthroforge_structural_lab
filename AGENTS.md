@@ -26,4 +26,4 @@ This is an experimental geometry-processing project, not the production AnthroFo
 
 ## Current priority
 
-Phase 0 is complete for the initial atlas inventory. Phase 1 is in progress: execute official MATTopo (E04) and official CGAL (E01/E02), then evaluate E05/E06 and reconstruction/sampling controls. See `docs/handoff.md` for the next session procedure. Do not start bespoke SCP fitting until we have a defensible extraction and abstraction baseline.
+Phase 0 and the Phase 1 extraction comparison are complete for the initial inventory. Read `docs/phase1-decision.md` and `experiments/phase1/README.md` before continuing. Phase 2 starts from archived raw medial complexes. Preserve the primary scapula thinning failure and its successful sensitivity run as separate results.

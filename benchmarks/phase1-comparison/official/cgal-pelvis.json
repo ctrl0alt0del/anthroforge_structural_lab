@@ -1,0 +1,94 @@
+{
+  "specimen": "pelvis",
+  "method": "cgal",
+  "metric_version": "2-fixed-reference-grid",
+  "surface": "benchmarks/phase0-v2/meshes/pelvis/baseline.obj",
+  "medial": "runs/phase1-official/cgal/pelvis/result.ma",
+  "input_sha256": "0c7f8ec63d7b2dc6904796ded80eb9e276ca0e5ae5bc28db811e6550a21c1ff4",
+  "medial_sha256": "0f3d695fd32bfd0797ce3c5f94f1a347949685e32d746ed3becc9bd49105e142",
+  "topology": {
+    "vertices": 141,
+    "edges": 141,
+    "faces": 0,
+    "betti_z2": [
+      1,
+      1,
+      0
+    ],
+    "boundary2_rank": 0,
+    "peeled_faces": 0,
+    "residual_faces": 0
+  },
+  "measurements": [
+    {
+      "resolution": 144,
+      "pitch": 0.007012694903093857,
+      "shape": [
+        56,
+        85,
+        114
+      ],
+      "iou": 0.09459310648606982,
+      "chord_relative_error_median": 1.0,
+      "chord_relative_error_p95": 1.0,
+      "projected_hole": {
+        "axis": 1,
+        "reference_pixels": 193,
+        "reference_opening_covered": 0.0
+      },
+      "occupied": 3436,
+      "reference_voxel_betti": [
+        1,
+        1,
+        0
+      ],
+      "solid_voxel_betti": [
+        2,
+        0,
+        0
+      ],
+      "samples_per_direction": 4096,
+      "mean": 0.0516847932469634,
+      "rms": 0.083454510781672,
+      "p95": 0.20994152492494572,
+      "sampled_hausdorff": 0.26800928002007335,
+      "reference_to_variant_mean": 0.0906643115490903,
+      "variant_to_reference_mean": 0.012705274944836498
+    },
+    {
+      "resolution": 216,
+      "pitch": 0.004675129935395905,
+      "shape": [
+        82,
+        125,
+        169
+      ],
+      "iou": 0.09468016439117255,
+      "chord_relative_error_median": 1.0,
+      "chord_relative_error_p95": 1.0,
+      "projected_hole": {
+        "axis": 1,
+        "reference_pixels": 442,
+        "reference_opening_covered": 0.0
+      },
+      "occupied": 11589,
+      "reference_voxel_betti": [
+        1,
+        1,
+        0
+      ],
+      "solid_voxel_betti": [
+        2,
+        0,
+        0
+      ],
+      "samples_per_direction": 4096,
+      "mean": 0.05160807083223133,
+      "rms": 0.0835296831248908,
+      "p95": 0.2103817391263461,
+      "sampled_hausdorff": 0.26832346311170113,
+      "reference_to_variant_mean": 0.0907377527254632,
+      "variant_to_reference_mean": 0.012478388938999465
+    }
+  ]
+}

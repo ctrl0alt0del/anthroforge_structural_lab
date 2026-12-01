@@ -1,0 +1,174 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 038a6f3..72e4f12 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -50,7 +50,7 @@ message("${CMAKE_CXX_COMPILER_ID} compiler detected")
+ if("${CMAKE_CXX_COMPILER_ID}" MATCHES "Clang" OR "${CMAKE_CXX_COMPILER_ID}" STREQUAL "GNU")
+ 	# using Clang (linux or apple) or GCC
+ 	message("Using clang/gcc compiler flags")
+-	SET(BASE_CXX_FLAGS "-std=c++14 -Wall -Wextra -g3 -pthread -fsanitize=address") # no use of -Werror here, too many errors
++	SET(BASE_CXX_FLAGS "-std=c++14 -Wall -Wextra -pthread") # no use of -Werror here, too many errors
+ 	SET(CMAKE_CXX_FLAGS_DEBUG "")
+ 	SET(DISABLED_WARNINGS "-Wno-unused-parameter -Wno-unused-variable -Wno-unused-function -Wno-deprecated-declarations -Wno-missing-braces -Wno-non-virtual-dtor")
+ 	SET(TRACE_INCLUDES " -H -Wno-error=unused-command-line-argument")
+@@ -122,6 +122,8 @@ set(CMAKE_POSITION_INDEPENDENT_CODE ON)
+ # ###############################################################################
+ # 3rd party libraries
+ # ###############################################################################
++find_package(Eigen3 REQUIRED)
++find_package(CGAL REQUIRED COMPONENTS Core)
+ include(MATFPDependencies)
+ find_package(OpenGL REQUIRED COMPONENTS OpenGL)
+ find_package(GLUT REQUIRED)
+diff --git a/src/matfp/GuiWindow.cpp b/src/matfp/GuiWindow.cpp
+index 6c2fa8b..ae7d143 100644
+--- a/src/matfp/GuiWindow.cpp
++++ b/src/matfp/GuiWindow.cpp
+@@ -42,7 +42,7 @@ GuiWindow::~GuiWindow() {
+   // we delete here since we allocate memory
+   // (called new) for each of these variables
+   delete m_shape3D;
+-  delete args;
++  // args belongs to main().
+   instance_ = nullptr;
+ }
+ 
+@@ -100,30 +100,60 @@ GuiWindow::GuiWindow(Args &args) {
+                         m_shape3D->sf_mesh_wrapper.FI);
+ }
+ 
++static void seed_medial_spheres(ThreeDimensionalShape& s, const Args& args) {
++  generate_lfs(s, false);
++  mesh_remesh_split_sharp_edges(s, false);
++  update_dt(s, false);
++  prepare_all_medial_spheres(s, false);
++  insert_spheres_for_concave_lines(s.tan_cc_lines, s.all_medial_spheres, args.cc_len_eps,
++      args.cc_normal_eps);
++}
++
++static void refine_medial_spheres(ThreeDimensionalShape& s) {
++  shrink_spheres(s.sf_mesh, s.aabb_wrapper, s.tan_cc_lines, s.all_medial_spheres, false);
++  update_spheres(s.sf_mesh, s.ref_fs_pairs_not_cross, s.aabb_wrapper, s.all_medial_spheres,
++      false);
++}
++
++static void repair_sharp_edges(ThreeDimensionalShape& s) {
++  add_or_delete_for_se(s.all_medial_spheres, s.se_spheres, s.se_kd_tree_idx_to_se_tag,
++      s.se_kd_tree, s.se_kd_points, true , s.params.is_using_dilated_radius, false);
++}
++
++static void build_medial_complex(ThreeDimensionalShape& s) {
++  generate_RT_for_dual_PD(s.all_medial_spheres, s.valid_medial_spheres, s.seed_points,
++      s.feature_points, s.params.bb_points, s.rt, s.params.is_using_dilated_radius, false);
++  generate_RT_dual_info(s.sf_mesh_wrapper.VI, s.sf_mesh_wrapper.FI, s.sf_mesh, s.aabb_wrapper,
++      s.rt, false);
++  create_mat_from_RT(s.all_medial_spheres, s.valid_medial_spheres, s.rt, s.mesh_name,
++      s.mat_refined, s.params.is_using_dilated_radius, false);
++}
++
++static void restore_internal_features(ThreeDimensionalShape& s) {
++  check_invalid_mat_edges(s.mat_refined, s.valid_medial_spheres, s.all_medial_spheres,
++      s.mat_refined.invalid_mat_edges, true , false);
++  insert_internal_feature_spheres(s.sf_mesh, s.ref_fs_pairs_not_cross, s.aabb_wrapper,
++      s.mat_refined.invalid_mat_edges, s.valid_medial_spheres, s.all_medial_spheres, false);
++}
++
++static void export_stages(ThreeDimensionalShape& s, double threshold) {
++  MatIO::export_ma_clean("raw", s.mat_refined);
++  matfp::prune(s.valid_medial_spheres, s.all_medial_spheres, s.mat_refined, threshold, false, false);
++  MatIO::export_ma_clean("processed", s.mat_refined);
++}
++
+ void GuiWindow::show() {
+-  ////////// Options
+-  // polyscope would make the tet in the center all the time
+-  // so we have no idea where the tet acutal location is
+-  // that's why we disabled polyscope::options::autocenterStructures in show()
+-  /* disble auto-center becaue we want to draw single tet for debugging */
+-  // polyscope::options::autocenterStructures = true;
+-  polyscope::view::windowWidth = 1024;
+-  polyscope::view::windowHeight = 1024;
+-  polyscope::view::style = polyscope::view::NavigateStyle::Free;
+-  polyscope::options::verbosity = 2;
+-  polyscope::options::groundPlaneMode = polyscope::GroundPlaneMode::None;
+-
+-  // Initialize polyscope
+-  polyscope::init();
+-
+-  // Register the mesh with Polyscope
+-  instance_->show_input_mesh(m_shape3D->sf_mesh, -1 /*given_input_face_id*/);
+-
+-  // Add the callback
+-  polyscope::state::userCallback = GuiWindow::callbacks;
+-
+-  // Show the gui
+-  polyscope::show();
++  auto& s = *m_shape3D;
++  seed_medial_spheres(s, *args);
++  refine_medial_spheres(s);
++  repair_sharp_edges(s);
++  build_medial_complex(s);
++  for (int i = 0; i < 2; ++i) {
++    restore_internal_features(s);
++    repair_sharp_edges(s);
++    build_medial_complex(s);
++  }
++  export_stages(s, given_thinning_thres);
+ }
+ 
+ void GuiWindow::callbacks() {
+diff --git a/src/matfp/MedialSpheresProcessor.cpp b/src/matfp/MedialSpheresProcessor.cpp
+index d7330c9..29f09de 100644
+--- a/src/matfp/MedialSpheresProcessor.cpp
++++ b/src/matfp/MedialSpheresProcessor.cpp
+@@ -64,7 +64,7 @@ void reload_se_kd_tree(
+ }
+ 
+ void fetch_k_nearest_sharp_edges(
+-    const size_t K_nb_neigh,  // k nearest neighbors
++    const size_t requested,  // k nearest neighbors
+     const std::vector<MVertex>& all_medial_spheres,
+     const std::map<int, std::unordered_set<int>>& se_spheres_adjs,
+     const GEO::NearestNeighborSearch_var& se_kd_tree,
+@@ -74,6 +74,7 @@ void fetch_k_nearest_sharp_edges(
+   k_nearest_se.clear();
+   // if no sharp edge, then skip
+   if (se_kd_tree->nb_points() < 1) return;
++  const size_t K_nb_neigh = std::min<size_t>(requested,se_kd_tree->nb_points());
+   // fetch k nearest points on sharp edge
+   std::vector<GEO::index_t> k_neighbors(K_nb_neigh);
+   std::vector<double> k_neighbors_sq_dist(K_nb_neigh);
+@@ -769,7 +770,7 @@ void prepare_all_medial_spheres(ThreeDimensionalShape& shape3D, bool is_debug) {
+ // For each given non-feature sphere, we check K = 5 nearest sharp edges
+ // and add new feature spheres as much as possible.
+ // If not, then delete this non-feature sphere.
+-bool add_or_delete_for_se(std::vector<MVertex>& all_medial_spheres,
++void add_or_delete_for_se(std::vector<MVertex>& all_medial_spheres,
+                           std::set<std::array<int, 2>>& se_spheres,
+                           std::map<int, int>& se_kd_tree_idx_to_se_tag,
+                           GEO::NearestNeighborSearch_var& se_kd_tree,
+@@ -787,7 +788,10 @@ bool add_or_delete_for_se(std::vector<MVertex>& all_medial_spheres,
+   std::set<int> deleted_spheres, new_spheres_tags;
+   std::map<int, std::unordered_set<int>> se_spheres_adjs;
+ 
+-  for (auto& mat_p : all_medial_spheres) {
++  if (se_spheres.empty()) return;
++  const size_t initial = all_medial_spheres.size();
++  for (size_t idx = 0; idx < initial; ++idx) {
++    auto& mat_p = all_medial_spheres[idx];
+     if (mat_p.is_deleted || mat_p.is_outside) continue;
+     if (mat_p.is_a_feature_sphere()) continue;
+     // only check updated spheres
+diff --git a/src/matfp/MedialSpheresProcessor.h b/src/matfp/MedialSpheresProcessor.h
+index c05601e..44c7ddc 100644
+--- a/src/matfp/MedialSpheresProcessor.h
++++ b/src/matfp/MedialSpheresProcessor.h
+@@ -21,7 +21,7 @@ void remove_medial_spheres_too_close_to_sharp_edges(
+ 
+ void prepare_all_medial_spheres(ThreeDimensionalShape& shape3D, bool is_debug);
+ 
+-bool add_or_delete_for_se(std::vector<MVertex>& all_medial_spheres,
++void add_or_delete_for_se(std::vector<MVertex>& all_medial_spheres,
+                           std::set<std::array<int, 2>>& se_spheres,
+                           std::map<int, int>& se_kd_tree_idx_to_se_tag,
+                           GEO::NearestNeighborSearch_var& se_kd_tree,

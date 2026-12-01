@@ -1,25 +1,49 @@
 experiment,algorithm,specimen,status,notes
-E01,official CGAL MCF curve,rib,baseline_proxy_complete,Independent cMCF + greedy quotient; official CGAL dependency unavailable
-E01,official CGAL MCF curve,femur,baseline_proxy_complete,Independent cMCF + greedy quotient; official CGAL dependency unavailable
-E01,official CGAL MCF curve,scapula,baseline_proxy_complete,Independent cMCF + greedy quotient; official CGAL dependency unavailable
-E01,official CGAL MCF curve,pelvis,baseline_proxy_complete,Independent cMCF + greedy quotient; official CGAL dependency unavailable
-E02,official CGAL meso-skeleton,rib,baseline_proxy_complete,Independent cMCF stages and opposing chord tracking; official CGAL dependency unavailable
-E02,official CGAL meso-skeleton,femur,baseline_proxy_complete,Independent cMCF stages and opposing chord tracking; official CGAL dependency unavailable
-E02,official CGAL meso-skeleton,scapula,baseline_proxy_complete,Independent cMCF stages and opposing chord tracking; official CGAL dependency unavailable
-E02,official CGAL meso-skeleton,pelvis,baseline_proxy_complete,Independent cMCF stages and opposing chord tracking; official CGAL dependency unavailable
-E03,raw MAT,rib,approximate_baseline_complete,Qhull finite interior Voronoi approximation; not certified MAT
-E03,raw MAT,femur,approximate_baseline_complete,Qhull finite interior Voronoi approximation; not certified MAT
-E03,raw MAT,scapula,approximate_baseline_complete,Qhull finite interior Voronoi approximation; not certified MAT
-E03,raw MAT,pelvis,approximate_baseline_complete,Qhull finite interior Voronoi approximation; not certified MAT
-E04,MATTopo,rib,blocked,CUDA GPU and tetrahedralization required
-E04,MATTopo,femur,blocked,CUDA GPU and tetrahedralization required
-E04,MATTopo,scapula,blocked,CUDA GPU and tetrahedralization required
-E04,MATTopo,pelvis,blocked,CUDA GPU and tetrahedralization required
-E05,Q-MAT/Q-MAT+,rib,pending,Upstream implementation/setup and medial simplification comparison not run
-E05,Q-MAT/Q-MAT+,femur,pending,Upstream implementation/setup and medial simplification comparison not run
-E05,Q-MAT/Q-MAT+,scapula,pending,Upstream implementation/setup and medial simplification comparison not run
-E05,Q-MAT/Q-MAT+,pelvis,pending,Upstream implementation/setup and medial simplification comparison not run
-E06,MATFP,rib,pending,Upstream implementation/setup not run
-E06,MATFP,femur,pending,Upstream implementation/setup not run
-E06,MATFP,scapula,pending,Upstream implementation/setup not run
-E06,MATFP,pelvis,pending,Upstream implementation/setup not run
+E01,CGAL curve skeleton,bent_plate,measured,"Betti [1, 0, 0]; medium surface gate False; official/cgal-bent_plate.json"
+E01,CGAL curve skeleton,branch,measured,"Betti [1, 0, 0]; medium surface gate True; official/cgal-branch.json"
+E01,CGAL curve skeleton,curved_tube,measured,"Betti [1, 0, 0]; medium surface gate False; official/cgal-curved_tube.json"
+E01,CGAL curve skeleton,femur,measured,"Betti [1, 0, 0]; medium surface gate False; official/cgal-femur.json"
+E01,CGAL curve skeleton,pelvis,measured,"Betti [1, 1, 0]; medium surface gate False; official/cgal-pelvis.json"
+E01,CGAL curve skeleton,rib,measured,"Betti [1, 0, 0]; medium surface gate False; official/cgal-rib.json"
+E01,CGAL curve skeleton,ring,measured,"Betti [1, 1, 0]; medium surface gate True; official/cgal-ring.json"
+E01,CGAL curve skeleton,scapula,measured,"Betti [1, 0, 0]; medium surface gate False; official/cgal-scapula.json"
+E02,CGAL meso-skeleton,bent_plate,measured,3 stages; passing stages none
+E02,CGAL meso-skeleton,branch,measured,"7 stages; passing stages 2,3,4,5,6,7"
+E02,CGAL meso-skeleton,curved_tube,measured,"4 stages; passing stages 1,2,3,4"
+E02,CGAL meso-skeleton,femur,measured,10 stages; passing stages none
+E02,CGAL meso-skeleton,pelvis,measured,16 stages; passing stages none
+E02,CGAL meso-skeleton,rib,measured,"6 stages; passing stages 3,4,5,6"
+E02,CGAL meso-skeleton,ring,measured,3 stages; passing stages 1
+E02,CGAL meso-skeleton,scapula,measured,21 stages; passing stages none
+E03,Interior sampled Voronoi,bent_plate,measured,"Betti [16, 0, 0]; medium surface gate False; baseline/voronoi-bent_plate.json"
+E03,Interior sampled Voronoi,branch,measured,"Betti [3, 6, 0]; medium surface gate True; baseline/voronoi-branch.json"
+E03,Interior sampled Voronoi,curved_tube,measured,"Betti [1, 13, 0]; medium surface gate True; baseline/voronoi-curved_tube.json"
+E03,Interior sampled Voronoi,femur,measured,"Betti [1, 0, 0]; medium surface gate True; baseline/voronoi-femur.json"
+E03,Interior sampled Voronoi,pelvis,measured,"Betti [7, 10, 0]; medium surface gate True; baseline/voronoi-pelvis.json"
+E03,Interior sampled Voronoi,rib,measured,"Betti [1, 0, 0]; medium surface gate True; baseline/voronoi-rib.json"
+E03,Interior sampled Voronoi,ring,measured,"Betti [1, 1, 0]; medium surface gate True; baseline/voronoi-ring.json"
+E03,Interior sampled Voronoi,scapula,measured,"Betti [5, 72, 0]; medium surface gate True; baseline/voronoi-scapula.json"
+E04,MATTopo,bent_plate,measured,"Betti [1, 0, 0]; medium surface gate True; official/mattopo-bent_plate.json"
+E04,MATTopo,branch,measured,"Betti [1, 0, 0]; medium surface gate True; official/mattopo-branch.json"
+E04,MATTopo,curved_tube,measured,"Betti [1, 0, 0]; medium surface gate True; official/mattopo-curved_tube.json"
+E04,MATTopo,femur,measured,"Betti [1, 0, 0]; medium surface gate True; official/mattopo-femur.json"
+E04,MATTopo,pelvis,measured,"Betti [1, 1, 0]; medium surface gate True; official/mattopo-pelvis.json"
+E04,MATTopo,rib,measured,"Betti [1, 0, 0]; medium surface gate True; official/mattopo-rib.json"
+E04,MATTopo,ring,measured,"Betti [1, 1, 0]; medium surface gate True; official/mattopo-ring.json"
+E04,MATTopo,scapula,raw_measured_thinning_failed,Full-boundary alternative tetrahedralization completed; see sensitivity/ and failures.json
+E05,Q-MAT simplification,bent_plate,measured,"Betti [6, 0, 0]; medium surface gate False; official/qmat-bent_plate.json"
+E05,Q-MAT simplification,branch,domain_exceeds_50M_voxels,"Betti [1, 0, 9]; medium surface gate False; official/qmat-branch.json"
+E05,Q-MAT simplification,curved_tube,measured,"Betti [1, 0, 0]; medium surface gate True; official/qmat-curved_tube.json"
+E05,Q-MAT simplification,femur,measured,"Betti [1, 0, 0]; medium surface gate True; official/qmat-femur.json"
+E05,Q-MAT simplification,pelvis,measured,"Betti [3, 8, 0]; medium surface gate True; official/qmat-pelvis.json"
+E05,Q-MAT simplification,rib,measured,"Betti [1, 0, 0]; medium surface gate True; official/qmat-rib.json"
+E05,Q-MAT simplification,ring,measured,"Betti [1, 1, 0]; medium surface gate True; official/qmat-ring.json"
+E05,Q-MAT simplification,scapula,measured,"Betti [2, 33, 0]; medium surface gate False; official/qmat-scapula.json"
+E06,MATFP,bent_plate,measured,"Betti [1, 0, 0]; medium surface gate False; official/matfp-bent_plate.json"
+E06,MATFP,branch,measured,"Betti [1, 0, 0]; medium surface gate True; official/matfp-branch.json"
+E06,MATFP,curved_tube,measured,"Betti [3, 0, 0]; medium surface gate False; official/matfp-curved_tube.json"
+E06,MATFP,femur,measured,"Betti [23, 0, 0]; medium surface gate True; official/matfp-femur.json"
+E06,MATFP,pelvis,measured,"Betti [7, 4, 0]; medium surface gate True; official/matfp-pelvis.json"
+E06,MATFP,rib,measured,"Betti [3, 0, 0]; medium surface gate True; official/matfp-rib.json"
+E06,MATFP,ring,measured,"Betti [2, 0, 0]; medium surface gate True; official/matfp-ring.json"
+E06,MATFP,scapula,measured,"Betti [8, 0, 0]; medium surface gate True; official/matfp-scapula.json"

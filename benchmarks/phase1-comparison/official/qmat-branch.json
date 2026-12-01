@@ -1,0 +1,42 @@
+{
+  "specimen": "branch",
+  "method": "qmat",
+  "metric_version": "2-fixed-reference-grid",
+  "surface": "benchmarks/phase0-v2/meshes/branch/baseline.obj",
+  "medial": "runs/phase1-official/qmat/branch/result.ma",
+  "input_sha256": "3de373a91a24eee4128cef3716f876a14910c1f47ccb3a248455ca44ea1e33a5",
+  "medial_sha256": "7ce7527ce58f1e463351f745407654139e26cc6a1113b9e6708f9a27241795d1",
+  "topology": {
+    "vertices": 200,
+    "edges": 489,
+    "faces": 299,
+    "betti_z2": [
+      1,
+      0,
+      9
+    ],
+    "boundary2_rank": 290,
+    "peeled_faces": 264,
+    "residual_faces": 35
+  },
+  "measurements": [
+    {
+      "resolution": 144,
+      "status": "domain_exceeds_50M_voxels",
+      "dimensions": [
+        24,
+        98,
+        206525505
+      ]
+    },
+    {
+      "resolution": 216,
+      "status": "domain_exceeds_50M_voxels",
+      "dimensions": [
+        34,
+        144,
+        309788254
+      ]
+    }
+  ]
+}

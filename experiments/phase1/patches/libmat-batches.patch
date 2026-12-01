@@ -1,0 +1,245 @@
+diff --git a/src/rpd3d/convex_cell.cu b/src/rpd3d/convex_cell.cu
+index 7f14486..a075dc6 100644
+--- a/src/rpd3d/convex_cell.cu
++++ b/src/rpd3d/convex_cell.cu
+@@ -1172,11 +1172,12 @@ __global__ void clipped_voro_cell_test_GPU_param_tet(
+     const int* f_adjs, const int* f_ids, const int* tet_knn,
+     const size_t tet_knn_pitch, const int tet_k, Status* gpu_stat,
+     VoronoiCell* voronoi_cells, ConvexCellTransfer* convex_cells_dev,
+-    float* cell_bary_sum, const size_t cell_bary_sum_pitch, float* cell_vol) {
++    float* cell_bary_sum, const size_t cell_bary_sum_pitch, float* cell_vol, int first_thread) {
+   bool is_debug = false;
+   FOR(i, n_vert) { assert(v_adjs[i] > 0); }
+ 
+-  int thread = blockIdx.x * blockDim.x + threadIdx.x;  // thread id
++  int local = blockIdx.x * blockDim.x + threadIdx.x;
++  int thread = first_thread + local;  // thread id
+   int tid = thread / tet_k;                            // tet index
+ 
+   // we define n_grids = n_tet * tet_k / VORO_BLOCK_SIZE + 1;
+@@ -1185,7 +1186,7 @@ __global__ void clipped_voro_cell_test_GPU_param_tet(
+     if (is_debug)
+       printf("[clipped] tid %d out of bound [0, %d) \n", tid, n_tet);
+     // to avoid random value assigned to thread
+-    convex_cells_dev[thread].status = Status::early_return;
++    convex_cells_dev[local].status = Status::early_return;
+     return;
+   }
+   int seed = tet_knn[(thread % tet_k) * tet_knn_pitch + tid];
+@@ -1195,14 +1196,14 @@ __global__ void clipped_voro_cell_test_GPU_param_tet(
+     if (is_debug)
+       printf("[clipped] seed %d out of bound [0, %d) \n", seed, n_site);
+     // to avoid random value assigned to thread
+-    convex_cells_dev[thread].status = Status::early_return;
++    convex_cells_dev[local].status = Status::early_return;
+     return;
+   }
+ 
+   if (site_flags[seed] == SiteFlag::no_flag) {
+     printf("[clipped] seed %d not partial spheres, no clip\n", seed);
+     // to avoid random value assigned to thread
+-    convex_cells_dev[thread].status = Status::early_return;
++    convex_cells_dev[local].status = Status::early_return;
+     return;
+   }
+ 
+@@ -1278,7 +1279,7 @@ __global__ void clipped_voro_cell_test_GPU_param_tet(
+ 
+     if (*cc.status != success) {
+       // to avoid random value assigned to thread
+-      convex_cells_dev[thread].status = Status::early_return;
++      convex_cells_dev[local].status = Status::early_return;
+       return;
+     }
+ 
+@@ -1320,7 +1321,7 @@ __global__ void clipped_voro_cell_test_GPU_param_tet(
+     // if (is_debug) cc.print_info();
+ 
+     // ninwang: save cc
+-    copy(cc, convex_cells_dev[thread], thread);
++    copy(cc, convex_cells_dev[local], thread);
+ 
+     // ninwang:
+     // the sum/vol may push the center far far away
+diff --git a/src/rpd3d/convex_cell.h b/src/rpd3d/convex_cell.h
+index 1cdd7b5..133ce1a 100644
+--- a/src/rpd3d/convex_cell.h
++++ b/src/rpd3d/convex_cell.h
+@@ -230,7 +230,7 @@ __global__ void clipped_voro_cell_test_GPU_param_tet(
+     const int* f_adjs, const int* f_ids, const int* tet_knn,
+     const size_t tet_knn_pitch, const int tet_k, Status* gpu_stat,
+     VoronoiCell* voronoi_cells, ConvexCellTransfer* convex_cells_dev,
+-    float* cell_bary_sum, const size_t cell_bary_sum_pitch, float* cell_vol);
++    float* cell_bary_sum, const size_t cell_bary_sum_pitch, float* cell_vol, int first_thread);
+ 
+ __global__ void clipped_voro_cell_test_GPU_param(
+     float* vert, int n_vert, size_t vert_pitch, int* idx, int n_tet,
+diff --git a/src/rpd3d/voronoi.cu b/src/rpd3d/voronoi.cu
+index 2dc040b..7250add 100644
+--- a/src/rpd3d/voronoi.cu
++++ b/src/rpd3d/voronoi.cu
+@@ -436,6 +436,20 @@ void copy_cc(const ConvexCellTransfer& cc, ConvexCellHost& cc_trans) {
+  * vertices: tet vertices
+  * indices: tet 4 indices of vertices [can be parital indices]
+  */
++static void collect_valid_cells(const std::vector<ConvexCellTransfer>& batch, size_t count,
++                                std::map<int, std::set<int>>& seen,
++                                std::vector<ConvexCellHost>& result) {
++  for (size_t i = 0; i < count; ++i) {
++    const auto& cell = batch[i];
++    if (!is_convex_cell_valid(cell)) continue;
++    if (!seen[cell.tet_id].insert(cell.voro_id).second) continue;
++    result.emplace_back();
++    copy_cc(cell, result.back());
++    result.back().id = result.size() - 1;
++  }
++}
++
++
+ std::vector<ConvexCellHost> compute_clipped_voro_diagram_GPU(
+     const int num_itr_global, const std::vector<float>& vertices,
+     const std::vector<int>& indices, const std::map<int, std::set<int>>& v2tets,
+@@ -639,125 +653,35 @@ std::vector<ConvexCellHost> compute_clipped_voro_diagram_GPU(
+   printf("n_grids: %d, n_blocks: %d, #threads: %d \n", n_grids, n_blocks,
+          n_grids * n_blocks);
+ 
+-  // allocate more, after tet_k been updated
+-  // by function vcompute_tet_sphere_relation()
+-  // ninwang: allocate memory for all convex cells
+-  std::vector<ConvexCellTransfer> convex_cells_host(n_grids * n_blocks);
++  // Bound the transfer allocation while preserving global thread and output order.
++  const int batch_grids = std::min(n_grids, 4096);
++  std::vector<ConvexCellTransfer> batch(batch_grids * n_blocks);
+   ConvexCellTransfer* convex_cells_dev = nullptr;
+-  cudaMalloc((void**)&convex_cells_dev,
+-             n_grids * n_blocks * sizeof(ConvexCellTransfer));
++  cudaMalloc((void**)&convex_cells_dev, batch.size()*sizeof(ConvexCellTransfer));
+   cuda_check_error();
+-
+-  // allocate memory for stats
+   std::vector<Status> stat(n_tet * tet_k, security_radius_not_reached);
+   GPUBuffer<Status> gpu_stat(stat);
+-
+-  {  // GPU voro kernel only
+-    cudaEvent_t start, stop;
+-    cudaEventCreate(&start);
+-    cudaEventCreate(&stop);
+-    cudaEventRecord(start);
+-
+-    cuda_check_error();
+-
+-    printf("calling clipped_voro_cell_test_GPU_param_tet \n");
+-    printf("n_grids: %d, n_blocks: %d, #threads: %d \n", n_grids, n_blocks,
+-           n_grids * n_blocks);
+-
+-    // clip tet-cell (init as tet)
+-    // "voronoi_cells_dev" is not used
+-    cudaStreamSynchronize(0);  // for printf in device code
+-    clipped_voro_cell_test_GPU_param_tet<<<n_grids, n_blocks>>>(
++  std::vector<ConvexCellHost> convex_cells_host_non_dup;
++  std::map<int, std::set<int>> seen;
++  for (int offset = 0; offset < n_grids; offset += batch_grids) {
++    const int grids = std::min(batch_grids, n_grids-offset);
++    clipped_voro_cell_test_GPU_param_tet<<<grids, n_blocks>>>(
+         site_transposed_dev, n_site, site_pitch, site_weights_dev,
+         site_flags_dev, site_knn_dev, site_knn_pitch, site_k, vert_dev, n_vert,
+         vert_pitch, idx_dev, n_tet, idx_pitch, v_adjs_dev, e_adjs_dev,
+         f_adjs_dev, f_ids_dev, tet_knn_dev, tet_knn_pitch, tet_k,
+         gpu_stat.gpu_data, voronoi_cells_dev, convex_cells_dev,
+-        cell_bary_sum_dev, cell_bary_sum_pitch, cell_vol_dev);
++        cell_bary_sum_dev, cell_bary_sum_pitch, cell_vol_dev, offset*n_blocks);
+     cuda_check_error();
+-
+-    cudaStreamSynchronize(0);  // for printf in device code
+-    cudaEventRecord(stop);
+-    cudaEventSynchronize(start);
+-    cudaEventSynchronize(stop);
+-    // printf("done clipped_voro_cell_test_GPU_param_tet \n");
+-
+-    stop_time = sw.now();  // record Compute_RPD
+-    record << stop_time - start_time << ", ";
+-    start_time = sw.now();
+-
+-    cudaEventDestroy(start);
+-    cudaEventDestroy(stop);
+-  }  // GPU voro kernel only
+-
+-  ////////////////////////////////////////////
+-  // GPU2CPU: copy data back to the cpu
+-  {
+-    start_time = sw.now();
+-    cudaEvent_t start, stop;
+-    cudaEventCreate(&start);
+-    cudaEventCreate(&stop);
+-    cudaEventRecord(start);
+-    cudaMemcpy2D(site.data(), n_site * sizeof(float), site_transposed_dev,
+-                 site_pitch_in_bytes, n_site * sizeof(float), 3,
+-                 cudaMemcpyDeviceToHost);
+-
+-    // ninwang: copy all concave cells
+-    cudaMemcpy(convex_cells_host.data(), convex_cells_dev,
+-               n_grids * n_blocks * sizeof(ConvexCellTransfer),
+-               cudaMemcpyDeviceToHost);
+-
+-    cudaEventRecord(stop);
+-    cudaEventSynchronize(start);
+-    cudaEventSynchronize(stop);
+-
+-    stop_time = sw.now();  // gpu2cpu
+-    record << stop_time - start_time << ", ";
+-
+-    cudaEventDestroy(start);
+-    cudaEventDestroy(stop);
+-  }  // copy data back to the cpu
+-
+-  ////////////////////////////////////////////
+-  // GPU2CPU: copy data back to the cpu
+-  //
+-  // stores non-duplicated convex_cells_host
+-  // seed -> tet_ids, do not process duplicates
+-  printf("collecting convex_cells_host_non_dup ... \n");
+-  start_time = sw.now();
+-  std::vector<ConvexCellHost> convex_cells_host_non_dup;
+-  std::map<int, std::set<int>> tets2seed;  // mostly orderd by tet_ids
+-  for (auto& cc_trans : convex_cells_host) {
+-    // this is important!
+-    // to avoid random value assigned in Status::early_return
+-    if (!is_convex_cell_valid(cc_trans)) continue;
+-    // check if this seed&tet pair has been stored
+-    // each seed&tet pair should be unique but we might calculate
+-    // multiple times because of multi-thread, same idea used in
+-    // get_voro_cell_euler()
+-    auto& seed_set = tets2seed[cc_trans.tet_id];
+-    if (seed_set.find(cc_trans.voro_id) != seed_set.end()) continue;
+-    seed_set.insert(cc_trans.voro_id);
+-    // if (cc_trans.voro_id == 4 && cc_trans.tet_id == 33)
+-    //   printf("cc_trans.tet_id %d has cc_trans.voro_id: %d\n ",
+-    //   cc_trans.tet_id,
+-    //          cc_trans.voro_id);
+-
+-    ConvexCellHost cc_new;
+-    copy_cc(cc_trans, cc_new);
+-    convex_cells_host_non_dup.push_back(cc_new);
+-    // easier for debug
+-    // assign id for each convex cell as ConvexCellHost::id
+-    // matching index in convex_cells_host_non_dup
+-    convex_cells_host_non_dup.back().id = convex_cells_host_non_dup.size() - 1;
++    const size_t count = grids * n_blocks;
++    cudaMemcpy(batch.data(), convex_cells_dev, count*sizeof(ConvexCellTransfer), cudaMemcpyDeviceToHost);
++    cuda_check_error();
++    collect_valid_cells(batch, count, seen, convex_cells_host_non_dup);
+   }
+-  stop_time = sw.now();  // Non_Dup_RPCs
+-  record << stop_time - start_time << ", ";
+-  printf("saved %zu/%zu unduplicated convex cells \n",
+-         convex_cells_host_non_dup.size(), convex_cells_host.size());
+-
+-  record << std::endl;
+-
++  cudaMemcpy2D(site.data(), n_site*sizeof(float), site_transposed_dev,
++               site_pitch_in_bytes, n_site*sizeof(float), 3, cudaMemcpyDeviceToHost);
++  cuda_check_error();
++  record << sw.now() - start_time << ", batched-transfer-and-collection" << std::endl;
+   cudaFree(vert_dev);
+   cudaFree(idx_dev);
+   cudaFree(v_adjs_dev);

@@ -1,0 +1,80 @@
+{
+  "specimen": "bent_plate",
+  "method": "cmcf",
+  "metric_version": "2-fixed-reference-grid",
+  "surface": "benchmarks/phase1-cpu-baseline/cmcf/bent_plate/input.obj",
+  "medial": "benchmarks/phase1-cpu-baseline/cmcf/bent_plate/result.ma",
+  "input_sha256": "4761b01551d1765dcb6a5fdf9154d37289753c21488b02645b9725d36d90e261",
+  "medial_sha256": "c6bdf38f61a23e7a4552b99e897e294cc3a3da5e2b9032755046f280bcadbd6c",
+  "topology": {
+    "vertices": 3,
+    "edges": 2,
+    "faces": 0,
+    "betti_z2": [
+      1,
+      0,
+      0
+    ],
+    "boundary2_rank": 0,
+    "peeled_faces": 0,
+    "residual_faces": 0
+  },
+  "measurements": [
+    {
+      "resolution": 144,
+      "pitch": 0.00716234385815805,
+      "shape": [
+        34,
+        89,
+        119
+      ],
+      "iou": 0.0,
+      "chord_relative_error_median": 1.0,
+      "chord_relative_error_p95": 1.0,
+      "projected_hole": {
+        "axis": 1,
+        "reference_pixels": 1,
+        "reference_opening_covered": 0.0
+      },
+      "occupied": 0,
+      "reference_voxel_betti": [
+        1,
+        1,
+        0
+      ],
+      "solid_voxel_betti": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "resolution": 216,
+      "pitch": 0.004774895905438699,
+      "shape": [
+        49,
+        130,
+        176
+      ],
+      "iou": 0.0,
+      "chord_relative_error_median": 1.0,
+      "chord_relative_error_p95": 1.0,
+      "projected_hole": {
+        "axis": 1,
+        "reference_pixels": 1,
+        "reference_opening_covered": 0.0
+      },
+      "occupied": 0,
+      "reference_voxel_betti": [
+        1,
+        1,
+        0
+      ],
+      "solid_voxel_betti": [
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

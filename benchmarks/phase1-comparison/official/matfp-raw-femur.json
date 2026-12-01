@@ -1,0 +1,86 @@
+{
+  "specimen": "femur",
+  "method": "matfp-raw",
+  "metric_version": "2-fixed-reference-grid",
+  "surface": "benchmarks/phase0-v2/meshes/femur/baseline.obj",
+  "medial": "runs/phase1-official/matfp-raw/femur/result.ma",
+  "input_sha256": "74365bfe4e9eec9be406a6c7f4edaa1a0196f56c979f6adaf4f4241af9b05647",
+  "medial_sha256": "c6c8e79cc250b31a10545b4979e39a5c6550073e92da12ac27b48cf9f84826a7",
+  "topology": {
+    "vertices": 2883,
+    "edges": 10856,
+    "faces": 11752,
+    "betti_z2": [
+      5,
+      0,
+      3774
+    ],
+    "boundary2_rank": 7978,
+    "peeled_faces": 920,
+    "residual_faces": 10832
+  },
+  "measurements": [
+    {
+      "resolution": 144,
+      "pitch": 0.006870268843006011,
+      "shape": [
+        26,
+        34,
+        146
+      ],
+      "iou": 0.9367793755667833,
+      "chord_relative_error_median": 0.0,
+      "chord_relative_error_p95": 1.0,
+      "projected_hole": null,
+      "occupied": 14512,
+      "reference_voxel_betti": [
+        1,
+        0,
+        0
+      ],
+      "solid_voxel_betti": [
+        2,
+        0,
+        0
+      ],
+      "samples_per_direction": 4096,
+      "mean": 0.0017734767394003421,
+      "rms": 0.002958594699221456,
+      "p95": 0.00545962079408009,
+      "sampled_hausdorff": 0.026756360220486365,
+      "reference_to_variant_mean": 0.0018470694551288352,
+      "variant_to_reference_mean": 0.0016998840236718488
+    },
+    {
+      "resolution": 216,
+      "pitch": 0.004580179228670674,
+      "shape": [
+        36,
+        48,
+        216
+      ],
+      "iou": 0.9381118746880639,
+      "chord_relative_error_median": 0.0,
+      "chord_relative_error_p95": 1.0,
+      "projected_hole": null,
+      "occupied": 49044,
+      "reference_voxel_betti": [
+        1,
+        0,
+        0
+      ],
+      "solid_voxel_betti": [
+        2,
+        0,
+        0
+      ],
+      "samples_per_direction": 4096,
+      "mean": 0.0014053604059611731,
+      "rms": 0.0027017151671886925,
+      "p95": 0.004722426589811778,
+      "sampled_hausdorff": 0.025264455371146997,
+      "reference_to_variant_mean": 0.0015285916753440543,
+      "variant_to_reference_mean": 0.0012821291365782918
+    }
+  ]
+}

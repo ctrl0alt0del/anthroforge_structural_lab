@@ -1,0 +1,212 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index dc99f36..865b828 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -1,6 +1,6 @@
+ # ###############################################################################
+ cmake_minimum_required(VERSION 3.16 FATAL_ERROR)
+-set(CMAKE_CUDA_ARCHITECTURES 61 75)
++set(CMAKE_CUDA_ARCHITECTURES 89)
+ project(MAT_MODULES LANGUAGES CXX CUDA)
+ 
+ # ###############################################################################
+diff --git a/src/IO/io.cxx b/src/IO/io.cxx
+index 16ea779..253fa9b 100644
+--- a/src/IO/io.cxx
++++ b/src/IO/io.cxx
+@@ -97,6 +97,7 @@ int get_tet_euler(const std::vector<float>& tet_vertices,
+             << ", e: " << tet_edges.size() << ", f: " << tet_faces.size()
+             << ", t: " << tet_indices.size() / 4 << ", and euler: " << euler
+             << std::endl;
++  return euler;
+ }
+ 
+ // vertices: tet vertices
+@@ -262,24 +263,23 @@ void load_tet_adj_info(const std::map<int, std::set<int>>& v2tets,
+   }
+ 
+   // load #adjacent cells of edges
+-  e_adjs.resize(nb_p * (1 + nb_p) / 2 + 1, UNK_INT);
+-  std::set<int> neigh_cells;
+-  for (uint t = 0; t < nb_v; t++) {
+-    // 6 edges of a tet
+-    for (uint lv = 0; lv < 4; lv++) {
+-      for (uint lv_next = lv + 1; lv_next < 4; lv_next++) {
+-        int v1 = tet_indices[t * 4 + lv];
+-        int v2 = tet_indices[t * 4 + lv_next];
+-        int eid = get_edge_idx_copy(v1, v2, nb_p);
+-        if (e_adjs[eid] != UNK_INT) continue;  // already stored
+-        // check common cells of this edge
+-        neigh_cells.clear();
+-        set_intersection<int>(v2tets.at(v1), v2tets.at(v2), neigh_cells);
+-        assert(!neigh_cells.empty());
+-        e_adjs[eid] = neigh_cells.size();
+-      }
++  std::vector<std::map<int,int>> rows(nb_p);
++  for (size_t t = 0; t < tet_indices.size(); t += 4) {
++    for (int i = 0; i < 4; ++i) for (int j = i+1; j < 4; ++j) {
++      auto edge = std::minmax(tet_indices[t+i], tet_indices[t+j]);
++      ++rows[edge.first][edge.second];
+     }
+   }
++  e_adjs.resize(nb_p+1);
++  for (int i = 0; i < nb_p; ++i) {
++    e_adjs[i] = e_adjs.size();
++    for (const auto& pair : rows[i]) {
++      e_adjs.push_back(pair.first);
++      e_adjs.push_back(pair.second);
++    }
++  }
++  e_adjs[nb_p] = e_adjs.size();
++  std::set<int> neigh_cells;
+ 
+   // load #adjacent faces, each tet stores 4 faces
+   //
+@@ -758,6 +758,7 @@ bool save_sf_mesh_with_extf(const std::string sf_path,
+   }
+   fout.close();
+   printf("saved sf_mesh with extf at: %s \n", sf_path.c_str());
++  return !fout.fail();
+ }
+ 
+ bool save_sf_mesh_scaled(const std::string sf_path_scaled,
+diff --git a/src/matbase/medial_mesh.cxx b/src/matbase/medial_mesh.cxx
+index 709fe46..e70425b 100644
+--- a/src/matbase/medial_mesh.cxx
++++ b/src/matbase/medial_mesh.cxx
+@@ -45,7 +45,7 @@ MedialMesh::MedialMesh(std::vector<MedialSphere>& all_medial_spheres) {
+   numEdges_no_dup = numFaces_no_dup = 0;
+ };
+ 
+-MedialMesh::~MedialMesh() { delete vertices; };
++MedialMesh::~MedialMesh() = default;
+ 
+ void MedialMesh::compute_face_simple_triangles_all() {
+   for (int i = 0; i < faces.size(); i++) compute_face_simple_triangles(i);
+@@ -79,6 +79,7 @@ int MedialMesh::clear_all_tets() {
+   for (int fid = 0; fid < faces.size(); fid++) {
+     faces[fid].tets_.clear();
+   }
++  return numTets_active;
+ }
+ 
+ bool MedialMesh::delete_vertex(const int vid) {
+diff --git a/src/matbase/medial_sphere.cxx b/src/matbase/medial_sphere.cxx
+index 90c3452..79cbc7e 100644
+--- a/src/matbase/medial_sphere.cxx
++++ b/src/matbase/medial_sphere.cxx
+@@ -252,6 +252,7 @@ bool TangentConcaveLine::update_covered_sf_fids(const SurfaceMesh& sf_mesh,
+     sf_mesh.collect_kring_neighbors_given_fid(k, adj_fid,
+                                               this->sf_fids_covered_two[i]);
+   }
++  return true;
+ }
+ 
+ /////////////////////////////////////////////////////////////////////////////////////
+diff --git a/src/rpd3d/convex_cell.h b/src/rpd3d/convex_cell.h
+index 18b3d4b..1cdd7b5 100644
+--- a/src/rpd3d/convex_cell.h
++++ b/src/rpd3d/convex_cell.h
+@@ -59,10 +59,12 @@ inline __host__ __device__ int get_edge_idx(int v1, int v2, int n) {
+ }
+ inline __host__ __device__ int get_e_adj(const int* e_adjs, const int v_size,
+                                          const int v1, const int v2) {
+-  int eid = get_edge_idx(v1, v2, v_size);
+-  int edge_max = v_size * (1 + v_size) / 2 + 1;
+-  assert(eid >= 0 && eid < edge_max);
+-  return e_adjs[eid];
++  int i = v1 < v2 ? v1 : v2;
++  int j = v1 < v2 ? v2 : v1;
++  for (int k=e_adjs[i]; k<e_adjs[i+1]; k+=2) {
++    if (e_adjs[k] == j) return e_adjs[k+1];
++  }
++  return UNK_INT;
+ }
+ 
+ // NOTE: #adjacent_cells are int!!
+diff --git a/src/rpd3d/voronoi.cu b/src/rpd3d/voronoi.cu
+index 2452216..2dc040b 100644
+--- a/src/rpd3d/voronoi.cu
++++ b/src/rpd3d/voronoi.cu
+@@ -156,7 +156,7 @@ __global__ void tet_sphere_relations_dev(
+     const size_t idx_pitch, const int n_site, const uint* site_flags_dev,
+     const int* site_knn_dev, const size_t site_knn_pitch, const int site_k,
+     const float* pdist_dev, const size_t pdist_pitch,
+-    int* tet_sphere_relate_dev, size_t tet_sphere_relate_pitch) {
++    unsigned char* tet_sphere_relate_dev, size_t tet_sphere_relate_pitch) {
+   int tid = blockIdx.x * blockDim.x + threadIdx.x;
+   if (tid >= n_tet) return;
+ 
+@@ -225,38 +225,22 @@ void compute_tet_sphere_relation(
+   // ninwang: debug
+   // copy knn back to host
+   cudaStreamSynchronize(0);
+-  std::vector<float> tet_pdist(n_site * n_vert);
+-  cudaMemcpy2D(tet_pdist.data(), n_vert * sizeof(float), tet_pdist_dev,
+-               tet_pdist_pitch_in_bytes, n_vert * sizeof(float), n_site,
+-               cudaMemcpyDeviceToHost);
+-  cuda_check_error();
+-
+-  // printf("tet_pdist matrix: \n\t");
+-  // for (uint vid = 0; vid < n_vert; vid++) {    // column
+-  //   for (uint sid = 0; sid < n_site; sid++) {  // row
+-  //     printf("%f, ", tet_pdist[vid + sid * n_vert]);
+-  //   }
+-  //   printf("\n\t ");
+-  // }
+-  // printf("\n");
+-  // printf("done power_dist_cuda_global_dev \n");
+-
+   // step 2: compute tet-sphere relation matrix
+   // size: #spheres x #tets
+   // value:
+   // 1: tet relates to sphere
+   // 0: not relate
+-  int* tet_sphere_relate_dev = nullptr;
++  unsigned char* tet_sphere_relate_dev = nullptr;
+   size_t tet_sphere_relate_pitch_in_bytes;
+   err0 = cudaMallocPitch((void**)&tet_sphere_relate_dev,
+-                         &tet_sphere_relate_pitch_in_bytes, n_tet * sizeof(int),
++                         &tet_sphere_relate_pitch_in_bytes, n_tet * sizeof(unsigned char),
+                          n_site);
+   if (err0 != cudaSuccess) {
+     printf("ERROR: Memory allocation error\n");
+     cudaFree(tet_sphere_relate_dev);
+   }
+   size_t tet_sphere_relate_pitch =
+-      tet_sphere_relate_pitch_in_bytes / sizeof(int);
++      tet_sphere_relate_pitch_in_bytes / sizeof(unsigned char);
+   tet_sphere_relations_dev<<<n_tet / VORO_BLOCK_SIZE + 1, VORO_BLOCK_SIZE>>>(
+       n_vert, idx_dev, n_tet, idx_pitch, n_site, site_flags_dev, site_knn_dev,
+       site_knn_pitch, site_k, tet_pdist_dev, tet_pdist_pitch,
+@@ -264,9 +248,9 @@ void compute_tet_sphere_relation(
+ 
+   // copy tet_sphere_relate_dev back to CPU
+   cudaStreamSynchronize(0);
+-  std::vector<int> tet_sphere(n_site * n_tet);
+-  cudaMemcpy2D(tet_sphere.data(), n_tet * sizeof(int), tet_sphere_relate_dev,
+-               tet_sphere_relate_pitch_in_bytes, n_tet * sizeof(int), n_site,
++  std::vector<unsigned char> tet_sphere(size_t(n_site) * n_tet);
++  cudaMemcpy2D(tet_sphere.data(), n_tet * sizeof(unsigned char), tet_sphere_relate_dev,
++               tet_sphere_relate_pitch_in_bytes, n_tet * sizeof(unsigned char), n_site,
+                cudaMemcpyDeviceToHost);
+   cuda_check_error();
+ 
+diff --git a/src/rpd3d_api/rpd_api.cxx b/src/rpd3d_api/rpd_api.cxx
+index 236a0aa..50aa59c 100644
+--- a/src/rpd3d_api/rpd_api.cxx
++++ b/src/rpd3d_api/rpd_api.cxx
+@@ -4,12 +4,7 @@
+ 
+ #include "voronoi.h"
+ 
+-RPD3D_GPU::~RPD3D_GPU() {
+-  delete tet_mesh;
+-  delete sf_mesh;
+-  delete params;
+-  delete all_medial_spheres;
+-}
++RPD3D_GPU::~RPD3D_GPU() = default;
+ 
+ void RPD3D_GPU::init(const TetMesh* _tet_mesh, const SurfaceMesh* _sf_mesh,
+                      const Parameter* _params) {

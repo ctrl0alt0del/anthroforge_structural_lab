@@ -1,0 +1,86 @@
+{
+  "specimen": "scapula",
+  "method": "mattopo",
+  "metric_version": "2-fixed-reference-grid",
+  "surface": "benchmarks/phase0-v2/meshes/scapula/baseline.obj",
+  "medial": "runs/phase1-sensitivity/mattopo/scapula/result.ma",
+  "input_sha256": "c11f4d9cefa775be6962e8c8354ce80d45c9e7e5b332f8b2e290571eeeeab6d3",
+  "medial_sha256": "ba8bb8a7eb407709033183b11120d83d2823c1e941f3c031b3df0ad7a4b63c69",
+  "topology": {
+    "vertices": 2375,
+    "edges": 7178,
+    "faces": 4804,
+    "betti_z2": [
+      1,
+      0,
+      0
+    ],
+    "boundary2_rank": 4804,
+    "peeled_faces": 4804,
+    "residual_faces": 0
+  },
+  "measurements": [
+    {
+      "resolution": 144,
+      "pitch": 0.007059253807999843,
+      "shape": [
+        54,
+        73,
+        124
+      ],
+      "iou": 0.9640128046261875,
+      "chord_relative_error_median": 0.0,
+      "chord_relative_error_p95": 0.5,
+      "projected_hole": null,
+      "occupied": 19069,
+      "reference_voxel_betti": [
+        1,
+        0,
+        0
+      ],
+      "solid_voxel_betti": [
+        1,
+        0,
+        0
+      ],
+      "samples_per_direction": 4096,
+      "mean": 0.0012389430568560292,
+      "rms": 0.0015181530472263797,
+      "p95": 0.0028474030477456383,
+      "sampled_hausdorff": 0.006167971718818086,
+      "reference_to_variant_mean": 0.0012009174289173232,
+      "variant_to_reference_mean": 0.0012769686847947349
+    },
+    {
+      "resolution": 216,
+      "pitch": 0.004706169205333228,
+      "shape": [
+        77,
+        106,
+        183
+      ],
+      "iou": 0.9635689886543858,
+      "chord_relative_error_median": 0.0,
+      "chord_relative_error_p95": 0.3333333333333333,
+      "projected_hole": null,
+      "occupied": 64482,
+      "reference_voxel_betti": [
+        1,
+        0,
+        0
+      ],
+      "solid_voxel_betti": [
+        1,
+        0,
+        0
+      ],
+      "samples_per_direction": 4096,
+      "mean": 0.0008563132771761035,
+      "rms": 0.0010720988526512045,
+      "p95": 0.0020278448735301293,
+      "sampled_hausdorff": 0.005138856211678109,
+      "reference_to_variant_mean": 0.0008383580791017976,
+      "variant_to_reference_mean": 0.0008742684752504094
+    }
+  ]
+}

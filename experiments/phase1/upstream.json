@@ -1,0 +1,66 @@
+{
+  "cgal": {
+    "version": "5.4-1",
+    "source": "Ubuntu 22.04 libcgal-dev",
+    "license": "GPL-3.0-or-later or commercial (Surface Mesh Skeletonization)",
+    "config": "CGAL defaults, save each contract() step, stop at CGAL's default relative area change or iteration limit"
+  },
+  "qmat": {
+    "url": "https://github.com/ningnawang/QMAT",
+    "commit": "5286451066584826a1e982997f058b736b007f12",
+    "license": "MIT for the release, bundled components have their own terms",
+    "config": "target min(200, floor(initial_vertices/2)), original unpruned baseline Voronoi input"
+  },
+  "matfp": {
+    "url": "https://github.com/ningnawang/MATFP",
+    "commit": "1f1ec5b2a5c0011d078a80cf1e1d3655ce5eb2a5",
+    "config": "sub=0, concave=0.18, convex=30, ds=0.1, stages 1-4 then default thinning 0.3",
+    "license": "MIT",
+    "extern": {
+      "cli11": [
+        "https://github.com/CLIUtils/CLI11",
+        "4160d259d961cd393fd8d67590a8c7d210207348"
+      ],
+      "fmt": [
+        "https://github.com/fmtlib/fmt",
+        "40626af88bd7df9a5fb80be7b25ac85b122d6c21"
+      ],
+      "geogram": [
+        "https://github.com/BrunoLevy/geogram",
+        "fc3eb9bf44d2ee29686592e3ef5f5f4daeda27f8"
+      ],
+      "libigl": [
+        "https://github.com/libigl/libigl",
+        "40e7900ccbd767f1f360e0eb10f0f1a6432e0993"
+      ],
+      "polyscope": [
+        "https://github.com/nmwsharp/polyscope",
+        "f9a76075b791d17d8bb29fda1150a5241dc216d5"
+      ],
+      "spdlog": [
+        "https://github.com/gabime/spdlog",
+        "6fa36017cfd5731d617e1a934f0e5ea9c4445b13"
+      ]
+    }
+  },
+  "mattopo": {
+    "url": "https://github.com/ningnawang/MATTopo",
+    "commit": "747245ad0a5d58c86f4773338fcf14d85811c777",
+    "license": "GPL-3.0",
+    "config": "TetGen pYq1.4Q, 2048 starting spheres, non_cad, thinning 0.1, sm_89, seed from upstream",
+    "memory": "Primary runs use sparse edge adjacency and byte-valued candidate flags. Optional batched convex-cell transfer dispatches disjoint contiguous GPU thread ranges in original order."
+  },
+  "libmat": {
+    "url": "https://github.com/ningnawang/libmat",
+    "commit": "7f3097a37aed9a09e21dc601934dd4f47178c604",
+    "license": "GPL-3.0"
+  },
+  "platform": {
+    "distribution": "Ubuntu 22.04 WSL2",
+    "gpu": "NVIDIA GeForce RTX 4080",
+    "driver": "621.01",
+    "cuda": "12.2",
+    "compiler": "GCC 11",
+    "reference_dataset": "benchmarks/phase0-v2"
+  }
+}

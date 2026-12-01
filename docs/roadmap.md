@@ -27,22 +27,11 @@ Deliverable: immutable source inventory, derived variant generator, normalizatio
 
 Variants: baseline, isotropic remesh, decimated, subdivided, rotated, rescaled, low/high noise, small/large geodesic-neighborhood bumps, smoothed, damaged/open. See the dataset manifest for exact names and parameters. Validate winding, degeneracy, component counts, manifoldness, expected topology, intersection diagnostics, fidelity, file checksums and perturbation magnitudes. Approximate remesher and floating-point intersection checker are not certified geometry predicates. See `docs/phase0.md` and `acceptance.json` for measured thresholds. Structural acceptance thresholds remain provisional.
 
-## Phase 1 — Raw structural extraction (in progress)
+## Phase 1 — Raw structural extraction (comparison complete)
 
-Run the same algorithm/configuration over four anatomical and four synthetic baseline inputs, retaining raw outputs before pruning. First baseline comparison has 26 completed CPU proxy/approximation runs (16 original, 10 remeshed). Official implementations remain pending as recorded in `benchmarks/phase1-matrix.csv`.
+The [decision report](phase1-decision.md) evaluates eight baseline specimens, the 26 historical CPU runs, 32 matched-site controls, and raw and thinned upstream outputs. The [matrix](../benchmarks/phase1-matrix.csv) records E01–E06 for each specimen. Official CGAL graphs and 70 meso-skeleton stages, sampled Voronoi, MATTopo, Q-MAT and MATFP all have measured dispositions.
 
-| ID | Experiment | Current status |
-|---|---|---|
-| E01 | Official CGAL mean curvature flow curve skeletonization | Independent cMCF+graph proxy executed; official pending |
-| E02 | Official CGAL intermediate meso-skeletons | Independent cMCF stages and opposing-surface analysis executed; official pending |
-| E03 | Raw medial axis | Interior sampled Voronoi approximation executed; not certified MAT |
-| E04 | MATTopo topology-preserving mixed-dimensional medial extraction | Pending CUDA/tetrahedralization setup |
-| E05 | Q-MAT / Q-MAT+ error-aware medial mesh extraction/simplification | Pending upstream feasibility and execution |
-| E06 | MATFP feature-preserving extraction | Pending upstream feasibility and execution |
-
-For each run save raw geometry/connectivity, centre radii, source correspondences if available, intermediate states, timing/memory, logs, input/output hashes, transforms and tool revisions. E02 specifically tests whether thickness disappears before in-plane dimensions are lost; current cMCF fails this on scapula, pelvis and bent plate. E03 retains broad candidate distributions but has high complexity and sampling-dependent spurious topology. Test official methods before selecting a winner. A blocked upstream method must have an explicit documented disposition; a proxy is not equivalent.
-
-Follow-up controls: equal-density and equal-site-budget sampling (current remesh comparison confounds density/distribution), topology and loop localization, sphere/cone/slab reconstruction, bidirectional sampled surface distances, local thickness and volumetric IoU. Compare raw extraction separately from any method-internal simplification. Establish meaningful baseline thresholds, not merely process completion. Gate: a reproducible comparison identifying which representations preserve the important structure, which fail, and remaining blockers/tradeoffs. No need to wait for all later robustness experiments to evaluate initial feasibility, but do not call the official experiment matrix complete prematurely.
+MATTopo qualifies as the primary Phase 2 research candidate on seven primary cases. The raw scapula was recovered using batched GPU transfers. Upstream thinning failed on that tessellation and passed on a second tetrahedralization of the identical boundary. The surface-error, thickness, reconstruction, localized openings and topology measurements remain separate. Q-MAT+ has no measured release in this comparison. See the [reproduction guide](../experiments/phase1/README.md) for versions, patches, commands, archives and hardware.
 
 ## Phase 2 — Structural simplification and protrusion rejection (planned)
 

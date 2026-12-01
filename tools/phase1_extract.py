@@ -8,7 +8,8 @@ import numpy as np
 import scipy
 from scipy.sparse import coo_matrix,diags
 from scipy.sparse.linalg import spsolve
-from scipy.spatial import Voronoi,QhullError,cKDTree
+from scipy.spatial import cKDTree
+from sampled_voronoi import extract
 from scipy.sparse.csgraph import connected_components
 import vtk
 from phase0 import load,mesh,save,to_vtk,write_json,samples
@@ -80,50 +81,36 @@ def cmcf(m,out,graph_exe,steps=22):
     meta=complex_stats(v,r,e,empty);meta.update(outside_vertices=int(np.sum(s>1e-9)),selected_stage=history[selected],stages=len(history),radius_note='triangle pseudonormal signed distance; zero for outside',correspondence_coverage=float(len(assignment)/len(x0)),backend='cMCF plus greedy geometric edge-collapse quotient; not CGAL')
     write_json(out/'metrics.json',meta);return meta
 
-def voronoi(m,out):
-    x=np.asarray(m.vertices);scale=float(np.linalg.norm(np.ptp(x,axis=0)));d=signed_distance(m);joggle=False
-    try:vo=Voronoi(x)
-    except QhullError:vo=Voronoi(x,qhull_options='Qbb Qc Qz QJ');joggle=True
-    vv=vo.vertices;inside=np.zeros(len(vv),bool);r0=np.zeros(len(vv));bbox=(np.all(vv>=m.bounds[0]-1e-10*scale,axis=1)&np.all(vv<=m.bounds[1]+1e-10*scale,axis=1));idx=np.flatnonzero(bbox);sd=d(vv[idx]);inside[idx]=sd< -1e-10*scale;r0[idx]=np.maximum(-sd,0)
-    # Finite ridge polygons only; sorting by angle is independent of Qhull list order.
-    ed=set();faces=set();rejected_infinite=0;partial=0;bad=0
-    for sites,ids in zip(vo.ridge_points,vo.ridge_vertices):
-        if min(ids)<0 or max(sites)>=len(x):rejected_infinite+=1;continue
-        ids=np.asarray(ids,int)
-        if not inside[ids].any():continue
-        pp=vv[ids];n=x[sites[1]]-x[sites[0]];nn=np.linalg.norm(n)
-        if nn==0:bad+=1;continue
-        n/=nn;u=pp[0]-pp.mean(axis=0);u-=n*np.dot(u,n);un=np.linalg.norm(u)
-        if un<1e-14*scale:bad+=1;continue
-        u/=un;w=np.cross(n,u);c=pp-pp.mean(axis=0);ids=ids[np.argsort(np.arctan2(c@w,c@u))]
-        for a,b in zip(ids,np.roll(ids,-1)):
-            if a!=b and inside[a] and inside[b]:ed.add(tuple(sorted((int(a),int(b)))))
-        if inside[ids].all():
-            for i in range(1,len(ids)-1):
-                t=tuple(sorted((int(ids[0]),int(ids[i]),int(ids[i+1]))));
-                if len(set(t))==3:faces.add(t)
-        else:partial+=1
-    # Approximate embeddedness screening. No claim of exact clipping/certified MAT.
-    e=np.array(sorted(ed),int).reshape(-1,2);f=np.array(sorted(faces),int).reshape(-1,3)
-    if len(e):e=e[d(vv[e].mean(axis=1))<=1e-10*scale]
-    if len(f):
-        keep=d(vv[f].mean(axis=1))<=1e-10*scale
-        for a,b in [(0,1),(1,2),(2,0)]:keep&=d((vv[f[:,a]]+vv[f[:,b]])/2)<=1e-10*scale
-        f=f[keep]
-    ids=np.flatnonzero(inside);index=np.full(len(vv),-1,int);index[ids]=np.arange(len(ids));v=vv[ids];r=r0[ids];e=index[e];f=index[f]
-    # Remove numerically degenerate faces, retain their surviving edges, and keep every interior vertex.
-    if len(f):f=f[np.linalg.norm(np.cross(v[f[:,1]]-v[f[:,0]],v[f[:,2]]-v[f[:,0]]),axis=1)>1e-15*scale**2]
-    e=np.unique(np.concatenate([e,edges_of(f)]),axis=0);write_ma(out/'result.ma',v,r,e,f)
-    # Surface sample -> farthest interior Voronoi vertex (interior pole candidate) diagnostic, not a connected MAT.
-    pole=np.full(len(x),-1,int)
-    for i,regid in enumerate(vo.point_region[:len(x)]):
-        z=np.array([k for k in vo.regions[regid] if k>=0 and inside[k]],int)
-        if len(z):pole[i]=index[z[np.argmax(np.linalg.norm(vv[z]-x[i],axis=1))]]
-    np.save(out/'surface_to_pole.npy',pole);poles=np.unique(pole[pole>=0]);write_ma(out/'poles.ma',v[poles],r[poles],[],[])
-    # Sampled boundary distance to union of balls (nearest 32 centres, approximation, not reconstruction distance).
-    rng=np.random.default_rng(20261201);p=samples(m,2048,rng);tree=cKDTree(v);dd,ii=tree.query(p,k=min(32,len(v)));gap=(dd-r[ii]).min(axis=1) if dd.ndim>1 else dd-r[ii]
-    meta=complex_stats(v,r,e,f);meta.update(backend='Qhull finite interior Voronoi complex; not certified MAT',sites=len(x),voronoi_vertices=len(vv),interior_vertices=len(v),poles=len(poles),pole_correspondence_coverage=float(np.mean(pole>=0)),joggled=joggle,unbounded_ridges_omitted=rejected_infinite,partial_ridges=partial,degenerate_ridges=bad,surface_ball_gap_p95=float(np.quantile(gap,.95)),radius_note='distance to actual mesh triangles, not nearest site; nearest-32-centres ball gap diagnostic only',inside_screen='VTK pseudonormal signed distance at vertices, edge midpoints and face centroids; not certified containment')
-    write_json(out/'metrics.json',meta);return meta
+def coverage_gap(surface, vertices, radii):
+    points = samples(surface, 2048, np.random.default_rng(20261201))
+    distances, ids = cKDTree(vertices).query(points, k=min(32,len(vertices)))
+    gap = distances - radii[ids]
+    return float(np.quantile(gap.min(axis=1) if gap.ndim > 1 else gap,.95))
+
+
+def store_voronoi(out, vertices, radii, edges, faces, mapping):
+    edges = np.unique(np.concatenate([edges, edges_of(faces)]), axis=0)
+    write_ma(out/'result.ma', vertices, radii, edges, faces)
+    np.save(out/'surface_to_pole.npy', mapping)
+    poles = np.unique(mapping[mapping >= 0])
+    write_ma(out/'poles.ma', vertices[poles], radii[poles], [], [])
+    metrics = complex_stats(vertices, radii, edges, faces)
+    metrics.update(poles=len(poles), pole_correspondence_coverage=float(np.mean(mapping>=0)))
+    return metrics
+
+
+def voronoi(m, out, sites=None):
+    sites = np.asarray(m.vertices if sites is None else sites)
+    scale = float(np.linalg.norm(m.extents))
+    v, r, e, f, mapping, stats = extract(sites, m.bounds, signed_distance(m), scale)
+    meta = store_voronoi(out, v, r, e, f, mapping)
+    meta.update(stats, backend='Qhull finite interior Voronoi complex; not certified MAT',
+                sites=len(sites), interior_vertices=len(v), surface_ball_gap_p95=coverage_gap(m,v,r),
+                radius_note='distance to actual mesh triangles; nearest-32-centres ball gap diagnostic only',
+                inside_screen='VTK signed distance at vertices, edge midpoints and face centroids')
+    write_json(out/'metrics.json', meta)
+    return meta
+
 
 def main():
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--input',type=Path,required=True);ap.add_argument('--out',type=Path,required=True);ap.add_argument('--method',choices=['cmcf','voronoi'],required=True);ap.add_argument('--graph-exe',type=Path,default=Path(__file__).resolve().parents[1]/'build/aflab_contract_graph');ap.add_argument('--steps',type=int,default=22);a=ap.parse_args();a.out.mkdir(parents=True,exist_ok=True);m=load(a.input);start=time.perf_counter();meta=cmcf(m,a.out,a.graph_exe.resolve(),a.steps) if a.method=='cmcf' else voronoi(m,a.out);meta['elapsed_seconds']=time.perf_counter()-start

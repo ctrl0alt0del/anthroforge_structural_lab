@@ -1,0 +1,38 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index a145025..53b54cf 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -49,4 +49,5 @@ add_executable(QMAT main.cpp
+         src/GeometryObjects.h
+         src/NonManifoldMesh.cpp
+         src/NonManifoldMesh.h
+-)
+\ No newline at end of file
++)
++target_link_libraries(QMAT PRIVATE gmp mpfr)
+diff --git a/src/Mesh.cpp b/src/Mesh.cpp
+index 5b17504..9ba3a4d 100644
+--- a/src/Mesh.cpp
++++ b/src/Mesh.cpp
+@@ -3,7 +3,7 @@
+ #include <CGAL/centroid.h>
+ 
+ #include <Eigen/Dense>
+-#include <corecrt_math_defines.h>
++#include <cmath>
+ 
+ double Triangulation::TetCircumRadius(const Tetrahedron & tet)
+ {
+diff --git a/src/NonManifoldMesh.cpp b/src/NonManifoldMesh.cpp
+index c97996c..a3d214d 100644
+--- a/src/NonManifoldMesh.cpp
++++ b/src/NonManifoldMesh.cpp
+@@ -2,7 +2,7 @@
+ // Created by 27665 on 2024/7/24.
+ //
+ 
+-#include "nonmanifoldmesh.h"
++#include "NonManifoldMesh.h"
+ #include <ctime>
+ #include <cstdio>
+ #include <boost/lexical_cast.hpp>
