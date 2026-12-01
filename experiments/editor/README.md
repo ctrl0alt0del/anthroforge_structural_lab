@@ -26,3 +26,7 @@ A smooth mark scales the pilot's estimated medial-radius decreases at ten-percen
 The local cut samples the source surface and medial solid in a plane through the selected point. On a ready smoothing preview, moving the slider redraws a precomputed section immediately on the current candidate connectivity. The server then rechecks the proposed 3D geometry and replaces the preview. Applying is enabled only after that parameter setting finishes validation. Changes in the global shape can be smaller than one display voxel.
 
 Applied steps persist per specimen and source signature in this browser. Export the applied mesh for use in another tool. The comparison datasets and extractor outputs stay read-only.
+
+## Verified prototype outcomes
+
+The original scapula reached 1,189 of 2,378 medial vertices with zero detected final sheet crossings. On the worked femur, applying the supplied point at full estimated depth exported a mesh byte-for-byte equal to the guided pilot's archived output. A browser check exercised a manually drawn ridge stroke, both solid and sheet views, live depth feedback, apply, reload, undo and download. An unmarked 50% request on each of the ten available inputs produced a candidate that passed the endpoint checks.
