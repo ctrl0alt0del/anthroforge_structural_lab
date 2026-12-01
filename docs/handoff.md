@@ -12,7 +12,7 @@ Phase 2 E07–E13 were executed across 57 input complexes. All half-budget E13 o
 
 The [guided simplification pilot](guided-pilot.md) tested eight centred clicks and one ridge stroke against the guarded unmarked control. None of seven informative bumps met both feature and local material-preservation limits. The ridge stroke protected 23 centres and 121 incident triangles. All 27 endpoint sheets reproduced with zero detected crossings. Blind operator effort is pending. [Local trial](http://127.0.0.1:63371/guided-input/) · [Reproduction](../experiments/guided/README.md)
 
-The [live medial simplification editor](http://127.0.0.1:63372/) supports reduction, point smoothing with an interactive cross-section, protected ridge strokes, step undo and native MA export. It opens on a worked femur example and includes the original scapula. [Setup and geometry](../experiments/editor/README.md)
+The [feature-removal prototype](http://127.0.0.1:63372/) now opens on the original scapula. Its default selection deletes five terminal projections, removes 2.59% of represented volume, and preserves abstract and voxel topology. The separate [mesh and radius editor](http://127.0.0.1:63372/mesh-editor) retains the previous point and stroke operations. [Setup and geometry](../experiments/editor/README.md)
 
 The project-local WSL distribution for reruns is `AFStructuralLab`, with upstream checkouts and builds in `/opt/aflab`. Use the tracked archives to recover geometry on a fresh checkout.
 

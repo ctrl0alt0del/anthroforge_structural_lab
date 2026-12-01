@@ -11,10 +11,12 @@ from urllib.parse import urlsplit
 
 from model import CASES_BY_ID, recipe, result, specimen
 from display import inputs, section, view
+from pruning import catalogue, comparison, exported, selection, signature
 
 HERE = Path(__file__).resolve().parent
 THREE = Path(os.environ.get("AFLAB_THREE",HERE/"node_modules/three"))
-ASSETS = {"/":HERE/"index.html",**{"/"+p:p for p in ("editor.css","editor.js","viewport.js","section.js")}}
+ASSETS = {"/":"features.html","/mesh-editor":"index.html",**{"/"+p:p for p in
+          ("editor.css","editor.js","viewport.js","section.js","features.js","features.css")}}
 LIBRARIES = {"three.module.js":"build/three.module.js","three.core.js":"build/three.core.js",
              "OrbitControls.js":"examples/jsm/controls/OrbitControls.js"}
 LOCK = threading.Lock()
@@ -33,10 +35,23 @@ def preview(key, request):
     return data
 
 
+def feature_data(route, key, data):
+    if route=="/api/features":
+        response = dict(features=catalogue(key),signature=signature(key))
+    else:
+        ids = selection(key,data["features"])
+        if route=="/api/prune-export":
+            return exported(key,ids,data.get("format"))
+        response = comparison(key,ids)
+    return "application/json",json.dumps(response,separators=(",",":"),allow_nan=False).encode()
+
+
 def operation(route, data):
     key = data["case"]
     if key not in CASES_BY_ID:
         raise ValueError("Unknown Phase 2 specimen.")
+    if route in ("/api/features","/api/prune","/api/prune-export"):
+        return feature_data(route,key,data)
     if route=="/api/export":
         return "application/octet-stream",result(key,recipe(key,data["draft"]))[1]
     if route=="/api/input":

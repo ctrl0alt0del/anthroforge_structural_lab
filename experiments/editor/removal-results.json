@@ -1,0 +1,192 @@
+{
+  "bent_plate": {
+    "input_centres": 2330,
+    "proposals": 0,
+    "selected": [],
+    "removed_volume_fraction": 0.0,
+    "output": {
+      "vertices": 2330,
+      "faces": 4441,
+      "iou": 0.9784339600260957,
+      "betti": [
+        1,
+        0,
+        0
+      ],
+      "crossings": null,
+      "opening": 1.0
+    }
+  },
+  "branch": {
+    "input_centres": 1290,
+    "proposals": 2,
+    "selected": [
+      46
+    ],
+    "removed_volume_fraction": 0.2587029940897577,
+    "output": {
+      "vertices": 944,
+      "faces": 1573,
+      "iou": 0.7348530652652001,
+      "betti": [
+        1,
+        0,
+        0
+      ],
+      "crossings": 0,
+      "opening": null
+    }
+  },
+  "curved_tube": {
+    "input_centres": 1312,
+    "proposals": 0,
+    "selected": [],
+    "removed_volume_fraction": 0.0,
+    "output": {
+      "vertices": 1312,
+      "faces": 2863,
+      "iou": 0.9870031472199557,
+      "betti": [
+        1,
+        0,
+        0
+      ],
+      "crossings": null,
+      "opening": null
+    }
+  },
+  "femur": {
+    "input_centres": 2221,
+    "proposals": 0,
+    "selected": [],
+    "removed_volume_fraction": 0.0,
+    "output": {
+      "vertices": 2221,
+      "faces": 5157,
+      "iou": 0.9794482574034068,
+      "betti": [
+        1,
+        0,
+        0
+      ],
+      "crossings": null,
+      "opening": null
+    }
+  },
+  "pelvis": {
+    "input_centres": 2187,
+    "proposals": 0,
+    "selected": [],
+    "removed_volume_fraction": 0.0,
+    "output": {
+      "vertices": 2187,
+      "faces": 4871,
+      "iou": 0.9730370680022188,
+      "betti": [
+        1,
+        1,
+        0
+      ],
+      "crossings": null,
+      "opening": 1.0
+    }
+  },
+  "rib": {
+    "input_centres": 2327,
+    "proposals": 1,
+    "selected": [
+      51
+    ],
+    "removed_volume_fraction": 0.0028746406699162604,
+    "output": {
+      "vertices": 2276,
+      "faces": 4456,
+      "iou": 0.9755406475269803,
+      "betti": [
+        1,
+        0,
+        0
+      ],
+      "crossings": 0,
+      "opening": null
+    }
+  },
+  "ring": {
+    "input_centres": 1696,
+    "proposals": 0,
+    "selected": [],
+    "removed_volume_fraction": 0.0,
+    "output": {
+      "vertices": 1696,
+      "faces": 3645,
+      "iou": 0.992908558097189,
+      "betti": [
+        1,
+        1,
+        0
+      ],
+      "crossings": null,
+      "opening": 0.9969764481222152
+    }
+  },
+  "scapula": {
+    "input_centres": 2378,
+    "proposals": 11,
+    "selected": [
+      45,
+      104,
+      105,
+      107,
+      136
+    ],
+    "removed_volume_fraction": 0.025864891411109897,
+    "output": {
+      "vertices": 2148,
+      "faces": 4299,
+      "iou": 0.9389704311739038,
+      "betti": [
+        1,
+        0,
+        0
+      ],
+      "crossings": 0,
+      "opening": null
+    }
+  },
+  "femur_bump": {
+    "input_centres": 2253,
+    "proposals": 0,
+    "selected": [],
+    "removed_volume_fraction": 0.0,
+    "output": {
+      "vertices": 2253,
+      "faces": 5259,
+      "iou": 0.979781765369107,
+      "betti": [
+        1,
+        0,
+        0
+      ],
+      "crossings": null,
+      "opening": null
+    }
+  },
+  "ridge": {
+    "input_centres": 1715,
+    "proposals": 0,
+    "selected": [],
+    "removed_volume_fraction": 0.0,
+    "output": {
+      "vertices": 1715,
+      "faces": 3322,
+      "iou": 0.9917384603724009,
+      "betti": [
+        1,
+        0,
+        0
+      ],
+      "crossings": null,
+      "opening": null
+    }
+  }
+}

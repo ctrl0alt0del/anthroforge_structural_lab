@@ -8,6 +8,8 @@ The brown CGAL branches trace paths inside the bone. The green MATTopo triangles
 
 A subsequent pilot tested one centred click to smooth a bump and one stroke to protect a ridge. [Illustrated guided pilot](guided-pilot.md) · [Open the follow-up in the local atlas](http://127.0.0.1:63371/guided-pilot.html)
 
+The [terminal feature-removal prototype](http://127.0.0.1:63372/) uses CGAL branches to select MATTopo support for deletion. Its five-feature scapula preview removes 2.59% of represented volume. The femur bump and controlled plate ridge produced no eligible terminal projections. [Measurements on ten inputs](../experiments/editor/removal-results.json)
+
 ## What changed on the scapula
 
 The repaired Phase 1 scapula starts with 2,378 medial vertices, 4,831 sheet triangles and 96.26% volume overlap with the reference bone. All five mesh simplifiers reached 1,189 vertices. Keeping vertices that supported more sampled surface area gave **95.69%** overlap. Keeping the vertices with the largest relative radii gave **80.54%**. The combined score gave **94.62%** with 2,681 sheet triangles. Thin parts of this specimen can carry substantial surface area even when their medial balls are small. [Per-setting measurements](../benchmarks/phase2/summary.csv)

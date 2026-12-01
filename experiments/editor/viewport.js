@@ -75,13 +75,13 @@ function render() {
     });
 }
 
-export function show(source, before, after, mode) {
+export function show(source, before, after, mode, boneColor=null) {
     sourceData=source; pickMesh=null;
     roots.forEach(clear);
     const edit=mode==="edit", sheet=mode!=="solid";
-    const left=build(roots[0],edit?source:before[sheet?"sheet":"solid"],!edit&&sheet,edit?0xe4d2ad:0x9fcac0);
+    const left=build(roots[0],edit?source:before[sheet?"sheet":"solid"],!edit&&sheet,boneColor??(edit?0xe4d2ad:0x9fcac0));
     if(edit) pickMesh=left;
-    const right=build(roots[1],after[sheet?"sheet":"solid"],sheet,sheet?0x88c7a3:0xbed7ab);
+    const right=build(roots[1],after[sheet?"sheet":"solid"],sheet,boneColor??(sheet?0x88c7a3:0xbed7ab));
     if(sheet) highlight(right.geometry.attributes.position,after.marks);
     marks.visible=edit; render();
 }
@@ -157,4 +157,35 @@ export function start(callback) {
     orbit=new OrbitControls(camera,canvas);orbit.minZoom=.4;orbit.maxZoom=18;
     orbit.addEventListener("change",render);new ResizeObserver(render).observe(canvas);
     fit();
+}
+
+
+const lossGroup=new T.Group();
+export function showLoss(data,sheet) {
+    clear(lossGroup);
+    if(data) {
+        const face=build(lossGroup,data,sheet,0xff7942);
+        face.material.dispose();
+        face.material=new T.MeshBasicMaterial({color:0xf07939,side:T.DoubleSide,transparent:true,opacity:.85,depthTest:false});
+        face.renderOrder=3;
+    }
+    scenes[0].add(lossGroup);render();
+}
+
+export function focusLoss() {
+    if(!lossGroup.children.length) return;
+    const box=new T.Box3().setFromObject(lossGroup);
+    focusRegion(box.getCenter(new T.Vector3()).toArray(),box.getSize(new T.Vector3()).length());
+}
+
+export function focusRegion(point,span) {
+    const center=new T.Vector3(...point);
+    const direction=camera.position.clone().sub(orbit.target).normalize();
+    orbit.target.copy(center);camera.position.copy(center).addScaledVector(direction,2.3);
+    camera.zoom=Math.min(10,Math.max(1,.8/Math.max(span,.03)));
+    orbit.update();render();
+}
+
+export function resetGeometry() {
+    roots.forEach(clear);clear(marks);clear(lossGroup);pickMesh=null;sourceData=null;render();
 }

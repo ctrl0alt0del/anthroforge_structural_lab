@@ -1,0 +1,10 @@
+#view{height:clamp(260px,49vh,570px)}.layout{grid-template-columns:minmax(240px,275px) minmax(0,1fr)}
+.hint,#none{font-size:13px;color:#50625c}#list{padding:0;margin:0;border:0;max-height:280px;overflow:auto}
+#list label{border-bottom:1px solid #e2e6de;padding:7px 3px;display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;cursor:pointer}
+#list label:has(:checked){background:#faf0e3}#list input{accent-color:#a54821}#list small{font-size:11px;font-variant-numeric:tabular-nums}
+#exports{margin-top:18px}#exports div{display:flex;gap:6px;align-items:stretch;margin-top:5px}#exports select{margin:0;font-size:12px;min-width:0}
+#exports button{white-space:nowrap;font-size:12px}.under{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:10px 0;font-size:13px}.under i{display:inline-block;width:10px;height:10px;border-radius:3px;background:#f07939}.under button{font-size:12px}
+#status.bad{color:#8e351d}#status{min-height:38px}.work{align-self:start}#empty{margin:0}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.work{order:0}aside{order:1}#list{max-height:220px}#view{height:300px}header span{display:none}}
+
+#list>div{display:flex;align-items:center;border-bottom:1px solid #e2e6de;gap:3px}#list label{flex:1;border:0}#list button{font-size:10px;padding:3px 4px}.stage .tag{font-size:11px}
