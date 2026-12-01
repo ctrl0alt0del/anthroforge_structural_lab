@@ -1,0 +1,116 @@
+{
+  "id": "curved_tube",
+  "kind": "synthetic",
+  "sha256": "dd2de32c430cc5f1b399cf7a7b608d0b5da76a5b06407e20eed49a89d86560b1",
+  "units": "synthetic_units",
+  "raw_vertex_count": 986,
+  "raw_face_count": 1968,
+  "exact_welded_stats": {
+    "vertices": 986,
+    "faces": 1968,
+    "edges": 2952,
+    "components": 1,
+    "euler": 2,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "nonmanifold_vertices": 0,
+    "duplicate_faces": 0,
+    "degenerate_faces": 0,
+    "watertight": true,
+    "winding_consistent": true,
+    "surface_betti": [
+      1,
+      0,
+      1
+    ],
+    "signed_volume": 0.8979585036512644,
+    "surface_area": 9.612635580782637,
+    "bounds": [
+      [
+        -2.9174128399,
+        -0.225,
+        -0.1425
+      ],
+      [
+        2.98571347495,
+        2.24372301478,
+        0.445
+      ]
+    ],
+    "edge_length_quantiles": [
+      0.03744562327379319,
+      0.04387933280594083,
+      0.18268164174738408,
+      0.2069501910796696,
+      0.2600000000040275
+    ],
+    "edge_cv": 0.46230708562682704,
+    "self_intersections": {
+      "pair_count": 0,
+      "broad_phase_candidates": 13181,
+      "examples": [],
+      "method": "double_precision_BVH_SAT_incident_inward_trim_1e-6"
+    }
+  },
+  "normalization": [
+    [
+      0.1556306666965293,
+      0.0,
+      0.0,
+      -0.005314836684313914
+    ],
+    [
+      0.0,
+      0.1556306666965293,
+      0.0,
+      -0.1570876043329195
+    ],
+    [
+      0.0,
+      0.0,
+      0.1556306666965293,
+      -0.023539138337850058
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "inverse_normalization": [
+    [
+      6.425468843810465,
+      0.0,
+      0.0,
+      0.034150317524999974
+    ],
+    [
+      0.0,
+      6.425468843810465,
+      0.0,
+      1.00936150739
+    ],
+    [
+      0.0,
+      0.0,
+      6.425468843810465,
+      0.15125
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "source_diagonal": 6.425468843810465,
+  "ground_truth": {
+    "expected_surface_betti": [
+      1,
+      0,
+      1
+    ],
+    "ground_truth": "analytic generating center curve; radii indicative"
+  }
+}

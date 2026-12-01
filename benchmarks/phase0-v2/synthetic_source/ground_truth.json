@@ -1,0 +1,34 @@
+{
+  "curved_tube": {
+    "expected_surface_betti": [
+      1,
+      0,
+      1
+    ],
+    "ground_truth": "analytic generating center curve; radii indicative"
+  },
+  "bent_plate": {
+    "expected_surface_betti": [
+      1,
+      0,
+      1
+    ],
+    "ground_truth": "analytic generating sheet; not exact MAT"
+  },
+  "branch": {
+    "expected_surface_betti": [
+      1,
+      0,
+      1
+    ],
+    "ground_truth": "capsule union generating graph; not exact MAT"
+  },
+  "ring": {
+    "expected_surface_betti": [
+      1,
+      2,
+      1
+    ],
+    "ground_truth": "torus center circle"
+  }
+}

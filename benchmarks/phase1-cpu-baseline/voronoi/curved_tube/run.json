@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "algorithm": "sampled-Voronoi",
+  "algorithm_version": "aflab-phase1-cpu-0.1",
+  "specimen": "curved_tube",
+  "variant": "baseline",
+  "dataset_manifest_sha256": "95d5bf1906041a46583428ce63bd502cb73c3be588a3700af5cc5575ef5dcc10",
+  "input_sha256": "3ddd970138ed02defce512c1c25b9ff052c475647dfd10b52f56b7ff07e200e7",
+  "original_sha256": "dd2de32c430cc5f1b399cf7a7b608d0b5da76a5b06407e20eed49a89d86560b1",
+  "parameters": {
+    "method": "voronoi",
+    "steps": 22,
+    "variant": "baseline",
+    "source": "aflab CPU baseline"
+  },
+  "seed": 20261201,
+  "transform_original_to_input": [
+    [
+      0.1556306666965293,
+      0.0,
+      0.0,
+      -0.005314836684313914
+    ],
+    [
+      0.0,
+      0.1556306666965293,
+      0.0,
+      -0.1570876043329195
+    ],
+    [
+      0.0,
+      0.0,
+      0.1556306666965293,
+      -0.023539138337850058
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "inverse_coordinate_transform": [
+    [
+      6.425468843810465,
+      0.0,
+      0.0,
+      0.034150317524999974
+    ],
+    [
+      0.0,
+      6.425468843810465,
+      0.0,
+      1.00936150739
+    ],
+    [
+      0.0,
+      0.0,
+      6.425468843810465,
+      0.15125
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "system": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "command": [
+    "/opt/pyvenv/bin/python",
+    "/mnt/data/anthroforge-structural-lab/tools/phase1_extract.py",
+    "--input",
+    "/mnt/data/anthroforge-structural-lab/benchmarks/phase1-cpu-baseline/voronoi/curved_tube/input.obj",
+    "--out",
+    "/mnt/data/anthroforge-structural-lab/benchmarks/phase1-cpu-baseline/voronoi/curved_tube",
+    "--method",
+    "voronoi",
+    "--graph-exe",
+    "/mnt/data/anthroforge-structural-lab/build/aflab_contract_graph"
+  ],
+  "status": "passed",
+  "peak_memory_bytes": null,
+  "note": "peak memory not measured; seed is recorded, pass it in command if backend supports it",
+  "returncode": 0,
+  "medial_metrics": {
+    "vertices": 2415,
+    "explicit_edges": 6632,
+    "unique_edges": 6632,
+    "curve_edges": 0,
+    "sheet_edges": 6632,
+    "faces": 4205,
+    "duplicate_faces": 0,
+    "isolated_vertices": 0,
+    "connected_components": 1,
+    "euler_characteristic": -12
+  },
+  "elapsed_seconds": 2.580935782999859,
+  "files": [
+    {
+      "path": "input.obj",
+      "sha256": "3ddd970138ed02defce512c1c25b9ff052c475647dfd10b52f56b7ff07e200e7",
+      "size_bytes": 89780
+    },
+    {
+      "path": "metrics.json",
+      "sha256": "e0ab44c6020640d273d3baebbf2c58155d45ea43f5c1b50fdd8139732baa8f03",
+      "size_bytes": 990
+    },
+    {
+      "path": "poles.ma",
+      "sha256": "72bbcf777e73fd3a88ff4eb9773ba5c41674b56e05eb6691dfc27f8d6d9d1fa4",
+      "size_bytes": 50108
+    },
+    {
+      "path": "result.ma",
+      "sha256": "2e889957e6bcd4c009f39e722390d2194a5c4340729924ae1cc1e2da2b4400fd",
+      "size_bytes": 329845
+    },
+    {
+      "path": "stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "path": "stdout.log",
+      "sha256": "0f47c9a6cb39c3ac84dc5a944d1b7a48673e83f0a6595f99825094c9eeb6c993",
+      "size_bytes": 920
+    },
+    {
+      "path": "surface_to_pole.npy",
+      "sha256": "e034e2ace618280698a839d0d0fcedae7a5c14a0057b7b089a93d6bfbfce1edc",
+      "size_bytes": 8016
+    }
+  ]
+}

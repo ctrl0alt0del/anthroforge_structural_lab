@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "algorithm": "sampled-Voronoi",
+  "algorithm_version": "aflab-phase1-cpu-0.1",
+  "specimen": "ring",
+  "variant": "baseline",
+  "dataset_manifest_sha256": "95d5bf1906041a46583428ce63bd502cb73c3be588a3700af5cc5575ef5dcc10",
+  "input_sha256": "a4282c8162d010f4a416d426bf95630199d366ef858474beb7e99215c46338fb",
+  "original_sha256": "49f4e71a51c6b4f779b5cb7582aa094c31334a386b5d40de72b936496abe00ac",
+  "parameters": {
+    "method": "voronoi",
+    "steps": 22,
+    "variant": "baseline",
+    "source": "aflab CPU baseline"
+  },
+  "seed": 20261201,
+  "transform_original_to_input": [
+    [
+      0.39762767289699347,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.39762767289699347,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.39762767289699347,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "inverse_coordinate_transform": [
+    [
+      2.5149155055389034,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      2.5149155055389034,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      2.5149155055389034,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "system": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "command": [
+    "/opt/pyvenv/bin/python",
+    "/mnt/data/anthroforge-structural-lab/tools/phase1_extract.py",
+    "--input",
+    "/mnt/data/anthroforge-structural-lab/benchmarks/phase1-cpu-baseline/voronoi/ring/input.obj",
+    "--out",
+    "/mnt/data/anthroforge-structural-lab/benchmarks/phase1-cpu-baseline/voronoi/ring",
+    "--method",
+    "voronoi",
+    "--graph-exe",
+    "/mnt/data/anthroforge-structural-lab/build/aflab_contract_graph"
+  ],
+  "status": "passed",
+  "peak_memory_bytes": null,
+  "note": "peak memory not measured; seed is recorded, pass it in command if backend supports it",
+  "returncode": 0,
+  "medial_metrics": {
+    "vertices": 80,
+    "explicit_edges": 80,
+    "unique_edges": 80,
+    "curve_edges": 80,
+    "sheet_edges": 0,
+    "faces": 0,
+    "duplicate_faces": 0,
+    "isolated_vertices": 0,
+    "connected_components": 1,
+    "euler_characteristic": 0
+  },
+  "elapsed_seconds": 2.276749166999707,
+  "files": [
+    {
+      "path": "input.obj",
+      "sha256": "a4282c8162d010f4a416d426bf95630199d366ef858474beb7e99215c46338fb",
+      "size_bytes": 242884
+    },
+    {
+      "path": "metrics.json",
+      "sha256": "08302906e5339342ba0499da5c225d3661fdfa0eac5434f707f06d31ab8a51b2",
+      "size_bytes": 971
+    },
+    {
+      "path": "poles.ma",
+      "sha256": "d76cb5a827f08b6d202be08ec801b0d2aa429736495444d656a4a6dda0647103",
+      "size_bytes": 6243
+    },
+    {
+      "path": "result.ma",
+      "sha256": "fda8a1ba3a23ae03023fcf4ca605b882f653614965d299011e7ba2ede3d119ad",
+      "size_bytes": 6864
+    },
+    {
+      "path": "stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "path": "stdout.log",
+      "sha256": "62099638bde1d22baca85457afc1bf7f96a1462336a0843a2d4692c1ef7cc89a",
+      "size_bytes": 901
+    },
+    {
+      "path": "surface_to_pole.npy",
+      "sha256": "6b1a13126de892301a769a7c9dc1c2ec1e9fc6ddbd28df4972da04cf721759d5",
+      "size_bytes": 20608
+    }
+  ]
+}

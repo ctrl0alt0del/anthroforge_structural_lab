@@ -1,0 +1,24 @@
+{
+  "extension": ".stl",
+  "id": "femur",
+  "kind": "femur",
+  "original_filename": "FMA24474.stl",
+  "provenance": {
+    "adaptation": "STL conversion by mirror; mirror bytes unchanged in inventory",
+    "attribution": "BodyParts3D, \u00a9 The Database Center for Life Science licensed under CC Attribution 4.0 International",
+    "fma": "FMA24474",
+    "git_blob_sha1": "ded8f431bee150b6828c531f6014a280634dc47b",
+    "immutable_blob_api": "https://api.github.com/repos/Kevin-Mattheus-Moerman/BodyParts3D/git/blobs/ded8f431bee150b6828c531f6014a280634dc47b",
+    "license": "CC-BY-4.0",
+    "license_url": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html",
+    "name": "Right femur",
+    "publisher": "Database Center for Life Science (DBCLS)",
+    "source": "BodyParts3D STL mirror (converted atlas geometry)",
+    "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA24474.stl",
+    "triangle_count": 12990
+  },
+  "schema_version": 1,
+  "sha256": "a47d03f9a1064bab3db90876e05729924e8c4667c78c1e6373fb42d191cd5563",
+  "size_bytes": 649584,
+  "units": "mm"
+}

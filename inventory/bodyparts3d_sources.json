@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "source": "BodyParts3D STL mirror (converted atlas geometry)",
+  "repository": "Kevin-Mattheus-Moerman/BodyParts3D",
+  "branch": "main",
+  "publisher": "Database Center for Life Science (DBCLS)",
+  "license": "CC-BY-4.0",
+  "license_url": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html",
+  "attribution": "BodyParts3D, \u00a9 The Database Center for Life Science licensed under CC Attribution 4.0 International",
+  "units": "mm",
+  "specimens": [
+    {
+      "id": "rib",
+      "name": "Right fifth rib",
+      "fma": "FMA8066",
+      "git_blob_sha1": "cd27206acfb3f4a26e2c77abec2a8cd9110c9fed",
+      "sha256": "692ce079c288c646d05f30bd656554c2ea5efb382390a2cfa5f1f3215a57fb4c",
+      "size_bytes": 2081784,
+      "triangle_count": 41634
+    },
+    {
+      "id": "femur",
+      "name": "Right femur",
+      "fma": "FMA24474",
+      "git_blob_sha1": "ded8f431bee150b6828c531f6014a280634dc47b",
+      "sha256": "a47d03f9a1064bab3db90876e05729924e8c4667c78c1e6373fb42d191cd5563",
+      "size_bytes": 649584,
+      "triangle_count": 12990
+    },
+    {
+      "id": "scapula",
+      "name": "Right scapula",
+      "fma": "FMA13395",
+      "git_blob_sha1": "0f8acdbc40243cd51c32b74b88c07ff943d874ea",
+      "sha256": "c0a3afd469db1fec9527bb81ec1f0956876d3d64d3acbf3a083619d4e7ce297b",
+      "size_bytes": 5662884,
+      "triangle_count": 113256
+    },
+    {
+      "id": "pelvis",
+      "name": "Right hip bone (os coxae)",
+      "fma": "FMA16586",
+      "git_blob_sha1": "d4ca0b78c6ca6fbc54aafc1f3bb85085ed9bd62b",
+      "sha256": "8e039b8dc53d82fda8d89045a97f0ee28022f1906b2c285204417859d9027693",
+      "size_bytes": 485884,
+      "triangle_count": 9716
+    }
+  ]
+}

@@ -1,0 +1,275 @@
+{
+  "specimen": "branch",
+  "kind": "synthetic",
+  "variant": "isotropic_remesh",
+  "path": "meshes/branch/isotropic_remesh.obj",
+  "sha256": "9a1d87281df53f1605fd2051bf75c25a3eb1314f4dd343bfbbe1820cf8f306d1",
+  "source_sha256": "76ed502269c881a695a802cad7c0576fdb47a5f240d24ca5e1d8bfaee00a4764",
+  "seed": 20261201,
+  "parameters": {
+    "iterations_requested": 4,
+    "max_faces": 16000,
+    "min_faces": 2500,
+    "method": "split_long_collapse_short_flip_tangential_relax_project",
+    "target_edge": 0.009203641707172755,
+    "target_faces": 13236,
+    "predecimated_faces": 13236,
+    "iterations": [
+      {
+        "iteration": 1,
+        "stages": [
+          {
+            "stage": "split",
+            "operations": 5637,
+            "faces": 24510,
+            "intersection_pairs": 0,
+            "accepted": true
+          },
+          {
+            "stage": "collapse",
+            "operations": 1730,
+            "faces": 21050,
+            "intersection_pairs": 0,
+            "accepted": true
+          },
+          {
+            "stage": "flip",
+            "operations": 1989,
+            "faces": 21050,
+            "intersection_pairs": 0,
+            "accepted": true
+          },
+          {
+            "stage": "relax",
+            "operations": 10522,
+            "faces": 21050,
+            "intersection_pairs": 0,
+            "accepted": true
+          }
+        ],
+        "accepted": true,
+        "faces": 21050
+      },
+      {
+        "iteration": 2,
+        "stages": [
+          {
+            "stage": "split",
+            "operations": 268,
+            "faces": 21586,
+            "intersection_pairs": 0,
+            "accepted": true
+          },
+          {
+            "stage": "collapse",
+            "operations": 1557,
+            "faces": 18472,
+            "intersection_pairs": 0,
+            "accepted": true
+          },
+          {
+            "stage": "flip",
+            "operations": 1554,
+            "faces": 18472,
+            "intersection_pairs": 0,
+            "accepted": true
+          },
+          {
+            "stage": "relax",
+            "operations": 9238,
+            "faces": 18472,
+            "intersection_pairs": 0,
+            "accepted": true
+          }
+        ],
+        "accepted": true,
+        "faces": 18472
+      },
+      {
+        "iteration": 3,
+        "stages": [
+          {
+            "stage": "split",
+            "operations": 212,
+            "faces": 18896,
+            "intersection_pairs": 0,
+            "accepted": true
+          },
+          {
+            "stage": "collapse",
+            "operations": 1319,
+            "faces": 16258,
+            "intersection_pairs": 0,
+            "accepted": true
+          },
+          {
+            "stage": "flip",
+            "operations": 879,
+            "faces": 16258,
+            "intersection_pairs": 0,
+            "accepted": true
+          },
+          {
+            "stage": "relax",
+            "operations": 8131,
+            "faces": 16258,
+            "intersection_pairs": 0,
+            "accepted": true
+          }
+        ],
+        "accepted": true,
+        "faces": 16258
+      },
+      {
+        "iteration": 4,
+        "stages": [
+          {
+            "stage": "split",
+            "operations": 132,
+            "faces": 16522,
+            "intersection_pairs": 0,
+            "accepted": true
+          },
+          {
+            "stage": "collapse",
+            "operations": 1018,
+            "faces": 14486,
+            "intersection_pairs": 0,
+            "accepted": true
+          },
+          {
+            "stage": "flip",
+            "operations": 582,
+            "faces": 14486,
+            "intersection_pairs": 0,
+            "accepted": true
+          },
+          {
+            "stage": "relax",
+            "operations": 7245,
+            "faces": 14486,
+            "intersection_pairs": 0,
+            "accepted": true
+          }
+        ],
+        "accepted": true,
+        "faces": 14486
+      }
+    ],
+    "edge_cv_before": 0.37863631353783117,
+    "edge_cv_after": 0.15676011507644855
+  },
+  "transform_original_to_variant": [
+    [
+      0.3952713271842068,
+      0.0,
+      0.0,
+      -8.246002501456293e-09
+    ],
+    [
+      0.0,
+      0.3952713271842068,
+      0.0,
+      -2.3560007397783314e-09
+    ],
+    [
+      0.0,
+      0.0,
+      0.3952713271842068,
+      0.03947305042774483
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "inverse_coordinate_transform": [
+    [
+      2.5299077651892867,
+      0.0,
+      0.0,
+      2.086162576020456e-08
+    ],
+    [
+      0.0,
+      2.5299077651892867,
+      0.0,
+      5.9604645663569045e-09
+    ],
+    [
+      0.0,
+      0.0,
+      2.5299077651892867,
+      -0.09986317679285994
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "geometry_deformation_is_invertible": false,
+  "stats": {
+    "vertices": 7245,
+    "faces": 14486,
+    "edges": 21729,
+    "components": 1,
+    "euler": 2,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "nonmanifold_vertices": 0,
+    "duplicate_faces": 0,
+    "degenerate_faces": 0,
+    "watertight": true,
+    "winding_consistent": true,
+    "surface_betti": [
+      1,
+      0,
+      1
+    ],
+    "signed_volume": 0.014798623749089891,
+    "surface_area": 0.48444608089731545,
+    "bounds": [
+      [
+        -0.31979968438460393,
+        -0.06323467864304735,
+        -0.3790980346643342
+      ],
+      [
+        0.3197857119889048,
+        0.06324245127703572,
+        0.3790818029629653
+      ]
+    ],
+    "edge_length_quantiles": [
+      0.0033061655145788086,
+      0.006674977965332579,
+      0.008838573052703724,
+      0.011214378768057594,
+      0.01385944430747138
+    ],
+    "edge_cv": 0.15676011507644855,
+    "self_intersections": {
+      "pair_count": 0,
+      "broad_phase_candidates": 88977,
+      "examples": [],
+      "method": "double_precision_BVH_SAT_incident_inward_trim_1e-6"
+    }
+  },
+  "expected_topology_policy": "preserve",
+  "topology_test_passed": true,
+  "embedding_test_passed": true,
+  "distance_in_reference_normalized_coordinates": {
+    "samples_per_direction": 1024,
+    "mean": 9.535568462611937e-05,
+    "rms": 0.0001332176863286908,
+    "p95": 0.000267512356036909,
+    "sampled_hausdorff": 0.001029514700575582,
+    "reference_to_variant_mean": 9.587605949668891e-05,
+    "variant_to_reference_mean": 9.483530975554983e-05
+  },
+  "seconds": 3.708947977999742
+}

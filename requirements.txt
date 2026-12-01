@@ -1,0 +1,4 @@
+# Optional visualization tools; core C++ and inventory need none of these.
+numpy>=1.26,<3
+matplotlib>=3.8,<4
+trimesh>=4.0,<5

@@ -1,0 +1,11 @@
+method,specimen,variant,returncode,vertices,edges,faces,components,isolated,free_edges,euler,graph_cycle_rank,graph_endpoints,graph_junctions,outside_vertices,pole_correspondence_coverage,surface_ball_gap_p95,elapsed_seconds,peak_rss_bytes
+cmcf,rib,isotropic_remesh,0,105,104,0,1,0,104,1,0,2,0,0,,,1.3653969060001145,297639936
+cmcf,femur,isotropic_remesh,0,54,53,0,1,0,53,1,0,2,0,0,,,1.1874544960001003,290938880
+cmcf,scapula,isotropic_remesh,0,5,4,0,1,0,4,1,0,2,0,2,,,2.357333983999979,312320000
+cmcf,pelvis,isotropic_remesh,0,21,21,0,1,0,21,0,1,1,1,0,,,0.6459330769998815,281743360
+cmcf,bent_plate,isotropic_remesh,0,3,2,0,1,0,2,1,0,2,0,3,,,0.14793423199989775,269832192
+voronoi,rib,isotropic_remesh,0,43604,125958,82349,1,0,9,-5,,,,,1.0,0.0009118640530859844,17.47088028899998,383299584
+voronoi,femur,isotropic_remesh,0,33548,98319,64766,1,0,8,-5,,,,,1.0,0.001710069530715208,15.609554420999757,358793216
+voronoi,scapula,isotropic_remesh,0,59162,172405,113237,1,0,16,-6,,,,,1.0,0.0011441352599328612,19.59227736799994,427540480
+voronoi,pelvis,isotropic_remesh,0,18147,52637,34490,1,0,0,0,,,,,1.0,0.0013486998091613673,5.072566451000057,319574016
+voronoi,bent_plate,isotropic_remesh,0,3835,11108,7274,1,0,1,1,,,,,1.0,0.0049608723843551925,0.7954281560000709,278577152

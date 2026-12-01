@@ -1,0 +1,24 @@
+{
+  "extension": ".stl",
+  "id": "scapula",
+  "kind": "scapula",
+  "original_filename": "FMA13395.stl",
+  "provenance": {
+    "adaptation": "STL conversion by mirror; mirror bytes unchanged in inventory",
+    "attribution": "BodyParts3D, \u00a9 The Database Center for Life Science licensed under CC Attribution 4.0 International",
+    "fma": "FMA13395",
+    "git_blob_sha1": "0f8acdbc40243cd51c32b74b88c07ff943d874ea",
+    "immutable_blob_api": "https://api.github.com/repos/Kevin-Mattheus-Moerman/BodyParts3D/git/blobs/0f8acdbc40243cd51c32b74b88c07ff943d874ea",
+    "license": "CC-BY-4.0",
+    "license_url": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html",
+    "name": "Right scapula",
+    "publisher": "Database Center for Life Science (DBCLS)",
+    "source": "BodyParts3D STL mirror (converted atlas geometry)",
+    "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA13395.stl",
+    "triangle_count": 113256
+  },
+  "schema_version": 1,
+  "sha256": "c0a3afd469db1fec9527bb81ec1f0956876d3d64d3acbf3a083619d4e7ce297b",
+  "size_bytes": 5662884,
+  "units": "mm"
+}

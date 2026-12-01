@@ -1,0 +1,24 @@
+{
+  "extension": ".stl",
+  "id": "rib",
+  "kind": "rib",
+  "original_filename": "FMA8066.stl",
+  "provenance": {
+    "adaptation": "STL conversion by mirror; mirror bytes unchanged in inventory",
+    "attribution": "BodyParts3D, \u00a9 The Database Center for Life Science licensed under CC Attribution 4.0 International",
+    "fma": "FMA8066",
+    "git_blob_sha1": "cd27206acfb3f4a26e2c77abec2a8cd9110c9fed",
+    "immutable_blob_api": "https://api.github.com/repos/Kevin-Mattheus-Moerman/BodyParts3D/git/blobs/cd27206acfb3f4a26e2c77abec2a8cd9110c9fed",
+    "license": "CC-BY-4.0",
+    "license_url": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html",
+    "name": "Right fifth rib",
+    "publisher": "Database Center for Life Science (DBCLS)",
+    "source": "BodyParts3D STL mirror (converted atlas geometry)",
+    "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA8066.stl",
+    "triangle_count": 41634
+  },
+  "schema_version": 1,
+  "sha256": "692ce079c288c646d05f30bd656554c2ea5efb382390a2cfa5f1f3215a57fb4c",
+  "size_bytes": 2081784,
+  "units": "mm"
+}

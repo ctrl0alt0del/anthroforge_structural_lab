@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "algorithm": "sampled-Voronoi",
+  "algorithm_version": "aflab-phase1-cpu-0.1",
+  "specimen": "pelvis",
+  "variant": "isotropic_remesh",
+  "dataset_manifest_sha256": "95d5bf1906041a46583428ce63bd502cb73c3be588a3700af5cc5575ef5dcc10",
+  "input_sha256": "b0297d316a22c81d4bd3ee45cbdc1c5b814f25776ae890c8af69b611bf9a42aa",
+  "original_sha256": "8e039b8dc53d82fda8d89045a97f0ee28022f1906b2c285204417859d9027693",
+  "parameters": {
+    "method": "voronoi",
+    "steps": 22,
+    "variant": "isotropic_remesh",
+    "source": "aflab CPU baseline"
+  },
+  "seed": 20261201,
+  "transform_original_to_input": [
+    [
+      0.0035647876024680336,
+      0.0,
+      0.0,
+      0.24004471460991675
+    ],
+    [
+      0.0,
+      0.0035647876024680336,
+      0.0,
+      0.29611192960682914
+    ],
+    [
+      0.0,
+      0.0,
+      0.0035647876024680336,
+      -3.075869824494125
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "inverse_coordinate_transform": [
+    [
+      280.52162190747725,
+      0.0,
+      0.0,
+      -67.33773267269135
+    ],
+    [
+      0.0,
+      280.52162190747725,
+      0.0,
+      -83.06579875946045
+    ],
+    [
+      0.0,
+      0.0,
+      280.52162190747725,
+      862.8479919433594
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "system": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "command": [
+    "/opt/pyvenv/bin/python",
+    "/mnt/data/anthroforge-structural-lab/tools/phase1_extract.py",
+    "--input",
+    "/mnt/data/anthroforge-structural-lab/benchmarks/phase1-cpu-remesh/voronoi/pelvis/input.obj",
+    "--out",
+    "/mnt/data/anthroforge-structural-lab/benchmarks/phase1-cpu-remesh/voronoi/pelvis",
+    "--method",
+    "voronoi",
+    "--graph-exe",
+    "/mnt/data/anthroforge-structural-lab/build/aflab_contract_graph"
+  ],
+  "status": "passed",
+  "peak_memory_bytes": null,
+  "note": "peak memory not measured; seed is recorded, pass it in command if backend supports it",
+  "returncode": 0,
+  "medial_metrics": {
+    "vertices": 18147,
+    "explicit_edges": 52637,
+    "unique_edges": 52637,
+    "curve_edges": 0,
+    "sheet_edges": 52637,
+    "faces": 34490,
+    "duplicate_faces": 0,
+    "isolated_vertices": 0,
+    "connected_components": 1,
+    "euler_characteristic": 0
+  },
+  "elapsed_seconds": 7.083712382999693,
+  "files": [
+    {
+      "path": "input.obj",
+      "sha256": "b0297d316a22c81d4bd3ee45cbdc1c5b814f25776ae890c8af69b611bf9a42aa",
+      "size_bytes": 557153
+    },
+    {
+      "path": "metrics.json",
+      "sha256": "13b5b9fdacd6fadaf7da44923d042434d44141c113d7acc3db1c7b8c7eb7dab1",
+      "size_bytes": 997
+    },
+    {
+      "path": "poles.ma",
+      "sha256": "0c8af21866ab62e170ed9b61b6a5eae90bd7e4242d84a1e4a619f8e012cb1e80",
+      "size_bytes": 434396
+    },
+    {
+      "path": "result.ma",
+      "sha256": "11a88669da42f6195860245fcdf1d8e6574748ca0712e163b5961dce1f0e9beb",
+      "size_bytes": 2714122
+    },
+    {
+      "path": "stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "path": "stdout.log",
+      "sha256": "a3c41904f1803c6214c6c3d50e63eff842120a4aac7b590639dd804df3e96cba",
+      "size_bytes": 927
+    },
+    {
+      "path": "surface_to_pole.npy",
+      "sha256": "a69d1e097ab3ccbd8c6e68625c68cba6d417cdd75c69884d51adc5985c7a4184",
+      "size_bytes": 46408
+    }
+  ]
+}

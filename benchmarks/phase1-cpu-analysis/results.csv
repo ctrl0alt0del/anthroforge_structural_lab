@@ -1,0 +1,27 @@
+run,method,specimen,variant,returncode,vertices,edges,faces,components,isolated,free_edges,euler,betti_z2,homology_expected,homology_matches_expected,graph_endpoints,graph_junctions,outside_vertices,poles,pole_correspondence_coverage,surface_ball_gap_p95,elapsed_seconds,peak_rss_bytes
+phase1-cpu-baseline,cmcf,rib,baseline,0,42,41,0,1,0,41,1,"[1, 0, 0]","[1, 0, 0]",True,2,0,0,,,,2.1614914340002542,318861312
+phase1-cpu-baseline,cmcf,femur,baseline,0,11,10,0,1,0,10,1,"[1, 0, 0]","[1, 0, 0]",True,2,0,0,,,,0.6248926130001564,281919488
+phase1-cpu-baseline,cmcf,scapula,baseline,0,4,3,0,1,0,3,1,"[1, 0, 0]","[1, 0, 0]",True,2,0,1,,,,8.287625083999956,403398656
+phase1-cpu-baseline,cmcf,pelvis,baseline,0,11,11,0,1,0,11,0,"[1, 1, 0]","[1, 1, 0]",True,1,1,0,,,,0.5312673930002347,276774912
+phase1-cpu-baseline,cmcf,curved_tube,baseline,0,39,38,0,1,0,38,1,"[1, 0, 0]","[1, 0, 0]",True,2,0,0,,,,0.10108875900004932,268525568
+phase1-cpu-baseline,cmcf,bent_plate,baseline,0,3,2,0,1,0,2,1,"[1, 0, 0]","[1, 0, 0]",True,2,0,3,,,,0.028572359999998298,266960896
+phase1-cpu-baseline,cmcf,branch,baseline,0,21,20,0,1,0,20,1,"[1, 0, 0]","[1, 0, 0]",True,3,1,0,,,,0.861226385000009,283258880
+phase1-cpu-baseline,cmcf,ring,baseline,0,80,80,0,1,0,80,0,"[1, 1, 0]","[1, 1, 0]",True,0,0,0,,,,0.48064740900008474,272932864
+phase1-cpu-baseline,voronoi,rib,baseline,0,67221,192657,125437,1,0,0,1,"[1, 0, 0]","[1, 0, 0]",True,,,,20555,1.0,0.0013367183803099654,25.538932227999794,444907520
+phase1-cpu-baseline,voronoi,femur,baseline,0,20776,59804,39029,1,0,1,1,"[1, 0, 0]","[1, 0, 0]",True,,,,6401,1.0,0.0020129676885886727,7.882952859000397,324079616
+phase1-cpu-baseline,voronoi,scapula,baseline,0,182036,526808,344705,5,3,149,-67,"[5, 72, 0]","[1, 0, 0]",False,,,,55350,0.999894049090588,0.0024819487436860844,83.31408855300015,767922176
+phase1-cpu-baseline,voronoi,pelvis,baseline,0,14837,41773,26933,7,4,35,-3,"[7, 10, 0]","[1, 1, 0]",False,,,,4661,1.0,0.0052990907989513645,4.307013715999801,310538240
+phase1-cpu-baseline,voronoi,curved_tube,baseline,0,2415,6632,4205,1,0,0,-12,"[1, 13, 0]","[1, 0, 0]",False,,,,638,1.0,0.004133285339787826,0.49137699899984,275300352
+phase1-cpu-baseline,voronoi,bent_plate,baseline,0,213,479,282,16,10,16,16,"[16, 0, 0]","[1, 0, 0]",False,,,,66,0.7597402597402597,0.1293169499171048,0.1031166640000265,269905920
+phase1-cpu-baseline,voronoi,branch,baseline,0,20096,64137,44038,3,2,0,-3,"[3, 6, 0]","[1, 0, 0]",False,,,,5208,1.0,0.005476532463491063,19.204997470000308,325107712
+phase1-cpu-baseline,voronoi,ring,baseline,0,80,80,0,1,0,80,0,"[1, 1, 0]","[1, 1, 0]",True,0,0,,80,1.0,0.0013733563126688997,0.27310903399984454,272150528
+phase1-cpu-remesh,cmcf,rib,isotropic_remesh,0,105,104,0,1,0,104,1,"[1, 0, 0]","[1, 0, 0]",True,2,0,0,,,,1.3653969060001145,297639936
+phase1-cpu-remesh,cmcf,femur,isotropic_remesh,0,54,53,0,1,0,53,1,"[1, 0, 0]","[1, 0, 0]",True,2,0,0,,,,1.1874544960001003,290938880
+phase1-cpu-remesh,cmcf,scapula,isotropic_remesh,0,5,4,0,1,0,4,1,"[1, 0, 0]","[1, 0, 0]",True,2,0,2,,,,2.357333983999979,312320000
+phase1-cpu-remesh,cmcf,pelvis,isotropic_remesh,0,21,21,0,1,0,21,0,"[1, 1, 0]","[1, 1, 0]",True,1,1,0,,,,0.6459330769998815,281743360
+phase1-cpu-remesh,cmcf,bent_plate,isotropic_remesh,0,3,2,0,1,0,2,1,"[1, 0, 0]","[1, 0, 0]",True,2,0,3,,,,0.14793423199989775,269832192
+phase1-cpu-remesh,voronoi,rib,isotropic_remesh,0,43604,125958,82349,1,0,9,-5,"[1, 6, 0]","[1, 0, 0]",False,,,,13002,1.0,0.0009118640530859844,17.47088028899998,383299584
+phase1-cpu-remesh,voronoi,femur,isotropic_remesh,0,33548,98319,64766,1,0,8,-5,"[1, 6, 0]","[1, 0, 0]",False,,,,9846,1.0,0.001710069530715208,15.609554420999757,358793216
+phase1-cpu-remesh,voronoi,scapula,isotropic_remesh,0,59162,172405,113237,1,0,16,-6,"[1, 7, 0]","[1, 0, 0]",False,,,,16679,1.0,0.0011441352599328612,19.59227736799994,427540480
+phase1-cpu-remesh,voronoi,pelvis,isotropic_remesh,0,18147,52637,34490,1,0,0,0,"[1, 1, 0]","[1, 1, 0]",True,,,,5586,1.0,0.0013486998091613673,5.072566451000057,319574016
+phase1-cpu-remesh,voronoi,bent_plate,isotropic_remesh,0,3835,11108,7274,1,0,1,1,"[1, 0, 0]","[1, 0, 0]",True,,,,969,1.0,0.0049608723843551925,0.7954281560000709,278577152

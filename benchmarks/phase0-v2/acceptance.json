@@ -1,0 +1,448 @@
+{
+  "schema_version": 1,
+  "dataset_manifest_sha256": "95d5bf1906041a46583428ce63bd502cb73c3be588a3700af5cc5575ef5dcc10",
+  "status": "passed",
+  "records_checked": 96,
+  "failures": [],
+  "warnings": [],
+  "specimens": {
+    "femur": {
+      "source_units": "mm",
+      "source_diagonal": 460.331110223681,
+      "thickness_normalized": {
+        "samples": 4096,
+        "valid_hits": 4096,
+        "hit_fraction": 1.0,
+        "method": "area_weighted_inward_face_normal_first_hit",
+        "p01": 0.04602341623329893,
+        "p10": 0.05744150296212008,
+        "median": 0.07075913365706926,
+        "p90": 0.12053623766546023
+      },
+      "thickness_source_units": {
+        "p01": 21.18601029096108,
+        "p10": 26.4421108314696,
+        "median": 32.57263055482453,
+        "p90": 55.486580106726784
+      },
+      "phase1_provisional_targets": {
+        "fine_surface_p95_normalized": 0.005,
+        "medium_surface_p95_normalized": 0.01,
+        "significant_topology": "same connected components and solid tunnels; compare surface Betti on valid closed reconstructions",
+        "shape_stability": "report matched structural paths/sheets across pose/scale, remesh and perturbation; numerical structure thresholds after algorithm baseline"
+      },
+      "perturbations": {
+        "bump_large": {
+          "max_displacement_normalized": 0.009999999999999985,
+          "moved_vertices": 104
+        },
+        "bump_small": {
+          "max_displacement_normalized": 0.002499999999999996,
+          "moved_vertices": 104
+        },
+        "noise_high": {
+          "max_displacement_normalized": 0.002400000000000017,
+          "moved_vertices": 6497
+        },
+        "noise_low": {
+          "max_displacement_normalized": 0.0008000000000000121,
+          "moved_vertices": 6497
+        }
+      },
+      "decimation": {
+        "actual_reduction": 0.6500384911470362,
+        "p95_normalized": 0.001461546641560674
+      },
+      "remesh": {
+        "edge_cv_before": 1.2129520685117041,
+        "edge_cv_after": 0.2665852715821777,
+        "p95_normalized": 0.00027717881603259224,
+        "p95_source_units": 0.1275940321147686
+      }
+    },
+    "rib": {
+      "source_units": "mm",
+      "source_diagonal": 247.07528046977237,
+      "thickness_normalized": {
+        "samples": 4096,
+        "valid_hits": 4096,
+        "hit_fraction": 1.0,
+        "method": "area_weighted_inward_face_normal_first_hit",
+        "p01": 0.021331926794564034,
+        "p10": 0.02624243886393344,
+        "median": 0.03327499142074365,
+        "p90": 0.05213347001440452
+      },
+      "thickness_source_units": {
+        "p01": 5.270591795727561,
+        "p10": 6.483857942517209,
+        "median": 8.221427837909507,
+        "p90": 12.880891725671464
+      },
+      "phase1_provisional_targets": {
+        "fine_surface_p95_normalized": 0.005,
+        "medium_surface_p95_normalized": 0.01,
+        "significant_topology": "same connected components and solid tunnels; compare surface Betti on valid closed reconstructions",
+        "shape_stability": "report matched structural paths/sheets across pose/scale, remesh and perturbation; numerical structure thresholds after algorithm baseline"
+      },
+      "perturbations": {
+        "bump_large": {
+          "max_displacement_normalized": 0.010000000000000002,
+          "moved_vertices": 425
+        },
+        "bump_small": {
+          "max_displacement_normalized": 0.0024999999999999905,
+          "moved_vertices": 425
+        },
+        "noise_high": {
+          "max_displacement_normalized": 0.002400000000000011,
+          "moved_vertices": 20819
+        },
+        "noise_low": {
+          "max_displacement_normalized": 0.0008000000000000166,
+          "moved_vertices": 20819
+        }
+      },
+      "decimation": {
+        "actual_reduction": 0.6500456357784503,
+        "p95_normalized": 0.00026861355200498324
+      },
+      "remesh": {
+        "edge_cv_before": 0.9720426805739544,
+        "edge_cv_after": 0.31077213789167735,
+        "p95_normalized": 0.0002226510753396189,
+        "p95_source_units": 0.05501157688643276
+      }
+    },
+    "scapula": {
+      "source_units": "mm",
+      "source_diagonal": 221.87889144076573,
+      "thickness_normalized": {
+        "samples": 4096,
+        "valid_hits": 4096,
+        "hit_fraction": 1.0,
+        "method": "area_weighted_inward_face_normal_first_hit",
+        "p01": 0.007025687523705941,
+        "p10": 0.00873644705523156,
+        "median": 0.021357012894352937,
+        "p90": 0.07655984146037564
+      },
+      "thickness_source_units": {
+        "p01": 1.5588517593690927,
+        "p10": 1.9384331877457208,
+        "median": 4.738670345485169,
+        "p90": 16.98701275210892
+      },
+      "phase1_provisional_targets": {
+        "fine_surface_p95_normalized": 0.00218411176380789,
+        "medium_surface_p95_normalized": 0.00436822352761578,
+        "significant_topology": "same connected components and solid tunnels; compare surface Betti on valid closed reconstructions",
+        "shape_stability": "report matched structural paths/sheets across pose/scale, remesh and perturbation; numerical structure thresholds after algorithm baseline"
+      },
+      "perturbations": {
+        "bump_large": {
+          "max_displacement_normalized": 0.010000000000000014,
+          "moved_vertices": 333
+        },
+        "bump_small": {
+          "max_displacement_normalized": 0.0024999999999999905,
+          "moved_vertices": 333
+        },
+        "noise_high": {
+          "max_displacement_normalized": 0.0024000000000000215,
+          "moved_vertices": 56630
+        },
+        "noise_low": {
+          "max_displacement_normalized": 0.0008000000000000147,
+          "moved_vertices": 56630
+        }
+      },
+      "decimation": {
+        "actual_reduction": 0.6500141272868545,
+        "p95_normalized": 0.00028465279673392627
+      },
+      "remesh": {
+        "edge_cv_before": 0.9086429920472694,
+        "edge_cv_after": 0.400126695163617,
+        "p95_normalized": 0.0006795657757000035,
+        "p95_source_units": 0.15078130097340084
+      }
+    },
+    "pelvis": {
+      "source_units": "mm",
+      "source_diagonal": 280.52162190747725,
+      "thickness_normalized": {
+        "samples": 4096,
+        "valid_hits": 4096,
+        "hit_fraction": 1.0,
+        "method": "area_weighted_inward_face_normal_first_hit",
+        "p01": 0.013313210106093992,
+        "p10": 0.02312228505446781,
+        "median": 0.053649254035163504,
+        "p90": 0.10826445282676189
+      },
+      "thickness_source_units": {
+        "p01": 3.734643291756504,
+        "p10": 6.486300905686331,
+        "median": 15.049775756070336,
+        "p90": 30.370519901888805
+      },
+      "phase1_provisional_targets": {
+        "fine_surface_p95_normalized": 0.005,
+        "medium_surface_p95_normalized": 0.01,
+        "significant_topology": "same connected components and solid tunnels; compare surface Betti on valid closed reconstructions",
+        "shape_stability": "report matched structural paths/sheets across pose/scale, remesh and perturbation; numerical structure thresholds after algorithm baseline"
+      },
+      "perturbations": {
+        "bump_large": {
+          "max_displacement_normalized": 0.01568675850569098,
+          "moved_vertices": 11
+        },
+        "bump_small": {
+          "max_displacement_normalized": 0.003921689626422747,
+          "moved_vertices": 11
+        },
+        "noise_high": {
+          "max_displacement_normalized": 0.002400000000000019,
+          "moved_vertices": 4858
+        },
+        "noise_low": {
+          "max_displacement_normalized": 0.0008000000000000173,
+          "moved_vertices": 4858
+        }
+      },
+      "decimation": {
+        "actual_reduction": 0.6500617538081515,
+        "p95_normalized": 0.002846843048103932
+      },
+      "remesh": {
+        "edge_cv_before": 0.7699896949900839,
+        "edge_cv_after": 0.2053983138945983,
+        "p95_normalized": 0.0006214740289103721,
+        "p95_source_units": 0.174336902563312
+      }
+    },
+    "curved_tube": {
+      "source_units": "synthetic_units",
+      "source_diagonal": 6.425468843810465,
+      "thickness_normalized": {
+        "samples": 4096,
+        "valid_hits": 4096,
+        "hit_fraction": 1.0,
+        "method": "area_weighted_inward_face_normal_first_hit",
+        "p01": 0.044263063093357057,
+        "p10": 0.047496274441230696,
+        "median": 0.05661987141496518,
+        "p90": 0.07021748352796692
+      },
+      "thickness_source_units": {
+        "p01": 0.28441093283798263,
+        "p10": 0.3051858316191991,
+        "median": 0.3638092197174135,
+        "p90": 0.45118025269972595
+      },
+      "phase1_provisional_targets": {
+        "fine_surface_p95_normalized": 0.005,
+        "medium_surface_p95_normalized": 0.01,
+        "significant_topology": "same connected components and solid tunnels; compare surface Betti on valid closed reconstructions",
+        "shape_stability": "report matched structural paths/sheets across pose/scale, remesh and perturbation; numerical structure thresholds after algorithm baseline"
+      },
+      "perturbations": {
+        "bump_large": {
+          "max_displacement_normalized": 0.04548938511737905,
+          "moved_vertices": 115
+        },
+        "bump_small": {
+          "max_displacement_normalized": 0.011372346279344749,
+          "moved_vertices": 115
+        },
+        "noise_high": {
+          "max_displacement_normalized": 0.0024000000000000245,
+          "moved_vertices": 986
+        },
+        "noise_low": {
+          "max_displacement_normalized": 0.0008000000000000174,
+          "moved_vertices": 986
+        }
+      },
+      "decimation": {
+        "actual_reduction": 0.6504065040650406,
+        "p95_normalized": 0.0026944597797099595
+      },
+      "remesh": {
+        "edge_cv_before": 0.4623070856268271,
+        "edge_cv_after": 0.2073197725887727,
+        "p95_normalized": 0.0006986802621443858,
+        "p95_source_units": 0.004489348256194079
+      }
+    },
+    "bent_plate": {
+      "source_units": "synthetic_units",
+      "source_diagonal": 5.001502274317187,
+      "thickness_normalized": {
+        "samples": 4096,
+        "valid_hits": 4096,
+        "hit_fraction": 1.0,
+        "method": "area_weighted_inward_face_normal_first_hit",
+        "p01": 0.002394179025184022,
+        "p10": 0.02441403463323881,
+        "median": 0.0382522792892747,
+        "p90": 0.046983801183352096
+      },
+      "thickness_source_units": {
+        "p01": 0.011974491839580393,
+        "p10": 0.12210684974340248,
+        "median": 0.19131886186312366,
+        "p90": 0.23498958847460205
+      },
+      "phase1_provisional_targets": {
+        "fine_surface_p95_normalized": 0.005,
+        "medium_surface_p95_normalized": 0.01,
+        "significant_topology": "same connected components and solid tunnels; compare surface Betti on valid closed reconstructions",
+        "shape_stability": "report matched structural paths/sheets across pose/scale, remesh and perturbation; numerical structure thresholds after algorithm baseline"
+      },
+      "perturbations": {
+        "bump_large": {
+          "max_displacement_normalized": 0.12749293578997045,
+          "moved_vertices": 27
+        },
+        "bump_small": {
+          "max_displacement_normalized": 0.03187323394749262,
+          "moved_vertices": 27
+        },
+        "noise_high": {
+          "max_displacement_normalized": 0.002400000000000008,
+          "moved_vertices": 154
+        },
+        "noise_low": {
+          "max_displacement_normalized": 0.000800000000000018,
+          "moved_vertices": 154
+        }
+      },
+      "decimation": {
+        "actual_reduction": 0.6513157894736843,
+        "p95_normalized": 0.0047428182702739
+      },
+      "remesh": {
+        "edge_cv_before": 0.2776482324484566,
+        "edge_cv_after": 0.1556634910088741,
+        "p95_normalized": 0.003228105081606341,
+        "p95_source_units": 0.016145374907388984
+      }
+    },
+    "branch": {
+      "source_units": "synthetic_units",
+      "source_diagonal": 2.5299077651892867,
+      "thickness_normalized": {
+        "samples": 4096,
+        "valid_hits": 4096,
+        "hit_fraction": 1.0,
+        "method": "area_weighted_inward_face_normal_first_hit",
+        "p01": 0.12574668039323647,
+        "p10": 0.12595709950384948,
+        "median": 0.1260711055474061,
+        "p90": 0.13610364494391747
+      },
+      "thickness_source_units": {
+        "p01": 0.31812750317362437,
+        "p10": 0.31865984411550846,
+        "median": 0.31894826889038086,
+        "p90": 0.3443296682141824
+      },
+      "phase1_provisional_targets": {
+        "fine_surface_p95_normalized": 0.005,
+        "medium_surface_p95_normalized": 0.01,
+        "significant_topology": "same connected components and solid tunnels; compare surface Betti on valid closed reconstructions",
+        "shape_stability": "report matched structural paths/sheets across pose/scale, remesh and perturbation; numerical structure thresholds after algorithm baseline"
+      },
+      "perturbations": {
+        "bump_large": {
+          "max_displacement_normalized": 0.01665589072103515,
+          "moved_vertices": 64
+        },
+        "bump_small": {
+          "max_displacement_normalized": 0.004163972680258798,
+          "moved_vertices": 64
+        },
+        "noise_high": {
+          "max_displacement_normalized": 0.0024000000000000262,
+          "moved_vertices": 6620
+        },
+        "noise_low": {
+          "max_displacement_normalized": 0.0008000000000000255,
+          "moved_vertices": 6620
+        }
+      },
+      "decimation": {
+        "actual_reduction": 0.5500151103052282,
+        "p95_normalized": 0.0005990350033208547
+      },
+      "remesh": {
+        "edge_cv_before": 0.37863631353783117,
+        "edge_cv_after": 0.15676011507644855,
+        "p95_normalized": 0.000267512356036909,
+        "p95_source_units": 0.0006767815868218573
+      }
+    },
+    "ring": {
+      "source_units": "synthetic_units",
+      "source_diagonal": 2.5149155055389034,
+      "thickness_normalized": {
+        "samples": 4096,
+        "valid_hits": 4096,
+        "hit_fraction": 1.0,
+        "method": "area_weighted_inward_face_normal_first_hit",
+        "p01": 0.14234790033287753,
+        "p10": 0.14235609133211793,
+        "median": 0.14241244356313806,
+        "p90": 0.14248399890773417
+      },
+      "thickness_source_units": {
+        "p01": 0.3579929417280601,
+        "p10": 0.35801354139905567,
+        "median": 0.3581552624986199,
+        "p90": 0.35833521814424885
+      },
+      "phase1_provisional_targets": {
+        "fine_surface_p95_normalized": 0.005,
+        "medium_surface_p95_normalized": 0.01,
+        "significant_topology": "same connected components and solid tunnels; compare surface Betti on valid closed reconstructions",
+        "shape_stability": "report matched structural paths/sheets across pose/scale, remesh and perturbation; numerical structure thresholds after algorithm baseline"
+      },
+      "perturbations": {
+        "bump_large": {
+          "max_displacement_normalized": 0.034398054314699035,
+          "moved_vertices": 60
+        },
+        "bump_small": {
+          "max_displacement_normalized": 0.008599513578674766,
+          "moved_vertices": 60
+        },
+        "noise_high": {
+          "max_displacement_normalized": 0.002400000000000023,
+          "moved_vertices": 2560
+        },
+        "noise_low": {
+          "max_displacement_normalized": 0.0008000000000000225,
+          "moved_vertices": 2560
+        }
+      },
+      "decimation": {
+        "actual_reduction": 0.55,
+        "p95_normalized": 0.002219575789079813
+      },
+      "remesh": {
+        "edge_cv_before": 0.28138986290517454,
+        "edge_cv_after": 0.1457027800382167,
+        "p95_normalized": 0.0007251010427901597,
+        "p95_source_units": 0.0018235678555954004
+      }
+    }
+  },
+  "limitations": [
+    "Thickness proxy is an inward face-normal ray distance, not a medial thickness field; highly concave regions may hit far surfaces.",
+    "Thresholds are provisional engineering targets, not anatomical ground truth.",
+    "Input quality checks use sampled distances and a floating-point intersection diagnostic, not certified exact predicates.",
+    "Small/large bumps are controlled geometric candidates; actual structural significance remains a Phase 2 hypothesis."
+  ]
+}

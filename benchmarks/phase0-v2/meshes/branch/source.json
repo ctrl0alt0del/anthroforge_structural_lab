@@ -1,0 +1,116 @@
+{
+  "id": "branch",
+  "kind": "synthetic",
+  "sha256": "76ed502269c881a695a802cad7c0576fdb47a5f240d24ca5e1d8bfaee00a4764",
+  "units": "synthetic_units",
+  "raw_vertex_count": 6620,
+  "raw_face_count": 13236,
+  "exact_welded_stats": {
+    "vertices": 6620,
+    "faces": 13236,
+    "edges": 19854,
+    "components": 1,
+    "euler": 2,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "nonmanifold_vertices": 0,
+    "duplicate_faces": 0,
+    "degenerate_faces": 0,
+    "watertight": true,
+    "winding_consistent": true,
+    "surface_betti": [
+      1,
+      0,
+      1
+    ],
+    "signed_volume": 0.24028377818520733,
+    "surface_area": 3.1073214111428156,
+    "bounds": [
+      [
+        -0.8091158211231231,
+        -0.1599986195564269,
+        -1.0589462384581565
+      ],
+      [
+        0.8091158628463746,
+        0.15999863147735605,
+        0.8592198848724366
+      ]
+    ],
+    "edge_length_quantiles": [
+      0.00018055717772625233,
+      0.00549857247859647,
+      0.02633616704455688,
+      0.037054419657691115,
+      0.043721035724365934
+    ],
+    "edge_cv": 0.37863631353783117,
+    "self_intersections": {
+      "pair_count": 0,
+      "broad_phase_candidates": 99811,
+      "examples": [],
+      "method": "double_precision_BVH_SAT_incident_inward_trim_1e-6"
+    }
+  },
+  "normalization": [
+    [
+      0.3952713271842068,
+      0.0,
+      0.0,
+      -8.246002501456293e-09
+    ],
+    [
+      0.0,
+      0.3952713271842068,
+      0.0,
+      -2.3560007397783314e-09
+    ],
+    [
+      0.0,
+      0.0,
+      0.3952713271842068,
+      0.03947305042774483
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "inverse_normalization": [
+    [
+      2.5299077651892867,
+      0.0,
+      0.0,
+      2.086162576020456e-08
+    ],
+    [
+      0.0,
+      2.5299077651892867,
+      0.0,
+      5.9604645663569045e-09
+    ],
+    [
+      0.0,
+      0.0,
+      2.5299077651892867,
+      -0.09986317679285994
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "source_diagonal": 2.5299077651892867,
+  "ground_truth": {
+    "expected_surface_betti": [
+      1,
+      0,
+      1
+    ],
+    "ground_truth": "capsule union generating graph; not exact MAT"
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "id": "pelvis",
+  "kind": "anatomical",
+  "sha256": "8e039b8dc53d82fda8d89045a97f0ee28022f1906b2c285204417859d9027693",
+  "units": "mm",
+  "raw_vertex_count": 29148,
+  "raw_face_count": 9716,
+  "exact_welded_stats": {
+    "vertices": 4858,
+    "faces": 9716,
+    "edges": 14574,
+    "components": 1,
+    "euler": 0,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "nonmanifold_vertices": 0,
+    "duplicate_faces": 0,
+    "degenerate_faces": 0,
+    "watertight": true,
+    "winding_consistent": true,
+    "surface_betti": [
+      1,
+      2,
+      1
+    ],
+    "signed_volume": 276317.9342016277,
+    "surface_area": 53531.95911920484,
+    "bounds": [
+      [
+        -131.2169952392578,
+        -152.28199768066406,
+        758.9169921875
+      ],
+      [
+        -3.458470106124878,
+        -13.849599838256836,
+        966.7789916992188
+      ]
+    ],
+    "edge_length_quantiles": [
+      0.4593095356214698,
+      0.9640728045421998,
+      2.750296836554618,
+      8.91873128998121,
+      25.859024254649622
+    ],
+    "edge_cv": 0.7699896949900839,
+    "self_intersections": {
+      "pair_count": 0,
+      "broad_phase_candidates": 67273,
+      "examples": [],
+      "method": "double_precision_BVH_SAT_incident_inward_trim_1e-6"
+    }
+  },
+  "normalization": [
+    [
+      0.0035647876024680336,
+      0.0,
+      0.0,
+      0.24004471460991675
+    ],
+    [
+      0.0,
+      0.0035647876024680336,
+      0.0,
+      0.29611192960682914
+    ],
+    [
+      0.0,
+      0.0,
+      0.0035647876024680336,
+      -3.075869824494125
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "inverse_normalization": [
+    [
+      280.52162190747725,
+      0.0,
+      0.0,
+      -67.33773267269135
+    ],
+    [
+      0.0,
+      280.52162190747725,
+      0.0,
+      -83.06579875946045
+    ],
+    [
+      0.0,
+      0.0,
+      280.52162190747725,
+      862.8479919433594
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "source_diagonal": 280.52162190747725,
+  "ground_truth": null
+}

@@ -1,0 +1,116 @@
+{
+  "id": "ring",
+  "kind": "synthetic",
+  "sha256": "49f4e71a51c6b4f779b5cb7582aa094c31334a386b5d40de72b936496abe00ac",
+  "units": "synthetic_units",
+  "raw_vertex_count": 2560,
+  "raw_face_count": 5120,
+  "exact_welded_stats": {
+    "vertices": 2560,
+    "faces": 5120,
+    "edges": 7680,
+    "components": 1,
+    "euler": 0,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "nonmanifold_vertices": 0,
+    "duplicate_faces": 0,
+    "degenerate_faces": 0,
+    "watertight": true,
+    "winding_consistent": true,
+    "surface_betti": [
+      1,
+      2,
+      1
+    ],
+    "signed_volume": 0.444357018220165,
+    "surface_area": 4.963103795628289,
+    "bounds": [
+      [
+        -0.8799999999999999,
+        -0.8799999999999999,
+        -0.18
+      ],
+      [
+        0.8799999999999999,
+        0.8799999999999999,
+        0.18
+      ]
+    ],
+    "edge_length_quantiles": [
+      0.03528617051864159,
+      0.03528617051864177,
+      0.05406762509775374,
+      0.076047266170664,
+      0.07746471755891476
+    ],
+    "edge_cv": 0.2813898629051745,
+    "self_intersections": {
+      "pair_count": 0,
+      "broad_phase_candidates": 33600,
+      "examples": [],
+      "method": "double_precision_BVH_SAT_incident_inward_trim_1e-6"
+    }
+  },
+  "normalization": [
+    [
+      0.39762767289699347,
+      0.0,
+      0.0,
+      -0.0
+    ],
+    [
+      0.0,
+      0.39762767289699347,
+      0.0,
+      -0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.39762767289699347,
+      -0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "inverse_normalization": [
+    [
+      2.5149155055389034,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      2.5149155055389034,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      2.5149155055389034,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "source_diagonal": 2.5149155055389034,
+  "ground_truth": {
+    "expected_surface_betti": [
+      1,
+      2,
+      1
+    ],
+    "ground_truth": "torus center circle"
+  }
+}

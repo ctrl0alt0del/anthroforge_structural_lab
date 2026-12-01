@@ -1,0 +1,5 @@
+file(REMOVE_RECURSE "${FIXTURE_DIR}")
+execute_process(COMMAND "${AFLAB}" demo "${FIXTURE_DIR}" RESULT_VARIABLE status)
+if(NOT status EQUAL 0)
+  message(FATAL_ERROR "Fixture generation failed: ${status}")
+endif()

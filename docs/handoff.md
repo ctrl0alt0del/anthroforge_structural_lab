@@ -1,0 +1,68 @@
+# Local research handoff — v0.4.1 documentation update
+
+## Current state
+
+The cloud research session built a portable C++17/CMake lab with Python/SciPy/VTK utilities. All original atlas meshes are already present; do not download substitutes. Phase 0 is accepted for the initial inventory (96 variants). Phase 1 is **in progress**: 26 executed CPU runs across two independent baselines, no official CGAL or MATTopo results. Q-MAT/Q-MAT+ and MATFP remain untested. This update adds documentation only; existing measurements and code are unchanged.
+
+Read `AGENTS.md`, `docs/roadmap.md`, `README.md`, `docs/phase0.md`, `docs/phase1.md` and `docs/mattopo.md`. The full original roadmap, objectives and E01–E19 identifiers are preserved in `roadmap.md`. Continue the same research rather than starting a new project.
+
+### Evidence locations
+
+| Path | Purpose |
+|---|---|
+| `inventory/objects`, `inventory/entries`, `inventory/bodyparts3d_sources.json` | Immutable source files, metadata, pinned hashes |
+| `benchmarks/phase0-v2/manifest.json`, `summary.csv`, `acceptance.json` | Accepted benchmark inputs and acceptance results |
+| `benchmarks/phase0-v2/overview.png`, `anatomical-inventory.png` | Actual visual inventory |
+| `benchmarks/phase1-cpu-baseline/`, `benchmarks/phase1-cpu-remesh/` | Raw run directories, outputs, manifests, logs, correspondences and contraction stages |
+| `benchmarks/phase1-cpu-analysis/results.csv`, `homology.json`, `opposing_chords.json`, `audit.json` | Combined metrics and audit |
+| `benchmarks/phase1-cpu-analysis/overview.png`, `sheets.png`, `contraction_curves.png` | Actual extraction visuals |
+| `benchmarks/phase1-matrix.csv` | Planned upstream experiments and statuses |
+
+### What we learned
+
+- Unconstrained cMCF contraction is a poor universal baseline: final graph stage retains 82.8% original diagonal (rib), 74.9% (femur), 14.9% (scapula), 27.3% (pelvis). Correct graph topology does not mean correct geometry. No suitable intermediate stage found on scapula, pelvis or synthetic bent plate under provisional opposing-chord/extent screen. This does not disprove official CGAL MCF.
+- Raw interior Voronoi approximations preserve broader mixed-dimensional geometry but generate many candidates, particularly scapula (182,036 on original mesh). The isotropic remeshed pelvis has abstract Betti [1,1,0]; the remeshed scapula still has 7 false cycles. Rib and femur acquire unwanted cycles after remeshing. Changes in site density and distribution are confounded. Neither method has completed full volumetric reconstruction validation.
+- Favor testing a medial-complex intermediate representation rather than committing to global curve contraction. This is a research hypothesis, not a production architecture decision.
+
+## Start the local session
+
+Open the extracted project root in Codex. The intended local machine is Windows with an NVIDIA RTX 4080 (Ada, compute capability 8.9); WSL2/Linux is the proposed environment for upstream tools, not yet tested on this machine. Verify actual available GPU/toolchain and avoid assuming the desktop app itself can execute CUDA.
+
+Run preflight from an appropriate Linux/WSL shell in the project root. Rebuild, do not reuse any cloud executables. An optional venv is recommended for Python dependencies:
+
+```sh
+nvidia-smi
+nvcc --version
+cmake --version
+c++ --version
+python3 --version
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements-phase0.txt
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build -j2
+ctest --test-dir build --output-on-failure
+python tools/inventory.py verify --require-all
+python tests/test_phase0.py
+python tests/test_phase1.py
+```
+
+If `nvcc` or dependencies are absent, record the blocker and follow `docs/mattopo.md` and upstream compatibility instructions. Do not install a Linux display driver inside WSL; the Windows driver provides the GPU interface. The lab itself has no CUDA requirement. A full Phase 0 regeneration is not required for the handoff; verify the accepted files and use `README.md` reproduction commands if needed. Test local software before treating it as equivalent to the cloud environment.
+
+## Next work packages (priority order)
+
+1. **E04 MATTopo:** inspect upstream revision, license, actual CUDA/CMake dependencies and CLI, then build the external project in a separate ignored directory. Build fTetWild or an appropriate documented tetrahedralizer. Verify input mesh/tet provenance, geometry and coordinate frames. Start with a small synthetic control (bent plate or ring), verify `.ma` format/indexing, sphere radii, headless/GUI constraints, and the homology/renderer tools. Only then run the four anatomy meshes and other controls with a common configuration. Record sphere budget, thinning threshold, transform and tool versions. Preserve all raw results. The upstream example parameters in `mattopo.md` are starting values, not tuned results. Separate algorithm failures from dependency problems.
+2. **E01/E02 official CGAL:** install compatible CGAL/Eigen, build a small standalone wrapper with correspondence and intermediate-state capture through the low-level API. Check what the official API actually exposes; do not promise intermediate data that it cannot provide. Run the same specimens with a shared config. Compare against the cMCF proxy and use the opposing-chord screen from Phase 1 as one diagnostic, not an absolute proof of a usable sheet.
+3. **E05/E06:** investigate availability, license and dependencies for Q-MAT/Q-MAT+ and MATFP, execute when feasible, record raw/processed outputs separately. Document any inability to build or retrieve upstream code instead of silently substituting a different algorithm.
+4. **Comparable evaluation:** equal-site-budget sampling controls; exact combinatorial homology plus geometric loop localization; reconstruction from medial spheres/cones/slabs with error and volumetric measurements; sensitivity to local thickness. Use the same input surface/coordinate frame for comparisons. Preserve measured runtime, complexity and memory with limitations. Do not call a nearest-centre ball-gap diagnostic a full reconstruction error.
+5. **Phase 1 decision:** publish actual side-by-side renders, metrics, failures, versioned configs and the revised experiment matrix. Decide which methods advance to Phase 2 based on the measured structure/complexity/fidelity tradeoffs. Do not prune raw outputs or fit anatomical SCPs before this decision.
+
+The first local session should prioritize MATTopo, since CUDA was the principal cloud blocker; CGAL can be investigated in parallel or if CUDA setup is blocked. Native Windows builds, upstream CUDA architecture adjustments, tetrahedralization quality and headless MATTopo integration remain untested. Exact setup choices depend on local toolchain and upstream revision.
+
+## Suggested first prompt for Codex
+
+> Read AGENTS.md, docs/handoff.md, docs/roadmap.md and the Phase 0/1 reports. Continue the existing AnthroForge Structural Lab research at Phase 1. First verify inventory, benchmark integrity, build/tests and local CUDA environment. Prioritize the official MATTopo E04 experiments using the RTX GPU and the existing benchmark inventory; use the upstream implementation where possible. Preserve raw data and save reproducible runs, real visualizations, metrics and negative results. Then continue the official CGAL and remaining Phase 1 comparison as feasible. Do not modify the immutable sources or mark approximations as official results. Update the experiment matrix, report and handoff with actual measured progress, limitations and next steps.
+
+## Continuing across sessions
+
+The code and reports are the source of truth, not chat memory. Save new work under `runs/<unique-id>` and update the phase report, matrix and handoff with commands, evidence paths, failures and status. Use version control locally, excluding toolchain builds and external checkouts; back up immutable data and experimental outputs separately. A future agent should resume from these durable artifacts. Do not assume any automatic sync with the cloud copy; transfer the updated project or selected results explicitly.

@@ -1,0 +1,15 @@
+femur: 12 variants
+pelvis: 12 variants
+rib: 12 variants
+scapula: 12 variants
+curved_tube: 12 variants
+bent_plate: 12 variants
+branch: 12 variants
+ring: 12 variants
+{
+  "out": "/mnt/data/anthroforge-structural-lab/benchmarks/phase0-v2",
+  "specimens": 8,
+  "variants": 96,
+  "failures": [],
+  "pending_anatomy": []
+}

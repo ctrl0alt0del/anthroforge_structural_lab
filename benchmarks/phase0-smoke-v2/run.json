@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "algorithm": "io-smoke",
+  "algorithm_version": "2",
+  "specimen": "ring",
+  "variant": "baseline",
+  "dataset_manifest_sha256": "95d5bf1906041a46583428ce63bd502cb73c3be588a3700af5cc5575ef5dcc10",
+  "input_sha256": "a4282c8162d010f4a416d426bf95630199d366ef858474beb7e99215c46338fb",
+  "original_sha256": "49f4e71a51c6b4f779b5cb7582aa094c31334a386b5d40de72b936496abe00ac",
+  "parameters": {},
+  "seed": 20261201,
+  "transform_original_to_input": [
+    [
+      0.39762767289699347,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.39762767289699347,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.39762767289699347,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "inverse_coordinate_transform": [
+    [
+      2.5149155055389034,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      2.5149155055389034,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      2.5149155055389034,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "system": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "command": [
+    "python",
+    "-c",
+    "import shutil; shutil.copyfile(r\"/mnt/data/anthroforge-structural-lab/benchmarks/phase0-smoke-v2/input.obj\",r\"/mnt/data/anthroforge-structural-lab/benchmarks/phase0-smoke-v2/reconstructed.obj\")"
+  ],
+  "status": "passed",
+  "peak_memory_bytes": null,
+  "note": "peak memory not measured; seed is recorded, pass it in command if backend supports it",
+  "returncode": 0,
+  "reconstruction_stats": {
+    "vertices": 2560,
+    "faces": 5120,
+    "edges": 7680,
+    "components": 1,
+    "euler": 0,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "nonmanifold_vertices": 0,
+    "duplicate_faces": 0,
+    "degenerate_faces": 0,
+    "watertight": true,
+    "winding_consistent": true,
+    "surface_betti": [
+      1,
+      2,
+      1
+    ],
+    "signed_volume": 0.02793584731380141,
+    "surface_area": 0.7847052548109492,
+    "bounds": [
+      [
+        -0.34991235214935423,
+        -0.34991235214935423,
+        -0.07157298112145882
+      ],
+      [
+        0.34991235214935423,
+        0.34991235214935423,
+        0.07157298112145882
+      ]
+    ],
+    "edge_length_quantiles": [
+      0.014030757868773943,
+      0.014030757868774016,
+      0.0214987839466869,
+      0.030238497477619385,
+      0.030802115374574147
+    ],
+    "edge_cv": 0.28138986290517454,
+    "self_intersections": {
+      "pair_count": 0,
+      "broad_phase_candidates": 33600,
+      "examples": [],
+      "method": "double_precision_BVH_SAT_incident_inward_trim_1e-6"
+    }
+  },
+  "reconstruction_distance_in_input_coordinates": {
+    "samples_per_direction": 256,
+    "mean": 6.5629622384731814e-18,
+    "rms": 1.3265272192349087e-17,
+    "p95": 2.7995758511353803e-17,
+    "sampled_hausdorff": 6.359601310784502e-17,
+    "reference_to_variant_mean": 6.561181374664107e-18,
+    "variant_to_reference_mean": 6.564743102282255e-18
+  },
+  "elapsed_seconds": 0.9912177030000748,
+  "files": [
+    {
+      "path": "input.obj",
+      "sha256": "a4282c8162d010f4a416d426bf95630199d366ef858474beb7e99215c46338fb",
+      "size_bytes": 242884
+    },
+    {
+      "path": "reconstructed.obj",
+      "sha256": "a4282c8162d010f4a416d426bf95630199d366ef858474beb7e99215c46338fb",
+      "size_bytes": 242884
+    },
+    {
+      "path": "stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "path": "stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    }
+  ]
+}

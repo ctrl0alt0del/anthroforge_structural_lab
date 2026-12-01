@@ -1,0 +1,444 @@
+[
+  {
+    "vertices": 3,
+    "edges": 2,
+    "faces": 0,
+    "betti_z2": [
+      1,
+      0,
+      0
+    ],
+    "boundary2_rank": 0,
+    "peeled_faces": 0,
+    "residual_faces": 0,
+    "run": "phase1-cpu-baseline",
+    "method": "cmcf",
+    "specimen": "bent_plate",
+    "elapsed_seconds": 0.002206835999913892
+  },
+  {
+    "vertices": 21,
+    "edges": 20,
+    "faces": 0,
+    "betti_z2": [
+      1,
+      0,
+      0
+    ],
+    "boundary2_rank": 0,
+    "peeled_faces": 0,
+    "residual_faces": 0,
+    "run": "phase1-cpu-baseline",
+    "method": "cmcf",
+    "specimen": "branch",
+    "elapsed_seconds": 0.0014474899999186164
+  },
+  {
+    "vertices": 39,
+    "edges": 38,
+    "faces": 0,
+    "betti_z2": [
+      1,
+      0,
+      0
+    ],
+    "boundary2_rank": 0,
+    "peeled_faces": 0,
+    "residual_faces": 0,
+    "run": "phase1-cpu-baseline",
+    "method": "cmcf",
+    "specimen": "curved_tube",
+    "elapsed_seconds": 0.001603991000138194
+  },
+  {
+    "vertices": 11,
+    "edges": 10,
+    "faces": 0,
+    "betti_z2": [
+      1,
+      0,
+      0
+    ],
+    "boundary2_rank": 0,
+    "peeled_faces": 0,
+    "residual_faces": 0,
+    "run": "phase1-cpu-baseline",
+    "method": "cmcf",
+    "specimen": "femur",
+    "elapsed_seconds": 0.0018164049997722032
+  },
+  {
+    "vertices": 11,
+    "edges": 11,
+    "faces": 0,
+    "betti_z2": [
+      1,
+      1,
+      0
+    ],
+    "boundary2_rank": 0,
+    "peeled_faces": 0,
+    "residual_faces": 0,
+    "run": "phase1-cpu-baseline",
+    "method": "cmcf",
+    "specimen": "pelvis",
+    "elapsed_seconds": 0.0015782819996275066
+  },
+  {
+    "vertices": 42,
+    "edges": 41,
+    "faces": 0,
+    "betti_z2": [
+      1,
+      0,
+      0
+    ],
+    "boundary2_rank": 0,
+    "peeled_faces": 0,
+    "residual_faces": 0,
+    "run": "phase1-cpu-baseline",
+    "method": "cmcf",
+    "specimen": "rib",
+    "elapsed_seconds": 0.0015184650001174305
+  },
+  {
+    "vertices": 80,
+    "edges": 80,
+    "faces": 0,
+    "betti_z2": [
+      1,
+      1,
+      0
+    ],
+    "boundary2_rank": 0,
+    "peeled_faces": 0,
+    "residual_faces": 0,
+    "run": "phase1-cpu-baseline",
+    "method": "cmcf",
+    "specimen": "ring",
+    "elapsed_seconds": 0.0015784030001668725
+  },
+  {
+    "vertices": 4,
+    "edges": 3,
+    "faces": 0,
+    "betti_z2": [
+      1,
+      0,
+      0
+    ],
+    "boundary2_rank": 0,
+    "peeled_faces": 0,
+    "residual_faces": 0,
+    "run": "phase1-cpu-baseline",
+    "method": "cmcf",
+    "specimen": "scapula",
+    "elapsed_seconds": 0.0013637959996231075
+  },
+  {
+    "vertices": 213,
+    "edges": 479,
+    "faces": 282,
+    "betti_z2": [
+      16,
+      0,
+      0
+    ],
+    "boundary2_rank": 282,
+    "peeled_faces": 282,
+    "residual_faces": 0,
+    "run": "phase1-cpu-baseline",
+    "method": "voronoi",
+    "specimen": "bent_plate",
+    "elapsed_seconds": 0.0017459910000070522
+  },
+  {
+    "vertices": 20096,
+    "edges": 64137,
+    "faces": 44038,
+    "betti_z2": [
+      3,
+      6,
+      0
+    ],
+    "boundary2_rank": 44038,
+    "peeled_faces": 44038,
+    "residual_faces": 0,
+    "run": "phase1-cpu-baseline",
+    "method": "voronoi",
+    "specimen": "branch",
+    "elapsed_seconds": 0.07491941699981908
+  },
+  {
+    "vertices": 2415,
+    "edges": 6632,
+    "faces": 4205,
+    "betti_z2": [
+      1,
+      13,
+      0
+    ],
+    "boundary2_rank": 4205,
+    "peeled_faces": 4205,
+    "residual_faces": 0,
+    "run": "phase1-cpu-baseline",
+    "method": "voronoi",
+    "specimen": "curved_tube",
+    "elapsed_seconds": 0.008163325999703375
+  },
+  {
+    "vertices": 20776,
+    "edges": 59804,
+    "faces": 39029,
+    "betti_z2": [
+      1,
+      0,
+      0
+    ],
+    "boundary2_rank": 39029,
+    "peeled_faces": 39029,
+    "residual_faces": 0,
+    "run": "phase1-cpu-baseline",
+    "method": "voronoi",
+    "specimen": "femur",
+    "elapsed_seconds": 0.06713775899970642
+  },
+  {
+    "vertices": 14837,
+    "edges": 41773,
+    "faces": 26933,
+    "betti_z2": [
+      7,
+      10,
+      0
+    ],
+    "boundary2_rank": 26933,
+    "peeled_faces": 26933,
+    "residual_faces": 0,
+    "run": "phase1-cpu-baseline",
+    "method": "voronoi",
+    "specimen": "pelvis",
+    "elapsed_seconds": 0.04688753399977941
+  },
+  {
+    "vertices": 67221,
+    "edges": 192657,
+    "faces": 125437,
+    "betti_z2": [
+      1,
+      0,
+      0
+    ],
+    "boundary2_rank": 125437,
+    "peeled_faces": 125437,
+    "residual_faces": 0,
+    "run": "phase1-cpu-baseline",
+    "method": "voronoi",
+    "specimen": "rib",
+    "elapsed_seconds": 0.30657492399996045
+  },
+  {
+    "vertices": 80,
+    "edges": 80,
+    "faces": 0,
+    "betti_z2": [
+      1,
+      1,
+      0
+    ],
+    "boundary2_rank": 0,
+    "peeled_faces": 0,
+    "residual_faces": 0,
+    "run": "phase1-cpu-baseline",
+    "method": "voronoi",
+    "specimen": "ring",
+    "elapsed_seconds": 0.004446051999821066
+  },
+  {
+    "vertices": 182036,
+    "edges": 526808,
+    "faces": 344705,
+    "betti_z2": [
+      5,
+      72,
+      0
+    ],
+    "boundary2_rank": 344705,
+    "peeled_faces": 344705,
+    "residual_faces": 0,
+    "run": "phase1-cpu-baseline",
+    "method": "voronoi",
+    "specimen": "scapula",
+    "elapsed_seconds": 0.7609025809997547
+  },
+  {
+    "vertices": 3,
+    "edges": 2,
+    "faces": 0,
+    "betti_z2": [
+      1,
+      0,
+      0
+    ],
+    "boundary2_rank": 0,
+    "peeled_faces": 0,
+    "residual_faces": 0,
+    "run": "phase1-cpu-remesh",
+    "method": "cmcf",
+    "specimen": "bent_plate",
+    "elapsed_seconds": 0.002056479000202671
+  },
+  {
+    "vertices": 54,
+    "edges": 53,
+    "faces": 0,
+    "betti_z2": [
+      1,
+      0,
+      0
+    ],
+    "boundary2_rank": 0,
+    "peeled_faces": 0,
+    "residual_faces": 0,
+    "run": "phase1-cpu-remesh",
+    "method": "cmcf",
+    "specimen": "femur",
+    "elapsed_seconds": 0.0013983170001665712
+  },
+  {
+    "vertices": 21,
+    "edges": 21,
+    "faces": 0,
+    "betti_z2": [
+      1,
+      1,
+      0
+    ],
+    "boundary2_rank": 0,
+    "peeled_faces": 0,
+    "residual_faces": 0,
+    "run": "phase1-cpu-remesh",
+    "method": "cmcf",
+    "specimen": "pelvis",
+    "elapsed_seconds": 0.0014059180002732319
+  },
+  {
+    "vertices": 105,
+    "edges": 104,
+    "faces": 0,
+    "betti_z2": [
+      1,
+      0,
+      0
+    ],
+    "boundary2_rank": 0,
+    "peeled_faces": 0,
+    "residual_faces": 0,
+    "run": "phase1-cpu-remesh",
+    "method": "cmcf",
+    "specimen": "rib",
+    "elapsed_seconds": 0.0014387069995791535
+  },
+  {
+    "vertices": 5,
+    "edges": 4,
+    "faces": 0,
+    "betti_z2": [
+      1,
+      0,
+      0
+    ],
+    "boundary2_rank": 0,
+    "peeled_faces": 0,
+    "residual_faces": 0,
+    "run": "phase1-cpu-remesh",
+    "method": "cmcf",
+    "specimen": "scapula",
+    "elapsed_seconds": 0.001326875999893673
+  },
+  {
+    "vertices": 3835,
+    "edges": 11108,
+    "faces": 7274,
+    "betti_z2": [
+      1,
+      0,
+      0
+    ],
+    "boundary2_rank": 7274,
+    "peeled_faces": 7274,
+    "residual_faces": 0,
+    "run": "phase1-cpu-remesh",
+    "method": "voronoi",
+    "specimen": "bent_plate",
+    "elapsed_seconds": 0.011639463000392425
+  },
+  {
+    "vertices": 33548,
+    "edges": 98319,
+    "faces": 64766,
+    "betti_z2": [
+      1,
+      6,
+      0
+    ],
+    "boundary2_rank": 64766,
+    "peeled_faces": 64766,
+    "residual_faces": 0,
+    "run": "phase1-cpu-remesh",
+    "method": "voronoi",
+    "specimen": "femur",
+    "elapsed_seconds": 0.10515728299969851
+  },
+  {
+    "vertices": 18147,
+    "edges": 52637,
+    "faces": 34490,
+    "betti_z2": [
+      1,
+      1,
+      0
+    ],
+    "boundary2_rank": 34490,
+    "peeled_faces": 34490,
+    "residual_faces": 0,
+    "run": "phase1-cpu-remesh",
+    "method": "voronoi",
+    "specimen": "pelvis",
+    "elapsed_seconds": 0.05364783200002421
+  },
+  {
+    "vertices": 43604,
+    "edges": 125958,
+    "faces": 82349,
+    "betti_z2": [
+      1,
+      6,
+      0
+    ],
+    "boundary2_rank": 82349,
+    "peeled_faces": 82349,
+    "residual_faces": 0,
+    "run": "phase1-cpu-remesh",
+    "method": "voronoi",
+    "specimen": "rib",
+    "elapsed_seconds": 0.13690198699987377
+  },
+  {
+    "vertices": 59162,
+    "edges": 172405,
+    "faces": 113237,
+    "betti_z2": [
+      1,
+      7,
+      0
+    ],
+    "boundary2_rank": 113237,
+    "peeled_faces": 113237,
+    "residual_faces": 0,
+    "run": "phase1-cpu-remesh",
+    "method": "voronoi",
+    "specimen": "scapula",
+    "elapsed_seconds": 0.18334511000011844
+  }
+]

@@ -1,0 +1,32 @@
+{
+  "vertices": 18147,
+  "edges": 52637,
+  "faces": 34490,
+  "components": 1,
+  "isolated": 0,
+  "free_edges": 0,
+  "euler": 0,
+  "graph_cycle_rank": null,
+  "graph_endpoints": null,
+  "graph_junctions": null,
+  "radius_p10_p50_p90": [
+    0.008486308687068822,
+    0.01867330122280805,
+    0.03296611946364965
+  ],
+  "backend": "Qhull finite interior Voronoi complex; not certified MAT",
+  "sites": 5785,
+  "voronoi_vertices": 37256,
+  "interior_vertices": 18147,
+  "poles": 5586,
+  "pole_correspondence_coverage": 1.0,
+  "joggled": false,
+  "unbounded_ridges_omitted": 1633,
+  "partial_ridges": 16231,
+  "degenerate_ridges": 0,
+  "surface_ball_gap_p95": 0.0013486998091613673,
+  "radius_note": "distance to actual mesh triangles, not nearest site; nearest-32-centres ball gap diagnostic only",
+  "inside_screen": "VTK pseudonormal signed distance at vertices, edge midpoints and face centroids; not certified containment",
+  "elapsed_seconds": 5.072566451000057,
+  "peak_rss_bytes": 319574016
+}

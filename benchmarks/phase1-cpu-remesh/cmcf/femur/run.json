@@ -1,0 +1,242 @@
+{
+  "schema_version": 1,
+  "algorithm": "cMCF+quotient",
+  "algorithm_version": "aflab-phase1-cpu-0.1",
+  "specimen": "femur",
+  "variant": "isotropic_remesh",
+  "dataset_manifest_sha256": "95d5bf1906041a46583428ce63bd502cb73c3be588a3700af5cc5575ef5dcc10",
+  "input_sha256": "30d668165032272ce3b058c4f0d066721be0c2cdbfb0b69185749ec5a6f335b3",
+  "original_sha256": "a47d03f9a1064bab3db90876e05729924e8c4667c78c1e6373fb42d191cd5563",
+  "parameters": {
+    "method": "cmcf",
+    "steps": 22,
+    "variant": "isotropic_remesh",
+    "source": "aflab CPU baseline"
+  },
+  "seed": 20261201,
+  "transform_original_to_input": [
+    [
+      0.00217234937589616,
+      0.0,
+      0.0,
+      0.1934656264471768
+    ],
+    [
+      0.0,
+      0.00217234937589616,
+      0.0,
+      0.16991074182709168
+    ],
+    [
+      0.0,
+      0.0,
+      0.00217234937589616,
+      -1.3533486680279516
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "inverse_coordinate_transform": [
+    [
+      460.33111022368104,
+      0.0,
+      0.0,
+      -89.05824661254884
+    ],
+    [
+      0.0,
+      460.33111022368104,
+      0.0,
+      -78.21520042419435
+    ],
+    [
+      0.0,
+      0.0,
+      460.33111022368104,
+      622.9884948730469
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "system": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "command": [
+    "/opt/pyvenv/bin/python",
+    "/mnt/data/anthroforge-structural-lab/tools/phase1_extract.py",
+    "--input",
+    "/mnt/data/anthroforge-structural-lab/benchmarks/phase1-cpu-remesh/cmcf/femur/input.obj",
+    "--out",
+    "/mnt/data/anthroforge-structural-lab/benchmarks/phase1-cpu-remesh/cmcf/femur",
+    "--method",
+    "cmcf",
+    "--graph-exe",
+    "/mnt/data/anthroforge-structural-lab/build/aflab_contract_graph"
+  ],
+  "status": "passed",
+  "peak_memory_bytes": null,
+  "note": "peak memory not measured; seed is recorded, pass it in command if backend supports it",
+  "returncode": 0,
+  "medial_metrics": {
+    "vertices": 54,
+    "explicit_edges": 53,
+    "unique_edges": 53,
+    "curve_edges": 53,
+    "sheet_edges": 0,
+    "faces": 0,
+    "duplicate_faces": 0,
+    "isolated_vertices": 0,
+    "connected_components": 1,
+    "euler_characteristic": 1
+  },
+  "elapsed_seconds": 3.378072618999795,
+  "files": [
+    {
+      "path": "contracted.obj",
+      "sha256": "06b31b78248d0627fa113dae86bddfa61475e38c5bdcff2613387874763c8053",
+      "size_bytes": 972888
+    },
+    {
+      "path": "input.obj",
+      "sha256": "30d668165032272ce3b058c4f0d066721be0c2cdbfb0b69185749ec5a6f335b3",
+      "size_bytes": 971415
+    },
+    {
+      "path": "metrics.json",
+      "sha256": "1529205b4b62d9430539c1ce0e70db59a5aa3cb42b52e4b763c630d65acaa2d1",
+      "size_bytes": 801
+    },
+    {
+      "path": "result.ma",
+      "sha256": "61a003dba352137cb90d073569b1b178ddca0f351a76b0fef8a74bf23609d427",
+      "size_bytes": 4699
+    },
+    {
+      "path": "stages/00.npy",
+      "sha256": "63f98357d45c04a388d80c411eef8eb183611638de7557143aa181e34d210fc9",
+      "size_bytes": 239888
+    },
+    {
+      "path": "stages/01.npy",
+      "sha256": "847d343c1521e5d6a0ea5f384525807623f35df7aaa2b3ace127f54391222db5",
+      "size_bytes": 239888
+    },
+    {
+      "path": "stages/02.npy",
+      "sha256": "11f81b247839d691a2eb58c526a659dc8ee0f72b6cb13788122443c0c00da6c6",
+      "size_bytes": 239888
+    },
+    {
+      "path": "stages/03.npy",
+      "sha256": "5c3f87d0bbcdccc6200030934840c9cac418479f6753874a96decaecfce67204",
+      "size_bytes": 239888
+    },
+    {
+      "path": "stages/04.npy",
+      "sha256": "25106dbe6a576e9c8470343ffb31b8a455adc73a2106a39468b1964844de2f23",
+      "size_bytes": 239888
+    },
+    {
+      "path": "stages/05.npy",
+      "sha256": "10e4285684e37e4d6c9af76c37fc31112b081e01adda45499d715589dfff3f5d",
+      "size_bytes": 239888
+    },
+    {
+      "path": "stages/06.npy",
+      "sha256": "bab650e3e3a7a5aa1720f75bda53e65c9de82bd161d6c31a55aecc699bb9a7e1",
+      "size_bytes": 239888
+    },
+    {
+      "path": "stages/07.npy",
+      "sha256": "2646251556d1b489679b8404f7cc7a31d9b7e2f53cad817f20d36c56d66132b6",
+      "size_bytes": 239888
+    },
+    {
+      "path": "stages/08.npy",
+      "sha256": "5f5cfaff6900d3856115d1d5ed726ccfd261b17937845ab4b6b049ea3135c375",
+      "size_bytes": 239888
+    },
+    {
+      "path": "stages/09.npy",
+      "sha256": "72787914d8bd2fcbf2617e377f9235da533e08d1c86096613130f6434f59f01b",
+      "size_bytes": 239888
+    },
+    {
+      "path": "stages/10.npy",
+      "sha256": "98859db24c6ef82dfb8462cc48828d842c02a841631483afe5d7c351230cfdf6",
+      "size_bytes": 239888
+    },
+    {
+      "path": "stages/11.npy",
+      "sha256": "cf76ed84a1bd0d43e8e6f642493a998a6c566cb52a9b2230b5da7556870c991c",
+      "size_bytes": 239888
+    },
+    {
+      "path": "stages/12.npy",
+      "sha256": "dc9b97cf3970075fb6bff0068f8f0b4f4f7d6e8e00cf39193ef2872dd0b1ce48",
+      "size_bytes": 239888
+    },
+    {
+      "path": "stages/13.npy",
+      "sha256": "8af1728c4595762452d69199df38ea0f6ad8ef20be51cc556b8a2028878b034c",
+      "size_bytes": 239888
+    },
+    {
+      "path": "stages/14.npy",
+      "sha256": "034c48734e875975d46704e92207aec3474446b72811a57e29637e3f327388f8",
+      "size_bytes": 239888
+    },
+    {
+      "path": "stages/15.npy",
+      "sha256": "d88cb3c2fd0f8fffaf5ff4f481548c3afbb9451b471dfe83173bfe608b9324cc",
+      "size_bytes": 239888
+    },
+    {
+      "path": "stages/16.npy",
+      "sha256": "359d9270f52b6d50d49ae6ab6c423b1c4594466e6ee3901ad2a2e56da10c89df",
+      "size_bytes": 239888
+    },
+    {
+      "path": "stages/17.npy",
+      "sha256": "4fb829c8019266649e85e244e262d5693eaf043c07e7f63229fd973f7152d963",
+      "size_bytes": 239888
+    },
+    {
+      "path": "stages/18.npy",
+      "sha256": "495c869eed14326ba11b8a8c9be33d14349c7d47705d66c13f338e82b9a4502b",
+      "size_bytes": 239888
+    },
+    {
+      "path": "stages/19.npy",
+      "sha256": "b85ff3b5a381dd3cb1ea4db99dc6d26336db31aef4652d30e010cc408da63334",
+      "size_bytes": 239888
+    },
+    {
+      "path": "stages.json",
+      "sha256": "f03d53a7206026fe45bbc0e57153aa730285a27fe53bb38285bf2cdd21378ba2",
+      "size_bytes": 4057
+    },
+    {
+      "path": "stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "path": "stdout.log",
+      "sha256": "00a7666b57b11ad3476e05b62a480cef0c5948a4358b524f505c44c7ab6327de",
+      "size_bytes": 742
+    },
+    {
+      "path": "surface_to_graph.npy",
+      "sha256": "9514f8553a1cbfb52d8c670432ef5953545228a97c00421d0f194813ca19ad0a",
+      "size_bytes": 80048
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+experiment,algorithm,specimen,status,notes
+E01,official CGAL MCF curve,rib,baseline_proxy_complete,Independent cMCF + greedy quotient; official CGAL dependency unavailable
+E01,official CGAL MCF curve,femur,baseline_proxy_complete,Independent cMCF + greedy quotient; official CGAL dependency unavailable
+E01,official CGAL MCF curve,scapula,baseline_proxy_complete,Independent cMCF + greedy quotient; official CGAL dependency unavailable
+E01,official CGAL MCF curve,pelvis,baseline_proxy_complete,Independent cMCF + greedy quotient; official CGAL dependency unavailable
+E02,official CGAL meso-skeleton,rib,baseline_proxy_complete,Independent cMCF stages and opposing chord tracking; official CGAL dependency unavailable
+E02,official CGAL meso-skeleton,femur,baseline_proxy_complete,Independent cMCF stages and opposing chord tracking; official CGAL dependency unavailable
+E02,official CGAL meso-skeleton,scapula,baseline_proxy_complete,Independent cMCF stages and opposing chord tracking; official CGAL dependency unavailable
+E02,official CGAL meso-skeleton,pelvis,baseline_proxy_complete,Independent cMCF stages and opposing chord tracking; official CGAL dependency unavailable
+E03,raw MAT,rib,approximate_baseline_complete,Qhull finite interior Voronoi approximation; not certified MAT
+E03,raw MAT,femur,approximate_baseline_complete,Qhull finite interior Voronoi approximation; not certified MAT
+E03,raw MAT,scapula,approximate_baseline_complete,Qhull finite interior Voronoi approximation; not certified MAT
+E03,raw MAT,pelvis,approximate_baseline_complete,Qhull finite interior Voronoi approximation; not certified MAT
+E04,MATTopo,rib,blocked,CUDA GPU and tetrahedralization required
+E04,MATTopo,femur,blocked,CUDA GPU and tetrahedralization required
+E04,MATTopo,scapula,blocked,CUDA GPU and tetrahedralization required
+E04,MATTopo,pelvis,blocked,CUDA GPU and tetrahedralization required
+E05,Q-MAT/Q-MAT+,rib,pending,Upstream implementation/setup and medial simplification comparison not run
+E05,Q-MAT/Q-MAT+,femur,pending,Upstream implementation/setup and medial simplification comparison not run
+E05,Q-MAT/Q-MAT+,scapula,pending,Upstream implementation/setup and medial simplification comparison not run
+E05,Q-MAT/Q-MAT+,pelvis,pending,Upstream implementation/setup and medial simplification comparison not run
+E06,MATFP,rib,pending,Upstream implementation/setup not run
+E06,MATFP,femur,pending,Upstream implementation/setup not run
+E06,MATFP,scapula,pending,Upstream implementation/setup not run
+E06,MATFP,pelvis,pending,Upstream implementation/setup not run

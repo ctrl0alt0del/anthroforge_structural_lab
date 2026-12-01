@@ -1,0 +1,24 @@
+{
+  "extension": ".stl",
+  "id": "pelvis",
+  "kind": "pelvis",
+  "original_filename": "FMA16586.stl",
+  "provenance": {
+    "adaptation": "STL conversion by mirror; mirror bytes unchanged in inventory",
+    "attribution": "BodyParts3D, \u00a9 The Database Center for Life Science licensed under CC Attribution 4.0 International",
+    "fma": "FMA16586",
+    "git_blob_sha1": "d4ca0b78c6ca6fbc54aafc1f3bb85085ed9bd62b",
+    "immutable_blob_api": "https://api.github.com/repos/Kevin-Mattheus-Moerman/BodyParts3D/git/blobs/d4ca0b78c6ca6fbc54aafc1f3bb85085ed9bd62b",
+    "license": "CC-BY-4.0",
+    "license_url": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html",
+    "name": "Right hip bone (os coxae)",
+    "publisher": "Database Center for Life Science (DBCLS)",
+    "source": "BodyParts3D STL mirror (converted atlas geometry)",
+    "source_url": "https://raw.githubusercontent.com/Kevin-Mattheus-Moerman/BodyParts3D/main/assets/BodyParts3D_data/stl/FMA16586.stl",
+    "triangle_count": 9716
+  },
+  "schema_version": 1,
+  "sha256": "8e039b8dc53d82fda8d89045a97f0ee28022f1906b2c285204417859d9027693",
+  "size_bytes": 485884,
+  "units": "mm"
+}

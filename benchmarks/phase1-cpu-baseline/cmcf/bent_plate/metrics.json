@@ -1,0 +1,31 @@
+{
+  "vertices": 3,
+  "edges": 2,
+  "faces": 0,
+  "components": 1,
+  "isolated": 0,
+  "free_edges": 2,
+  "euler": 1,
+  "graph_cycle_rank": 0,
+  "graph_endpoints": 2,
+  "graph_junctions": 0,
+  "radius_p10_p50_p90": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "outside_vertices": 3,
+  "selected_stage": {
+    "step": 21,
+    "time": 0.016101139417377612,
+    "area_ratio": 0.05333577737922055,
+    "extent_ratio": 0.2697174747283289,
+    "displacement_p95": 0.3215757116223259
+  },
+  "stages": 23,
+  "radius_note": "triangle pseudonormal signed distance; zero for outside",
+  "correspondence_coverage": 1.0,
+  "backend": "cMCF plus greedy geometric edge-collapse quotient; not CGAL",
+  "elapsed_seconds": 0.028572359999998298,
+  "peak_rss_bytes": 266960896
+}

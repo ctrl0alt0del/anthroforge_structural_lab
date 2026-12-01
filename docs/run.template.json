@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "run_id": "",
+  "input": {"specimen_id": "", "sha256": "", "units": "unknown", "variant": "original"},
+  "preprocessing": {"steps": [], "original_to_working": null, "working_to_original": null},
+  "extractor": {"name": "", "commit": "", "parameters": {}, "seed": null, "command": []},
+  "environment": {"os": "", "compiler": "", "gpu": null, "cuda": null},
+  "artifacts": [],
+  "metrics": {},
+  "notes": "Template only; fill with measured data."
+}

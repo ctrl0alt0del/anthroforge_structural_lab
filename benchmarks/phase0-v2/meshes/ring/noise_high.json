@@ -1,0 +1,126 @@
+{
+  "specimen": "ring",
+  "kind": "synthetic",
+  "variant": "noise_high",
+  "path": "meshes/ring/noise_high.obj",
+  "sha256": "4181a62c12aae6078112dd5c0c432f323217436ba34d102710b170ef00762100",
+  "source_sha256": "49f4e71a51c6b4f779b5cb7582aa094c31334a386b5d40de72b936496abe00ac",
+  "seed": 20261201,
+  "parameters": {
+    "normal_noise_fraction_of_local_edge": 0.12,
+    "max_sigma_global_diagonal_fraction": 0.0012
+  },
+  "transform_original_to_variant": [
+    [
+      0.39762767289699347,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.39762767289699347,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.39762767289699347,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "inverse_coordinate_transform": [
+    [
+      2.5149155055389034,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      2.5149155055389034,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      2.5149155055389034,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "geometry_deformation_is_invertible": false,
+  "stats": {
+    "vertices": 2560,
+    "faces": 5120,
+    "edges": 7680,
+    "components": 1,
+    "euler": 0,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "nonmanifold_vertices": 0,
+    "duplicate_faces": 0,
+    "degenerate_faces": 0,
+    "watertight": true,
+    "winding_consistent": true,
+    "surface_betti": [
+      1,
+      2,
+      1
+    ],
+    "signed_volume": 0.027966934970869828,
+    "surface_area": 0.7922326260634941,
+    "bounds": [
+      [
+        -0.350244105852757,
+        -0.3501946454472686,
+        -0.07397297391600703
+      ],
+      [
+        0.3512040385480724,
+        0.3498323959650777,
+        0.07397297391600703
+      ]
+    ],
+    "edge_length_quantiles": [
+      0.013559261877411842,
+      0.013928863564328806,
+      0.021535955642371468,
+      0.030316436969530274,
+      0.03110385554652417
+    ],
+    "edge_cv": 0.27963834667748105,
+    "self_intersections": {
+      "pair_count": 0,
+      "broad_phase_candidates": 32397,
+      "examples": [],
+      "method": "double_precision_BVH_SAT_incident_inward_trim_1e-6"
+    }
+  },
+  "expected_topology_policy": "preserve",
+  "topology_test_passed": true,
+  "embedding_test_passed": true,
+  "distance_in_reference_normalized_coordinates": {
+    "samples_per_direction": 1024,
+    "mean": 0.0006538164960703686,
+    "rms": 0.0008163084482793665,
+    "p95": 0.0015623290233318867,
+    "sampled_hausdorff": 0.0023627399778272484,
+    "reference_to_variant_mean": 0.0006519959175591747,
+    "variant_to_reference_mean": 0.0006556370745815625
+  },
+  "seconds": 0.05878761499980101
+}

@@ -1,0 +1,116 @@
+{
+  "id": "bent_plate",
+  "kind": "synthetic",
+  "sha256": "21ba63f2457fbf04ccd291bb8f0946ce7f2cd01b1a2e57961bc0d3cf648991e0",
+  "units": "synthetic_units",
+  "raw_vertex_count": 154,
+  "raw_face_count": 304,
+  "exact_welded_stats": {
+    "vertices": 154,
+    "faces": 304,
+    "edges": 456,
+    "components": 1,
+    "euler": 2,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "nonmanifold_vertices": 0,
+    "duplicate_faces": 0,
+    "degenerate_faces": 0,
+    "watertight": true,
+    "winding_consistent": true,
+    "surface_betti": [
+      1,
+      0,
+      1
+    ],
+    "signed_volume": 1.8166533333333141,
+    "surface_area": 21.86014664835092,
+    "bounds": [
+      [
+        -1.5,
+        0.0,
+        -0.1
+      ],
+      [
+        1.5,
+        3.8,
+        1.155
+      ]
+    ],
+    "edge_length_quantiles": [
+      0.19344824171392663,
+      0.23500000000000004,
+      0.3985351301955703,
+      0.6520817796928727,
+      0.7756326629129184
+    ],
+    "edge_cv": 0.27764823244845666,
+    "self_intersections": {
+      "pair_count": 0,
+      "broad_phase_candidates": 2755,
+      "examples": [],
+      "method": "double_precision_BVH_SAT_incident_inward_trim_1e-6"
+    }
+  },
+  "normalization": [
+    [
+      0.19993992707651453,
+      0.0,
+      0.0,
+      -0.0
+    ],
+    [
+      0.0,
+      0.19993992707651453,
+      0.0,
+      -0.3798858614453776
+    ],
+    [
+      0.0,
+      0.0,
+      0.19993992707651453,
+      -0.10546831153286142
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "inverse_normalization": [
+    [
+      5.001502274317187,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      5.001502274317187,
+      0.0,
+      1.9
+    ],
+    [
+      0.0,
+      0.0,
+      5.001502274317187,
+      0.5275
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "source_diagonal": 5.001502274317187,
+  "ground_truth": {
+    "expected_surface_betti": [
+      1,
+      0,
+      1
+    ],
+    "ground_truth": "analytic generating sheet; not exact MAT"
+  }
+}

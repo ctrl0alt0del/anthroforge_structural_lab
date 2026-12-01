@@ -1,0 +1,22 @@
+{
+  "experiment_count": 26,
+  "all_run_manifests_verified": true,
+  "inventory_verified": true,
+  "test_phase1": "7 passed",
+  "ctest": "4 passed",
+  "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "trimesh": "4.11.1",
+  "vtk": "9.6.2",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "source_sha256": {
+    "src/contract_graph.cpp": "81c096c2ec998b3ac748e2f3eee9cb2bce351f63bdfbe9da1d8734d12c0a6e01",
+    "src/homology.cpp": "e38cce3cfe771c683e93a86ee8e8d7f42ab17e9d1cea090d607420fbfdebd241",
+    "tools/phase1_extract.py": "c1efafa571f5d5e1b653a26531efc138beed65c70e573fe3f766103f1b1d2eb0",
+    "tools/phase1_batch.py": "b00c997e0182488622d5e7896bc41bbaa9f4f4d905aa1241f9a5b53374e2dc30",
+    "tools/phase1_analyze.py": "270fec6444b1090cca3ffc63945f38697fc7d486c9aeb84e4ad370404e7bbb08",
+    "tools/phase1_sheet_view.py": "feba071057ec4aa5628e61781faf690185c4826b7c9b28c36f819084d2b0e865"
+  }
+}
