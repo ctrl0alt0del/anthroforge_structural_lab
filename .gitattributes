@@ -1,6 +1,7 @@
 # Preserve the exact diff against each upstream checkout, including its line endings.
 experiments/phase1/patches/*.patch -text -whitespace
 experiments/phase1/*.sh text eol=lf
+experiments/phase2/*.sh text eol=lf
 
 # The comparison verifies the byte hashes of these inputs on Linux and Windows.
 benchmarks/phase0-v2/meshes/**/baseline.obj text eol=lf
@@ -8,3 +9,4 @@ benchmarks/phase1-cpu-baseline/**/input.obj text eol=lf
 benchmarks/phase1-cpu-baseline/**/result.ma text eol=lf
 benchmarks/phase1-cpu-remesh/**/input.obj text eol=lf
 benchmarks/phase1-cpu-remesh/**/result.ma text eol=lf
+benchmarks/phase0-v2/meshes/**/bump_*.obj text eol=lf

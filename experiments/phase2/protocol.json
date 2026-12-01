@@ -1,0 +1,46 @@
+{
+  "dataset": "Phase 0 v2, eight paired CGAL and MATTopo baselines, their 16 surface perturbations, independent smooth and ridged plate",
+  "starting_complex": "Phase 1 aligned CGAL graphs and topology-thinned MATTopo complexes. E07 also covers raw MATTopo.",
+  "retained_fractions": [
+    0.75,
+    0.5,
+    0.25
+  ],
+  "holdout_fraction": 0.5,
+  "sat_scale": [
+    1,
+    1.1,
+    1.25,
+    1.5
+  ],
+  "sat_resolutions": [
+    96,
+    144
+  ],
+  "score_resolution": 96,
+  "evaluation_resolutions": [
+    144,
+    216
+  ],
+  "surface_samples": 16384,
+  "seed": 20261201,
+  "combined": "Equal-weight percentile ranks of radius, assigned area, scale persistence, and signed error of vertex-star removal. Freeze before holdout evaluation.",
+  "gate": {
+    "operating_point": "MATTopo E13 at 50% of initial vertices",
+    "require_all_baselines": true,
+    "abstract_betti": "Match target",
+    "voxel_betti": "Match input reference at both measurement grids",
+    "minimum_opening_coverage": 0.95,
+    "max_iou_drop": 0.01,
+    "max_surface_p95_increase_diagonal": 0.005,
+    "max_chord_relative_p95_increase": 0.05,
+    "perturbation": "Paired surface-layer probes; positive contrast means base excludes and variant includes the same query point.",
+    "min_raw_positive_contrast_for_interpretable_test": 0.5,
+    "max_small_bump_positive_contrast": 0.2,
+    "max_small_bump_center_set_p95_diagonal": 0.02,
+    "min_ridge_positive_contrast": 0.5,
+    "min_retained_raw_ridge_contrast_per_longitudinal_third": 0.8,
+    "repeats": "Repeat E13 and compare contracted geometry bytes at the operating point",
+    "threshold_status": "Provisional lab criteria specified before scoring, not population tolerances."
+  }
+}

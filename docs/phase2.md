@@ -53,6 +53,6 @@ for variant in bump_small bump_large; do
 done
 ```
 
-## Remaining work
+## Full Phase 2 results
 
-E08 tests relative medial radius independently. E09–E12 test surface coverage, scale-axis filtering, persistence and reconstruction impact. E13 combines signals after those individual comparisons. Phase 2 acceptance also needs a sheet-feature removal control, localized fidelity checks for significant thin features, and evidence distinguishing small protrusions from meaningful ones on more than the synthetic Y. The CGAL/MATTopo user-facing selector remains a design proposal.
+E08–E13 and the expanded E07 controls are complete. The long ridge and measured openings survived the combined half-budget reduction. Small-bump rejection and baseline fidelity failed the acceptance test. [Full results](phase2-results.md) · [Illustrated web report](phase2-results.html)

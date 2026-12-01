@@ -33,9 +33,9 @@ The [decision report](phase1-decision.md) evaluates eight baseline specimens, th
 
 MATTopo qualifies as the primary Phase 2 research candidate on seven primary cases. The raw scapula was recovered using batched GPU transfers. Upstream thinning failed on that tessellation and passed on a second tetrahedralization of the identical boundary. The surface-error, thickness, reconstruction, localized openings and topology measurements remain separate. Q-MAT+ has no measured release in this comparison. See the [reproduction guide](../experiments/phase1/README.md) for versions, patches, commands, archives and hardware.
 
-## Phase 2 — Structural simplification and protrusion rejection (in progress)
+## Phase 2 — Structural simplification and protrusion rejection (experiments run, acceptance failed)
 
-The [first E07 sweep](phase2.md) measures terminal branch length on the eight baseline specimens and two synthetic Y bump controls. The [Phase 2 matrix](../benchmarks/phase2-matrix.csv) tracks E07–E13.
+All seven experiments ran. The combined 50% MATTopo result preserved both openings and the controlled ridge, failed seven informative small bumps, and passed the full baseline fidelity test only on the ring. The remaining experiment on the scapula bump had insufficient original contrast. [Phase 2 results](phase2-results.md) · [Phase 2 matrix](../benchmarks/phase2-matrix.csv)
 
 | ID | Experiment |
 |---|---|
@@ -47,7 +47,7 @@ The [first E07 sweep](phase2.md) measures terminal branch length on the eight ba
 | E12 | Reconstruction error after feature removal |
 | E13 | Combined significance score |
 
-Compare each strategy independently before combining them. Investigate Q-MAT/Q-MAT+ and structural MAT-style correspondence-aware simplification. A small-volume feature can be significant if it represents a coherent long ridge. Preserve raw outputs, record Pareto curves of complexity vs geometry and topology, and distinguish user abstraction level from meshing density. Use small and large artificial bumps and independently constructed meaningful feature-removal controls (e.g. removal of the scapular spine; not yet generated). Insignificant perturbations should not change the dominant primitive structure; significant changes should. Preserve the pelvis/ring tunnel. Gate: repeatable topology-aware reduction with robust rejection of small bumps and retention of significant thin structures; establish measured tolerances before declaring success.
+Compare each strategy independently before combining them. Investigate Q-MAT/Q-MAT+ and structural MAT-style correspondence-aware simplification. A small-volume feature can be significant if it represents a coherent long ridge. Preserve raw outputs, record Pareto curves of complexity vs geometry and topology, and distinguish user abstraction level from meshing density. Use small and large artificial bumps and independently constructed meaningful feature-removal controls (the measured control removes a long ridge from a synthetic plate). Insignificant perturbations should not change the dominant primitive structure; significant changes should. Preserve the pelvis/ring tunnel. Gate: repeatable topology-aware reduction with robust rejection of small bumps and retention of significant thin structures; establish measured tolerances before declaring success.
 
 ## Phase 3 — Dimensional classification (planned)
 

@@ -26,4 +26,4 @@ This is an experimental geometry-processing project, not the production AnthroFo
 
 ## Current priority
 
-Phase 0 and the Phase 1 extraction comparison are complete for the initial inventory. Read `docs/phase1-decision.md` and `experiments/phase1/README.md` before continuing. Phase 2 starts from archived raw medial complexes. Preserve the primary scapula thinning failure and its successful sensitivity run as separate results.
+Phase 0 and the Phase 1 extraction comparison are complete for the initial inventory. Read `docs/phase1-decision.md` and `experiments/phase1/README.md` before continuing. All Phase 2 simplification experiments have run. The combined rule failed the acceptance gate. Read `docs/phase2-results.md` and `experiments/phase2/README.md` before extending the comparison. Preserve the primary scapula thinning failure and its successful sensitivity run as separate results.

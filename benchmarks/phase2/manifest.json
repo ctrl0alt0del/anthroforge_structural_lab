@@ -1,0 +1,81 @@
+{
+  "cases": 57,
+  "archives": {
+    "bent_plate.zip": {
+      "sha256": "56ca88c8f88259411ea6dfc9d98c813cd483adcd97ebb068a80d0ca9a18325de",
+      "bytes": 7949913
+    },
+    "branch.zip": {
+      "sha256": "6534f522db9ae9c03234c624d0208324435b625bd35e42cfdc370a766642355b",
+      "bytes": 13966996
+    },
+    "curved_tube.zip": {
+      "sha256": "4f4ce569fe64a3c4252a60fdea57539d692293d22018cd342886414d9b975800",
+      "bytes": 4435283
+    },
+    "femur.zip": {
+      "sha256": "acdf6a4cc8ecf9ab00ab9d049593df65095afe25830dd299ff96aa2af2b3b1b3",
+      "bytes": 9576637
+    },
+    "pelvis.zip": {
+      "sha256": "d14c582421d43322a7658757bc4d455a084ee4c5a24e909b3575f2fedbe96a4b",
+      "bytes": 13225185
+    },
+    "plate_control.zip": {
+      "sha256": "277e5f27232a27c7c3bdf24dcbf6d54bf6f5c1f6462c65b8321d2eb0680245af",
+      "bytes": 5390325
+    },
+    "rib.zip": {
+      "sha256": "81e5ba4f547653228a7afcfaa9da4d73687cd19336964e8bc81226521edb0ba7",
+      "bytes": 18936875
+    },
+    "ring.zip": {
+      "sha256": "641d16dbfdae7531cf122ab35a473dce4e808cacae3e079d8fa103d723995c3d",
+      "bytes": 13489009
+    },
+    "scapula.zip": {
+      "sha256": "6645fd3403502e53c5672ae0a694b4acdfc457014b6a08e5e41cd5fe8cd395ab",
+      "bytes": 44039994
+    },
+    "inputs.zip": {
+      "sha256": "a6ed6151b4b5971df07e626f562e52480ad61f02ae5368d76ae2d444935bd227",
+      "bytes": 109406
+    }
+  },
+  "python": "3.10.6",
+  "platform": "Windows-10-10.0.26320-SP0",
+  "packages": {
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "numba": "0.68.1",
+    "vtk": "9.7.2",
+    "trimesh": "4.12.2",
+    "scikit-image": "0.25.2",
+    "meshpy": "2026.1.1",
+    "matplotlib": "3.10.9",
+    "meshio": "5.3.5",
+    "rtree": "1.4.1"
+  },
+  "phase1_e07_git": "19a930a5566f323f7f01a3849813547cc0b3885c",
+  "upstream_pins": "experiments/phase1/upstream.json",
+  "source_sha256_lf": {
+    "experiments/phase2/protocol.json": "bc9f46b8cf96599104cb73c53f5c87d731c521bc9259636764f424d34fd8406a",
+    "experiments/phase2/render_report.py": "519e002af22d1267e991757f02b984a3439ef83603fe00b49b133c505c90eda3",
+    "experiments/phase2/run_qmat.sh": "0212338a6b6b8f776a9a23650c19e9ba99dfadcca58ab705c34e8a908cc2c2a3",
+    "tools/phase2_archive.py": "4e4d000e37cc6b249a3763f423b5caeac9f43c8053c576ea05ef722ec604809a",
+    "tools/phase2_branches.py": "a03889d6abc66c770ae52083fcd634d2ae36584d30c4bfb5be9daa94e41dcbe6",
+    "tools/phase2_collapse.py": "8c64a3e3644bffe8b15cdc34fc457da7dca8d343b32269dfa1a070546d899cc7",
+    "tools/phase2_e07.py": "67a7aec32606b96c161bbdb37ec4d5b6059d75c35e88350625f04daffdbebb93",
+    "tools/phase2_e07_report.py": "5844adee949364bc41cb3a7bd01b33eef9fab48d74c3a7b88498aa75d6b5d27d",
+    "tools/phase2_figures.py": "f6d2466e4df9df787e686ec9fc44900575dc210b987cfcce1e02867474e76a21",
+    "tools/phase2_gates.py": "9503486239530e95d0244479dde2bf8d4905814e3349c266ca4c9a11caf564c4",
+    "tools/phase2_inputs.py": "24ea8e7912227795247ae4e882ad83a308e5168411cc32dc3a381050662d9e85",
+    "tools/phase2_length_check.py": "37ce0c6ae59c2ed6a762d79f0757fd3e5ff6717ead8f7485a117e653e0b3e86f",
+    "tools/phase2_power_axis.py": "645ff19c15d4437526b554719ec053b0b56a369f68dc8a6ddfa6882d22cac714",
+    "tools/phase2_repeat.py": "e579b08a3584605d49e5842cd79fb8d8c5a340aa647e62e9959f133c56bc6f06",
+    "tools/phase2_scale.py": "e7b0035d034fb56cf8645329a356628db51138aad65c1bba004219cc745d360f",
+    "tools/phase2_scores.py": "336d7ba3cf96a74c4aec3796728d087421ab124804db51d27d7d88214cd5295d",
+    "tools/phase2_suite.py": "83c1c4ad482db9889dcd960196a397a88ab32160228614ac94a3e94ba7fe5257",
+    "tools/phase2_tables.py": "9a35e3169e9c85c12d485e2c270df89d47648f374e3699f425af19a37bd3d37a"
+  }
+}

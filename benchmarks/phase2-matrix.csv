@@ -1,8 +1,8 @@
 experiment,strategy,status,evidence
-E07,Terminal branch length,baseline_sweep_and_two_CGAL_bump_controls_measured,phase2-e07/summary.csv
-E08,Relative medial radius,planned,
-E09,Original surface coverage,planned,
-E10,Scale Axis Transform,planned,
-E11,Persistence across abstraction levels,planned,
-E12,Reconstruction error after feature removal,planned,
-E13,Combined significance score,planned,
+E07,Terminal branch length,measured_on_graphs_raw_and_thinned_complexes_no_thinned_baseline_sheet_reduction,phase2-e07/summary.csv
+E08,Relative medial radius,measured_weak_scapula_fidelity,phase2/summary.csv
+E09,Original surface coverage,measured_highest_half_budget_overlap_on_six_baselines,phase2/summary.csv
+E10,Digital scale axis and power-cell sensitivity,measured_bump_rejection_with_ridge_and_topology_losses,phase2/summary.csv
+E11,Persistence across scale axes,measured_on_both_extractor_families,phase2/summary.csv
+E12,Signed reconstruction error after vertex-star removal,measured_highest_half_budget_overlap_on_two_baselines,phase2/summary.csv
+E13,Combined percentile ranks,measured_failed_predeclared_acceptance,phase2/gates.json

@@ -1,0 +1,5875 @@
+{
+  "passed": false,
+  "baselines": {
+    "bent_plate": {
+      "target_reached": true,
+      "topology": true,
+      "grids": [
+        {
+          "iou": true,
+          "surface": true,
+          "chord": true,
+          "voxel_topology": false
+        },
+        {
+          "iou": true,
+          "surface": true,
+          "chord": true,
+          "voxel_topology": false
+        }
+      ],
+      "passed": false
+    },
+    "branch": {
+      "target_reached": true,
+      "topology": true,
+      "grids": [
+        {
+          "iou": true,
+          "surface": true,
+          "chord": false,
+          "voxel_topology": true
+        },
+        {
+          "iou": true,
+          "surface": true,
+          "chord": true,
+          "voxel_topology": true
+        }
+      ],
+      "passed": false
+    },
+    "curved_tube": {
+      "target_reached": true,
+      "topology": true,
+      "grids": [
+        {
+          "iou": false,
+          "surface": true,
+          "chord": false,
+          "voxel_topology": true
+        },
+        {
+          "iou": false,
+          "surface": true,
+          "chord": false,
+          "voxel_topology": true
+        }
+      ],
+      "passed": false
+    },
+    "femur": {
+      "target_reached": true,
+      "topology": true,
+      "grids": [
+        {
+          "iou": true,
+          "surface": true,
+          "chord": false,
+          "voxel_topology": true
+        },
+        {
+          "iou": true,
+          "surface": true,
+          "chord": false,
+          "voxel_topology": true
+        }
+      ],
+      "passed": false
+    },
+    "pelvis": {
+      "target_reached": true,
+      "topology": true,
+      "grids": [
+        {
+          "iou": false,
+          "surface": true,
+          "chord": false,
+          "voxel_topology": true,
+          "opening": true
+        },
+        {
+          "iou": false,
+          "surface": true,
+          "chord": false,
+          "voxel_topology": true,
+          "opening": true
+        }
+      ],
+      "passed": false
+    },
+    "rib": {
+      "target_reached": true,
+      "topology": true,
+      "grids": [
+        {
+          "iou": true,
+          "surface": true,
+          "chord": true,
+          "voxel_topology": true
+        },
+        {
+          "iou": true,
+          "surface": true,
+          "chord": false,
+          "voxel_topology": true
+        }
+      ],
+      "passed": false
+    },
+    "ring": {
+      "target_reached": true,
+      "topology": true,
+      "grids": [
+        {
+          "iou": true,
+          "surface": true,
+          "chord": true,
+          "voxel_topology": true,
+          "opening": true
+        },
+        {
+          "iou": true,
+          "surface": true,
+          "chord": true,
+          "voxel_topology": true,
+          "opening": true
+        }
+      ],
+      "passed": true
+    },
+    "scapula": {
+      "target_reached": true,
+      "topology": true,
+      "grids": [
+        {
+          "iou": false,
+          "surface": true,
+          "chord": false,
+          "voxel_topology": true
+        },
+        {
+          "iou": false,
+          "surface": true,
+          "chord": false,
+          "voxel_topology": true
+        }
+      ],
+      "passed": false
+    }
+  },
+  "controls": [
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E07",
+      "base_case": [
+        "bent_plate",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "bent_plate",
+        "cgal",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.057896136263735555
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E08",
+      "base_case": [
+        "bent_plate",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "bent_plate",
+        "cgal",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.06023371090687327
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E09",
+      "base_case": [
+        "bent_plate",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "bent_plate",
+        "cgal",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.06376112310516939
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E10",
+      "base_case": [
+        "bent_plate",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "bent_plate",
+        "cgal",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": null
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E11",
+      "base_case": [
+        "bent_plate",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "bent_plate",
+        "cgal",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.06023371090687327
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E12",
+      "base_case": [
+        "bent_plate",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "bent_plate",
+        "cgal",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.06023371090687327
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E13",
+      "base_case": [
+        "bent_plate",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "bent_plate",
+        "cgal",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.06376112310516939
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E07",
+      "base_case": [
+        "bent_plate",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "bent_plate",
+        "cgal",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.05720550849035245
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E08",
+      "base_case": [
+        "bent_plate",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "bent_plate",
+        "cgal",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.04995612170900146
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E09",
+      "base_case": [
+        "bent_plate",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "bent_plate",
+        "cgal",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.0650855766387366
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E10",
+      "base_case": [
+        "bent_plate",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "bent_plate",
+        "cgal",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": null
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E11",
+      "base_case": [
+        "bent_plate",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "bent_plate",
+        "cgal",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.04995612170900146
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E12",
+      "base_case": [
+        "bent_plate",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "bent_plate",
+        "cgal",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.04995612170900146
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E13",
+      "base_case": [
+        "bent_plate",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "bent_plate",
+        "cgal",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.0650855766387366
+    },
+    {
+      "status": "large-bump comparison",
+      "experiment": "E07",
+      "base_case": [
+        "bent_plate",
+        "mattopo",
+        "matched"
+      ],
+      "variant_case": [
+        "bent_plate",
+        "mattopo",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.988525390625,
+      "final_positive": 0.988525390625,
+      "final_reverse": 0.000244140625,
+      "retained_by_x_third": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "center_p95_diagonal": 0.07952614016650857
+    },
+    {
+      "status": "large-bump comparison",
+      "experiment": "E08",
+      "base_case": [
+        "bent_plate",
+        "mattopo",
+        "matched"
+      ],
+      "variant_case": [
+        "bent_plate",
+        "mattopo",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.988525390625,
+      "final_positive": 0.97314453125,
+      "final_reverse": 0.000244140625,
+      "retained_by_x_third": [
+        0.9932177844762623,
+        0.9852832965415746,
+        0.9735876742479824
+      ],
+      "center_p95_diagonal": 0.06751291380451153
+    },
+    {
+      "status": "large-bump comparison",
+      "experiment": "E09",
+      "base_case": [
+        "bent_plate",
+        "mattopo",
+        "matched"
+      ],
+      "variant_case": [
+        "bent_plate",
+        "mattopo",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.988525390625,
+      "final_positive": 0.98779296875,
+      "final_reverse": 0.000244140625,
+      "retained_by_x_third": [
+        0.9984928409947249,
+        0.9985283296541575,
+        1.0
+      ],
+      "center_p95_diagonal": 0.06817937805347275
+    },
+    {
+      "status": "large-bump comparison",
+      "experiment": "E10",
+      "base_case": [
+        "bent_plate",
+        "mattopo",
+        "matched"
+      ],
+      "variant_case": [
+        "bent_plate",
+        "mattopo",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.988525390625,
+      "final_positive": 0.849365234375,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        0.771665410700829,
+        0.833701250919794,
+        0.9633162142333089
+      ],
+      "center_p95_diagonal": 0.07700820136941268
+    },
+    {
+      "status": "large-bump comparison",
+      "experiment": "E11",
+      "base_case": [
+        "bent_plate",
+        "mattopo",
+        "matched"
+      ],
+      "variant_case": [
+        "bent_plate",
+        "mattopo",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.988525390625,
+      "final_positive": 0.98095703125,
+      "final_reverse": 0.000244140625,
+      "retained_by_x_third": [
+        0.9939713639788997,
+        0.9941133186166299,
+        0.987527512839325
+      ],
+      "center_p95_diagonal": 0.06843379423076118
+    },
+    {
+      "status": "large-bump comparison",
+      "experiment": "E12",
+      "base_case": [
+        "bent_plate",
+        "mattopo",
+        "matched"
+      ],
+      "variant_case": [
+        "bent_plate",
+        "mattopo",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.988525390625,
+      "final_positive": 0.987548828125,
+      "final_reverse": 0.000244140625,
+      "retained_by_x_third": [
+        0.9962321024868124,
+        1.0,
+        1.0
+      ],
+      "center_p95_diagonal": 0.07393448983907344
+    },
+    {
+      "status": "large-bump comparison",
+      "experiment": "E13",
+      "base_case": [
+        "bent_plate",
+        "mattopo",
+        "matched"
+      ],
+      "variant_case": [
+        "bent_plate",
+        "mattopo",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.988525390625,
+      "final_positive": 0.986572265625,
+      "final_reverse": 0.000244140625,
+      "retained_by_x_third": [
+        0.9954785229841748,
+        0.9977924944812362,
+        0.9985326485693323
+      ],
+      "center_p95_diagonal": 0.06466531680149207
+    },
+    {
+      "status": "fail",
+      "experiment": "E07",
+      "base_case": [
+        "bent_plate",
+        "mattopo",
+        "matched"
+      ],
+      "variant_case": [
+        "bent_plate",
+        "mattopo",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.95703125,
+      "final_positive": 0.95703125,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "center_p95_diagonal": 0.022168577632291832
+    },
+    {
+      "status": "fail",
+      "experiment": "E08",
+      "base_case": [
+        "bent_plate",
+        "mattopo",
+        "matched"
+      ],
+      "variant_case": [
+        "bent_plate",
+        "mattopo",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.95703125,
+      "final_positive": 0.92578125,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        0.9584690553745928,
+        0.9894894894894894,
+        0.950735294117647
+      ],
+      "center_p95_diagonal": 0.025617715793701198
+    },
+    {
+      "status": "fail",
+      "experiment": "E09",
+      "base_case": [
+        "bent_plate",
+        "mattopo",
+        "matched"
+      ],
+      "variant_case": [
+        "bent_plate",
+        "mattopo",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.95703125,
+      "final_positive": 0.954345703125,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        0.995114006514658,
+        0.9977477477477478,
+        0.9963235294117647
+      ],
+      "center_p95_diagonal": 0.024010467432045567
+    },
+    {
+      "status": "fail",
+      "experiment": "E10",
+      "base_case": [
+        "bent_plate",
+        "mattopo",
+        "matched"
+      ],
+      "variant_case": [
+        "bent_plate",
+        "mattopo",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.95703125,
+      "final_positive": 0.5498046875,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        0.3713355048859935,
+        0.5405405405405406,
+        0.7676470588235295
+      ],
+      "center_p95_diagonal": 0.008882486198010546
+    },
+    {
+      "status": "fail",
+      "experiment": "E11",
+      "base_case": [
+        "bent_plate",
+        "mattopo",
+        "matched"
+      ],
+      "variant_case": [
+        "bent_plate",
+        "mattopo",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.95703125,
+      "final_positive": 0.940185546875,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        0.9682410423452769,
+        0.9924924924924925,
+        0.9808823529411764
+      ],
+      "center_p95_diagonal": 0.02657857252944484
+    },
+    {
+      "status": "fail",
+      "experiment": "E12",
+      "base_case": [
+        "bent_plate",
+        "mattopo",
+        "matched"
+      ],
+      "variant_case": [
+        "bent_plate",
+        "mattopo",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.95703125,
+      "final_positive": 0.956298828125,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        0.999185667752443,
+        1.0,
+        0.9977941176470588
+      ],
+      "center_p95_diagonal": 0.023192791868607357
+    },
+    {
+      "status": "fail",
+      "experiment": "E13",
+      "base_case": [
+        "bent_plate",
+        "mattopo",
+        "matched"
+      ],
+      "variant_case": [
+        "bent_plate",
+        "mattopo",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.95703125,
+      "final_positive": 0.945556640625,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        0.9763843648208469,
+        0.9984984984984985,
+        0.9838235294117647
+      ],
+      "center_p95_diagonal": 0.025609966732076286
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E07",
+      "base_case": [
+        "branch",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "branch",
+        "cgal",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.004058566656140527
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E08",
+      "base_case": [
+        "branch",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "branch",
+        "cgal",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.004159639193803641
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E09",
+      "base_case": [
+        "branch",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "branch",
+        "cgal",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.010185055223993884
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E10",
+      "base_case": [
+        "branch",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "branch",
+        "cgal",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.000244140625,
+      "final_reverse": 0.1201171875,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.006627353797076143
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E11",
+      "base_case": [
+        "branch",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "branch",
+        "cgal",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.01816470833581224
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E12",
+      "base_case": [
+        "branch",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "branch",
+        "cgal",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.0072231001685782595
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E13",
+      "base_case": [
+        "branch",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "branch",
+        "cgal",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.010637509404653458
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E07",
+      "base_case": [
+        "branch",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "branch",
+        "cgal",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.0034322129393361206
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E08",
+      "base_case": [
+        "branch",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "branch",
+        "cgal",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.004360203230954331
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E09",
+      "base_case": [
+        "branch",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "branch",
+        "cgal",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.008330344373958938
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E10",
+      "base_case": [
+        "branch",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "branch",
+        "cgal",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.0
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E11",
+      "base_case": [
+        "branch",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "branch",
+        "cgal",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.010375838445098368
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E12",
+      "base_case": [
+        "branch",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "branch",
+        "cgal",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.007895634041063453
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E13",
+      "base_case": [
+        "branch",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "branch",
+        "cgal",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.009676786669940573
+    },
+    {
+      "status": "large-bump comparison",
+      "experiment": "E07",
+      "base_case": [
+        "branch",
+        "mattopo",
+        "matched"
+      ],
+      "variant_case": [
+        "branch",
+        "mattopo",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.84814453125,
+      "final_positive": 0.84814453125,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "center_p95_diagonal": 0.021249255018517745
+    },
+    {
+      "status": "large-bump comparison",
+      "experiment": "E08",
+      "base_case": [
+        "branch",
+        "mattopo",
+        "matched"
+      ],
+      "variant_case": [
+        "branch",
+        "mattopo",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.84814453125,
+      "final_positive": 0.589111328125,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        0.7619047619047619,
+        0.6198686371100164,
+        0.7096219931271478
+      ],
+      "center_p95_diagonal": 0.011182188057325189
+    },
+    {
+      "status": "large-bump comparison",
+      "experiment": "E09",
+      "base_case": [
+        "branch",
+        "mattopo",
+        "matched"
+      ],
+      "variant_case": [
+        "branch",
+        "mattopo",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.84814453125,
+      "final_positive": 0.8447265625,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        0.9926739926739927,
+        0.9983579638752053,
+        0.9905498281786942
+      ],
+      "center_p95_diagonal": 0.01766149861845415
+    },
+    {
+      "status": "large-bump comparison",
+      "experiment": "E10",
+      "base_case": [
+        "branch",
+        "mattopo",
+        "matched"
+      ],
+      "variant_case": [
+        "branch",
+        "mattopo",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.84814453125,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "center_p95_diagonal": 0.006631426563370847
+    },
+    {
+      "status": "large-bump comparison",
+      "experiment": "E11",
+      "base_case": [
+        "branch",
+        "mattopo",
+        "matched"
+      ],
+      "variant_case": [
+        "branch",
+        "mattopo",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.84814453125,
+      "final_positive": 0.70361328125,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        0.8736263736263736,
+        0.8087027914614121,
+        0.8101374570446735
+      ],
+      "center_p95_diagonal": 0.013658066395656119
+    },
+    {
+      "status": "large-bump comparison",
+      "experiment": "E12",
+      "base_case": [
+        "branch",
+        "mattopo",
+        "matched"
+      ],
+      "variant_case": [
+        "branch",
+        "mattopo",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.84814453125,
+      "final_positive": 0.89013671875,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        0.9386446886446886,
+        0.9466338259441708,
+        0.9192439862542955
+      ],
+      "center_p95_diagonal": 0.024444772066204618
+    },
+    {
+      "status": "large-bump comparison",
+      "experiment": "E13",
+      "base_case": [
+        "branch",
+        "mattopo",
+        "matched"
+      ],
+      "variant_case": [
+        "branch",
+        "mattopo",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.84814453125,
+      "final_positive": 0.80908203125,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        0.9358974358974359,
+        0.9712643678160919,
+        0.9493127147766323
+      ],
+      "center_p95_diagonal": 0.013044202241012647
+    },
+    {
+      "status": "fail",
+      "experiment": "E07",
+      "base_case": [
+        "branch",
+        "mattopo",
+        "matched"
+      ],
+      "variant_case": [
+        "branch",
+        "mattopo",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.58251953125,
+      "final_positive": 0.58251953125,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "center_p95_diagonal": 0.019762639102718246
+    },
+    {
+      "status": "pass",
+      "experiment": "E08",
+      "base_case": [
+        "branch",
+        "mattopo",
+        "matched"
+      ],
+      "variant_case": [
+        "branch",
+        "mattopo",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.58251953125,
+      "final_positive": 0.139404296875,
+      "final_reverse": 0.009521484375,
+      "retained_by_x_third": [
+        0.2731034482758621,
+        0.21961620469083157,
+        0.23098201936376211
+      ],
+      "center_p95_diagonal": 0.011190448306847959
+    },
+    {
+      "status": "fail",
+      "experiment": "E09",
+      "base_case": [
+        "branch",
+        "mattopo",
+        "matched"
+      ],
+      "variant_case": [
+        "branch",
+        "mattopo",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.58251953125,
+      "final_positive": 0.559814453125,
+      "final_reverse": 0.001708984375,
+      "retained_by_x_third": [
+        0.9724137931034482,
+        0.9221748400852878,
+        1.0
+      ],
+      "center_p95_diagonal": 0.017569692360148475
+    },
+    {
+      "status": "pass",
+      "experiment": "E10",
+      "base_case": [
+        "branch",
+        "mattopo",
+        "matched"
+      ],
+      "variant_case": [
+        "branch",
+        "mattopo",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.58251953125,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "center_p95_diagonal": 0.00694444444444442
+    },
+    {
+      "status": "pass",
+      "experiment": "E11",
+      "base_case": [
+        "branch",
+        "mattopo",
+        "matched"
+      ],
+      "variant_case": [
+        "branch",
+        "mattopo",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.58251953125,
+      "final_positive": 0.1748046875,
+      "final_reverse": 0.009521484375,
+      "retained_by_x_third": [
+        0.4689655172413793,
+        0.21961620469083157,
+        0.2351313969571231
+      ],
+      "center_p95_diagonal": 0.013543879431163773
+    },
+    {
+      "status": "fail",
+      "experiment": "E12",
+      "base_case": [
+        "branch",
+        "mattopo",
+        "matched"
+      ],
+      "variant_case": [
+        "branch",
+        "mattopo",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.58251953125,
+      "final_positive": 0.81201171875,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        0.9462068965517242,
+        0.8592750533049041,
+        0.37621023513139695
+      ],
+      "center_p95_diagonal": 0.02463647644441492
+    },
+    {
+      "status": "fail",
+      "experiment": "E13",
+      "base_case": [
+        "branch",
+        "mattopo",
+        "matched"
+      ],
+      "variant_case": [
+        "branch",
+        "mattopo",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.58251953125,
+      "final_positive": 0.489501953125,
+      "final_reverse": 0.004150390625,
+      "retained_by_x_third": [
+        0.6841379310344827,
+        0.8635394456289979,
+        0.966804979253112
+      ],
+      "center_p95_diagonal": 0.012878512389324408
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E07",
+      "base_case": [
+        "curved_tube",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "curved_tube",
+        "cgal",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.134033203125,
+      "final_positive": 0.13330078125,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        1.0,
+        0.989010989010989,
+        1.0
+      ],
+      "center_p95_diagonal": 0.014503062570832207
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E08",
+      "base_case": [
+        "curved_tube",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "curved_tube",
+        "cgal",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.134033203125,
+      "final_positive": 0.145263671875,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "center_p95_diagonal": 0.11321817184286352
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E09",
+      "base_case": [
+        "curved_tube",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "curved_tube",
+        "cgal",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.134033203125,
+      "final_positive": 0.14599609375,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        1.0,
+        1.0,
+        0.9946236559139785
+      ],
+      "center_p95_diagonal": 0.028141311947277956
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E10",
+      "base_case": [
+        "curved_tube",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "curved_tube",
+        "cgal",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.134033203125,
+      "final_positive": 0.29443359375,
+      "final_reverse": 0.009033203125,
+      "retained_by_x_third": [
+        0.23333333333333334,
+        0.42857142857142855,
+        0.21505376344086022
+      ],
+      "center_p95_diagonal": 0.006894557932104217
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E11",
+      "base_case": [
+        "curved_tube",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "curved_tube",
+        "cgal",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.134033203125,
+      "final_positive": 0.130615234375,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        0.9333333333333333,
+        0.8608058608058609,
+        0.9623655913978495
+      ],
+      "center_p95_diagonal": 0.06808177040603308
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E12",
+      "base_case": [
+        "curved_tube",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "curved_tube",
+        "cgal",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.134033203125,
+      "final_positive": 0.1318359375,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        0.9111111111111111,
+        0.8608058608058609,
+        0.9623655913978495
+      ],
+      "center_p95_diagonal": 0.028141311947277956
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E13",
+      "base_case": [
+        "curved_tube",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "curved_tube",
+        "cgal",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.134033203125,
+      "final_positive": 0.14208984375,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        0.9888888888888889,
+        1.0,
+        1.0
+      ],
+      "center_p95_diagonal": 0.044318433013713326
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E07",
+      "base_case": [
+        "curved_tube",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "curved_tube",
+        "cgal",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.106689453125,
+      "final_positive": 0.106689453125,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "center_p95_diagonal": 0.014838059406528383
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E08",
+      "base_case": [
+        "curved_tube",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "curved_tube",
+        "cgal",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.106689453125,
+      "final_positive": 0.09716796875,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        0.390625,
+        1.0,
+        0.9880239520958084
+      ],
+      "center_p95_diagonal": 0.10231608701065753
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E09",
+      "base_case": [
+        "curved_tube",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "curved_tube",
+        "cgal",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.106689453125,
+      "final_positive": 0.09716796875,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        0.953125,
+        0.8252427184466019,
+        0.9880239520958084
+      ],
+      "center_p95_diagonal": 0.02800336244626366
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E10",
+      "base_case": [
+        "curved_tube",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "curved_tube",
+        "cgal",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.106689453125,
+      "final_positive": 0.172119140625,
+      "final_reverse": 0.027099609375,
+      "retained_by_x_third": [
+        0.046875,
+        0.03398058252427184,
+        0.011976047904191617
+      ],
+      "center_p95_diagonal": 0.006680721552035528
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E11",
+      "base_case": [
+        "curved_tube",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "curved_tube",
+        "cgal",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.106689453125,
+      "final_positive": 0.1142578125,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        0.828125,
+        0.9368932038834952,
+        0.9520958083832335
+      ],
+      "center_p95_diagonal": 0.08620989078812989
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E12",
+      "base_case": [
+        "curved_tube",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "curved_tube",
+        "cgal",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.106689453125,
+      "final_positive": 0.09765625,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        0.953125,
+        0.8252427184466019,
+        1.0
+      ],
+      "center_p95_diagonal": 0.029421880891487395
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E13",
+      "base_case": [
+        "curved_tube",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "curved_tube",
+        "cgal",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.106689453125,
+      "final_positive": 0.1123046875,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        0.984375,
+        1.0,
+        1.0
+      ],
+      "center_p95_diagonal": 0.030236483422662868
+    },
+    {
+      "status": "large-bump comparison",
+      "experiment": "E07",
+      "base_case": [
+        "curved_tube",
+        "mattopo",
+        "matched"
+      ],
+      "variant_case": [
+        "curved_tube",
+        "mattopo",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.98876953125,
+      "final_positive": 0.98876953125,
+      "final_reverse": 0.000244140625,
+      "retained_by_x_third": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "center_p95_diagonal": 0.009935836262299741
+    },
+    {
+      "status": "large-bump comparison",
+      "experiment": "E08",
+      "base_case": [
+        "curved_tube",
+        "mattopo",
+        "matched"
+      ],
+      "variant_case": [
+        "curved_tube",
+        "mattopo",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.98876953125,
+      "final_positive": 0.984619140625,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        0.9925760950259837,
+        0.985239852398524,
+        0.9992581602373887
+      ],
+      "center_p95_diagonal": 0.011764764131506626
+    },
+    {
+      "status": "large-bump comparison",
+      "experiment": "E09",
+      "base_case": [
+        "curved_tube",
+        "mattopo",
+        "matched"
+      ],
+      "variant_case": [
+        "curved_tube",
+        "mattopo",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.98876953125,
+      "final_positive": 0.987060546875,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        0.9970304380103935,
+        0.9904059040590406,
+        0.9992581602373887
+      ],
+      "center_p95_diagonal": 0.010900966252546074
+    },
+    {
+      "status": "large-bump comparison",
+      "experiment": "E10",
+      "base_case": [
+        "curved_tube",
+        "mattopo",
+        "matched"
+      ],
+      "variant_case": [
+        "curved_tube",
+        "mattopo",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.98876953125,
+      "final_positive": 0.632568359375,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        0.5805493689680772,
+        0.7483394833948339,
+        0.5727002967359051
+      ],
+      "center_p95_diagonal": 0.01870491686506291
+    },
+    {
+      "status": "large-bump comparison",
+      "experiment": "E11",
+      "base_case": [
+        "curved_tube",
+        "mattopo",
+        "matched"
+      ],
+      "variant_case": [
+        "curved_tube",
+        "mattopo",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.98876953125,
+      "final_positive": 0.975341796875,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        0.985894580549369,
+        0.9704797047970479,
+        0.9933234421364985
+      ],
+      "center_p95_diagonal": 0.011437512379069389
+    },
+    {
+      "status": "large-bump comparison",
+      "experiment": "E12",
+      "base_case": [
+        "curved_tube",
+        "mattopo",
+        "matched"
+      ],
+      "variant_case": [
+        "curved_tube",
+        "mattopo",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.98876953125,
+      "final_positive": 0.984375,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        0.9925760950259837,
+        0.996309963099631,
+        0.9940652818991098
+      ],
+      "center_p95_diagonal": 0.014330348958185584
+    },
+    {
+      "status": "large-bump comparison",
+      "experiment": "E13",
+      "base_case": [
+        "curved_tube",
+        "mattopo",
+        "matched"
+      ],
+      "variant_case": [
+        "curved_tube",
+        "mattopo",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.98876953125,
+      "final_positive": 0.981201171875,
+      "final_reverse": 0.000244140625,
+      "retained_by_x_third": [
+        0.991833704528582,
+        0.9808118081180812,
+        0.9962908011869436
+      ],
+      "center_p95_diagonal": 0.011581532095183098
+    },
+    {
+      "status": "fail",
+      "experiment": "E07",
+      "base_case": [
+        "curved_tube",
+        "mattopo",
+        "matched"
+      ],
+      "variant_case": [
+        "curved_tube",
+        "mattopo",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.9541015625,
+      "final_positive": 0.9541015625,
+      "final_reverse": 0.000244140625,
+      "retained_by_x_third": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "center_p95_diagonal": 0.0048636881235288336
+    },
+    {
+      "status": "fail",
+      "experiment": "E08",
+      "base_case": [
+        "curved_tube",
+        "mattopo",
+        "matched"
+      ],
+      "variant_case": [
+        "curved_tube",
+        "mattopo",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.9541015625,
+      "final_positive": 0.945556640625,
+      "final_reverse": 0.000244140625,
+      "retained_by_x_third": [
+        0.9822804314329738,
+        0.9917787742899851,
+        0.964622641509434
+      ],
+      "center_p95_diagonal": 0.00638562451865354
+    },
+    {
+      "status": "fail",
+      "experiment": "E09",
+      "base_case": [
+        "curved_tube",
+        "mattopo",
+        "matched"
+      ],
+      "variant_case": [
+        "curved_tube",
+        "mattopo",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.9541015625,
+      "final_positive": 0.951416015625,
+      "final_reverse": 0.000732421875,
+      "retained_by_x_third": [
+        0.985362095531587,
+        0.9940209267563528,
+        0.9795597484276729
+      ],
+      "center_p95_diagonal": 0.007049218594461049
+    },
+    {
+      "status": "pass",
+      "experiment": "E10",
+      "base_case": [
+        "curved_tube",
+        "mattopo",
+        "matched"
+      ],
+      "variant_case": [
+        "curved_tube",
+        "mattopo",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.9541015625,
+      "final_positive": 0.1787109375,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        0.137904468412943,
+        0.28699551569506726,
+        0.11320754716981132
+      ],
+      "center_p95_diagonal": 0.006309576359792107
+    },
+    {
+      "status": "fail",
+      "experiment": "E11",
+      "base_case": [
+        "curved_tube",
+        "mattopo",
+        "matched"
+      ],
+      "variant_case": [
+        "curved_tube",
+        "mattopo",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.9541015625,
+      "final_positive": 0.92138671875,
+      "final_reverse": 0.00048828125,
+      "retained_by_x_third": [
+        0.9229583975346687,
+        0.9790732436472347,
+        0.9599056603773585
+      ],
+      "center_p95_diagonal": 0.009257127798517683
+    },
+    {
+      "status": "fail",
+      "experiment": "E12",
+      "base_case": [
+        "curved_tube",
+        "mattopo",
+        "matched"
+      ],
+      "variant_case": [
+        "curved_tube",
+        "mattopo",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.9541015625,
+      "final_positive": 0.9296875,
+      "final_reverse": 0.000732421875,
+      "retained_by_x_third": [
+        0.9637904468412943,
+        0.9715994020926756,
+        0.960691823899371
+      ],
+      "center_p95_diagonal": 0.007553192347149383
+    },
+    {
+      "status": "fail",
+      "experiment": "E13",
+      "base_case": [
+        "curved_tube",
+        "mattopo",
+        "matched"
+      ],
+      "variant_case": [
+        "curved_tube",
+        "mattopo",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.9541015625,
+      "final_positive": 0.93896484375,
+      "final_reverse": 0.00048828125,
+      "retained_by_x_third": [
+        0.9599383667180277,
+        0.9902840059790733,
+        0.9716981132075472
+      ],
+      "center_p95_diagonal": 0.007755640329049385
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E07",
+      "base_case": [
+        "femur",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "femur",
+        "cgal",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.007190625221833106
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E08",
+      "base_case": [
+        "femur",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "femur",
+        "cgal",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.02450138778274559
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E09",
+      "base_case": [
+        "femur",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "femur",
+        "cgal",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.01583830690184507
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E10",
+      "base_case": [
+        "femur",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "femur",
+        "cgal",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.00982092751647982
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E11",
+      "base_case": [
+        "femur",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "femur",
+        "cgal",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.01510193616449551
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E12",
+      "base_case": [
+        "femur",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "femur",
+        "cgal",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.009385717920781326
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E13",
+      "base_case": [
+        "femur",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "femur",
+        "cgal",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.02337486952185613
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E07",
+      "base_case": [
+        "femur",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "femur",
+        "cgal",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.005121344218634179
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E08",
+      "base_case": [
+        "femur",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "femur",
+        "cgal",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.004818843862892652
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E09",
+      "base_case": [
+        "femur",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "femur",
+        "cgal",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.010980381011682602
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E10",
+      "base_case": [
+        "femur",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "femur",
+        "cgal",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.0069444444444444475
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E11",
+      "base_case": [
+        "femur",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "femur",
+        "cgal",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.011819602113778336
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E12",
+      "base_case": [
+        "femur",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "femur",
+        "cgal",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.008979162547911876
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E13",
+      "base_case": [
+        "femur",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "femur",
+        "cgal",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.015786619085377002
+    },
+    {
+      "status": "large-bump comparison",
+      "experiment": "E07",
+      "base_case": [
+        "femur",
+        "mattopo",
+        "baseline"
+      ],
+      "variant_case": [
+        "femur",
+        "mattopo",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.95263671875,
+      "final_positive": 0.95263671875,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "center_p95_diagonal": 0.004905541649305588
+    },
+    {
+      "status": "large-bump comparison",
+      "experiment": "E08",
+      "base_case": [
+        "femur",
+        "mattopo",
+        "baseline"
+      ],
+      "variant_case": [
+        "femur",
+        "mattopo",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.95263671875,
+      "final_positive": 0.926513671875,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        0.903177004538578,
+        0.9826771653543307,
+        0.982442748091603
+      ],
+      "center_p95_diagonal": 0.007683804959882998
+    },
+    {
+      "status": "large-bump comparison",
+      "experiment": "E09",
+      "base_case": [
+        "femur",
+        "mattopo",
+        "baseline"
+      ],
+      "variant_case": [
+        "femur",
+        "mattopo",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.95263671875,
+      "final_positive": 0.939208984375,
+      "final_reverse": 0.000244140625,
+      "retained_by_x_third": [
+        0.9757942511346445,
+        0.9944881889763779,
+        0.9625954198473282
+      ],
+      "center_p95_diagonal": 0.00836514580217729
+    },
+    {
+      "status": "large-bump comparison",
+      "experiment": "E10",
+      "base_case": [
+        "femur",
+        "mattopo",
+        "baseline"
+      ],
+      "variant_case": [
+        "femur",
+        "mattopo",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.95263671875,
+      "final_positive": 0.346435546875,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        0.13767019667170954,
+        0.3220472440944882,
+        0.5580152671755725
+      ],
+      "center_p95_diagonal": 0.00694444444444442
+    },
+    {
+      "status": "large-bump comparison",
+      "experiment": "E11",
+      "base_case": [
+        "femur",
+        "mattopo",
+        "baseline"
+      ],
+      "variant_case": [
+        "femur",
+        "mattopo",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.95263671875,
+      "final_positive": 0.884033203125,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        0.9629349470499243,
+        0.8732283464566929,
+        0.9114503816793893
+      ],
+      "center_p95_diagonal": 0.0071518847253071996
+    },
+    {
+      "status": "large-bump comparison",
+      "experiment": "E12",
+      "base_case": [
+        "femur",
+        "mattopo",
+        "baseline"
+      ],
+      "variant_case": [
+        "femur",
+        "mattopo",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.95263671875,
+      "final_positive": 0.891845703125,
+      "final_reverse": 0.00048828125,
+      "retained_by_x_third": [
+        0.9152798789712556,
+        0.9236220472440945,
+        0.9320610687022901
+      ],
+      "center_p95_diagonal": 0.007665056326947662
+    },
+    {
+      "status": "large-bump comparison",
+      "experiment": "E13",
+      "base_case": [
+        "femur",
+        "mattopo",
+        "baseline"
+      ],
+      "variant_case": [
+        "femur",
+        "mattopo",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.95263671875,
+      "final_positive": 0.872314453125,
+      "final_reverse": 0.00048828125,
+      "retained_by_x_third": [
+        0.8222390317700454,
+        0.9669291338582677,
+        0.9358778625954198
+      ],
+      "center_p95_diagonal": 0.007811480143754731
+    },
+    {
+      "status": "fail",
+      "experiment": "E07",
+      "base_case": [
+        "femur",
+        "mattopo",
+        "baseline"
+      ],
+      "variant_case": [
+        "femur",
+        "mattopo",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.865966796875,
+      "final_positive": 0.865966796875,
+      "final_reverse": 0.00048828125,
+      "retained_by_x_third": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "center_p95_diagonal": 0.003751861499499201
+    },
+    {
+      "status": "fail",
+      "experiment": "E08",
+      "base_case": [
+        "femur",
+        "mattopo",
+        "baseline"
+      ],
+      "variant_case": [
+        "femur",
+        "mattopo",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.865966796875,
+      "final_positive": 0.305419921875,
+      "final_reverse": 0.00439453125,
+      "retained_by_x_third": [
+        0.6307692307692307,
+        0.30077120822622105,
+        0.03668122270742358
+      ],
+      "center_p95_diagonal": 0.00714404643851804
+    },
+    {
+      "status": "fail",
+      "experiment": "E09",
+      "base_case": [
+        "femur",
+        "mattopo",
+        "baseline"
+      ],
+      "variant_case": [
+        "femur",
+        "mattopo",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.865966796875,
+      "final_positive": 0.53076171875,
+      "final_reverse": 0.003173828125,
+      "retained_by_x_third": [
+        0.8753036437246964,
+        0.6846615252784919,
+        0.1868995633187773
+      ],
+      "center_p95_diagonal": 0.00833870395020856
+    },
+    {
+      "status": "pass",
+      "experiment": "E10",
+      "base_case": [
+        "femur",
+        "mattopo",
+        "baseline"
+      ],
+      "variant_case": [
+        "femur",
+        "mattopo",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.865966796875,
+      "final_positive": 0.057373046875,
+      "final_reverse": 0.0029296875,
+      "retained_by_x_third": [
+        0.0008097165991902834,
+        0.000856898029134533,
+        0.1799126637554585
+      ],
+      "center_p95_diagonal": 0.0
+    },
+    {
+      "status": "fail",
+      "experiment": "E11",
+      "base_case": [
+        "femur",
+        "mattopo",
+        "baseline"
+      ],
+      "variant_case": [
+        "femur",
+        "mattopo",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.865966796875,
+      "final_positive": 0.7265625,
+      "final_reverse": 0.00146484375,
+      "retained_by_x_third": [
+        0.8631578947368421,
+        0.6949443016281063,
+        0.8707423580786027
+      ],
+      "center_p95_diagonal": 0.006723314711462508
+    },
+    {
+      "status": "fail",
+      "experiment": "E12",
+      "base_case": [
+        "femur",
+        "mattopo",
+        "baseline"
+      ],
+      "variant_case": [
+        "femur",
+        "mattopo",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.865966796875,
+      "final_positive": 0.418212890625,
+      "final_reverse": 0.009033203125,
+      "retained_by_x_third": [
+        0.6307692307692307,
+        0.3607540702656384,
+        0.37292576419213974
+      ],
+      "center_p95_diagonal": 0.007533946006959214
+    },
+    {
+      "status": "fail",
+      "experiment": "E13",
+      "base_case": [
+        "femur",
+        "mattopo",
+        "baseline"
+      ],
+      "variant_case": [
+        "femur",
+        "mattopo",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.865966796875,
+      "final_positive": 0.580322265625,
+      "final_reverse": 0.015625,
+      "retained_by_x_third": [
+        0.8923076923076924,
+        0.5844044558697515,
+        0.48034934497816595
+      ],
+      "center_p95_diagonal": 0.006985063030836247
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E07",
+      "base_case": [
+        "pelvis",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "pelvis",
+        "cgal",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.006574352377098813
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E08",
+      "base_case": [
+        "pelvis",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "pelvis",
+        "cgal",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.00672612263859641
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E09",
+      "base_case": [
+        "pelvis",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "pelvis",
+        "cgal",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.008343701755254071
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E10",
+      "base_case": [
+        "pelvis",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "pelvis",
+        "cgal",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.006944444444444446
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E11",
+      "base_case": [
+        "pelvis",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "pelvis",
+        "cgal",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.010998565548792675
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E12",
+      "base_case": [
+        "pelvis",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "pelvis",
+        "cgal",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.009982472063808754
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E13",
+      "base_case": [
+        "pelvis",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "pelvis",
+        "cgal",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.008989941561328913
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E07",
+      "base_case": [
+        "pelvis",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "pelvis",
+        "cgal",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.008285132665744873
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E08",
+      "base_case": [
+        "pelvis",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "pelvis",
+        "cgal",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.007920259343105408
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E09",
+      "base_case": [
+        "pelvis",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "pelvis",
+        "cgal",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.02655645789445103
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E10",
+      "base_case": [
+        "pelvis",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "pelvis",
+        "cgal",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.006944444444444446
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E11",
+      "base_case": [
+        "pelvis",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "pelvis",
+        "cgal",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.019344264046808796
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E12",
+      "base_case": [
+        "pelvis",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "pelvis",
+        "cgal",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.013151342724040567
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E13",
+      "base_case": [
+        "pelvis",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "pelvis",
+        "cgal",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.013604700914275538
+    },
+    {
+      "status": "large-bump comparison",
+      "experiment": "E07",
+      "base_case": [
+        "pelvis",
+        "mattopo",
+        "matched"
+      ],
+      "variant_case": [
+        "pelvis",
+        "mattopo",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.828857421875,
+      "final_positive": 0.828857421875,
+      "final_reverse": 0.00048828125,
+      "retained_by_x_third": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "center_p95_diagonal": 0.0042680413898883674
+    },
+    {
+      "status": "large-bump comparison",
+      "experiment": "E08",
+      "base_case": [
+        "pelvis",
+        "mattopo",
+        "matched"
+      ],
+      "variant_case": [
+        "pelvis",
+        "mattopo",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.828857421875,
+      "final_positive": 0.71142578125,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        0.6414048059149723,
+        0.9483333333333334,
+        0.9263252470799641
+      ],
+      "center_p95_diagonal": 0.007646000264564065
+    },
+    {
+      "status": "large-bump comparison",
+      "experiment": "E09",
+      "base_case": [
+        "pelvis",
+        "mattopo",
+        "matched"
+      ],
+      "variant_case": [
+        "pelvis",
+        "mattopo",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.828857421875,
+      "final_positive": 0.795166015625,
+      "final_reverse": 0.000732421875,
+      "retained_by_x_third": [
+        0.9953789279112755,
+        0.9583333333333334,
+        0.9236298292902066
+      ],
+      "center_p95_diagonal": 0.011040836136138408
+    },
+    {
+      "status": "large-bump comparison",
+      "experiment": "E10",
+      "base_case": [
+        "pelvis",
+        "mattopo",
+        "matched"
+      ],
+      "variant_case": [
+        "pelvis",
+        "mattopo",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.828857421875,
+      "final_positive": 0.131591796875,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        0.12107208872458411,
+        0.2575,
+        0.05929919137466307
+      ],
+      "center_p95_diagonal": 0.0
+    },
+    {
+      "status": "large-bump comparison",
+      "experiment": "E11",
+      "base_case": [
+        "pelvis",
+        "mattopo",
+        "matched"
+      ],
+      "variant_case": [
+        "pelvis",
+        "mattopo",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.828857421875,
+      "final_positive": 0.77197265625,
+      "final_reverse": 0.01123046875,
+      "retained_by_x_third": [
+        0.94362292051756,
+        0.9741666666666666,
+        0.8059299191374663
+      ],
+      "center_p95_diagonal": 0.007988896046574007
+    },
+    {
+      "status": "large-bump comparison",
+      "experiment": "E12",
+      "base_case": [
+        "pelvis",
+        "mattopo",
+        "matched"
+      ],
+      "variant_case": [
+        "pelvis",
+        "mattopo",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.828857421875,
+      "final_positive": 0.823486328125,
+      "final_reverse": 0.001220703125,
+      "retained_by_x_third": [
+        0.9935304990757856,
+        0.985,
+        0.9982030548068284
+      ],
+      "center_p95_diagonal": 0.009543570495029002
+    },
+    {
+      "status": "large-bump comparison",
+      "experiment": "E13",
+      "base_case": [
+        "pelvis",
+        "mattopo",
+        "matched"
+      ],
+      "variant_case": [
+        "pelvis",
+        "mattopo",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.828857421875,
+      "final_positive": 0.77880859375,
+      "final_reverse": 0.00390625,
+      "retained_by_x_third": [
+        0.9574861367837338,
+        0.9633333333333334,
+        0.889487870619946
+      ],
+      "center_p95_diagonal": 0.008945530111632048
+    },
+    {
+      "status": "fail",
+      "experiment": "E07",
+      "base_case": [
+        "pelvis",
+        "mattopo",
+        "matched"
+      ],
+      "variant_case": [
+        "pelvis",
+        "mattopo",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.55419921875,
+      "final_positive": 0.55419921875,
+      "final_reverse": 0.0029296875,
+      "retained_by_x_third": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "center_p95_diagonal": 0.002838925502614146
+    },
+    {
+      "status": "fail",
+      "experiment": "E08",
+      "base_case": [
+        "pelvis",
+        "mattopo",
+        "matched"
+      ],
+      "variant_case": [
+        "pelvis",
+        "mattopo",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.55419921875,
+      "final_positive": 0.469482421875,
+      "final_reverse": 0.008544921875,
+      "retained_by_x_third": [
+        0.4025423728813559,
+        0.9543080939947781,
+        0.9176356589147286
+      ],
+      "center_p95_diagonal": 0.006262937342670532
+    },
+    {
+      "status": "fail",
+      "experiment": "E09",
+      "base_case": [
+        "pelvis",
+        "mattopo",
+        "matched"
+      ],
+      "variant_case": [
+        "pelvis",
+        "mattopo",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.55419921875,
+      "final_positive": 0.5517578125,
+      "final_reverse": 0.00146484375,
+      "retained_by_x_third": [
+        1.0,
+        0.9869451697127938,
+        1.0
+      ],
+      "center_p95_diagonal": 0.009384885015699966
+    },
+    {
+      "status": "pass",
+      "experiment": "E10",
+      "base_case": [
+        "pelvis",
+        "mattopo",
+        "matched"
+      ],
+      "variant_case": [
+        "pelvis",
+        "mattopo",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.55419921875,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "center_p95_diagonal": 0.0
+    },
+    {
+      "status": "fail",
+      "experiment": "E11",
+      "base_case": [
+        "pelvis",
+        "mattopo",
+        "matched"
+      ],
+      "variant_case": [
+        "pelvis",
+        "mattopo",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.55419921875,
+      "final_positive": 0.3564453125,
+      "final_reverse": 0.00244140625,
+      "retained_by_x_third": [
+        0.7203389830508474,
+        0.4360313315926893,
+        0.622093023255814
+      ],
+      "center_p95_diagonal": 0.006112803653633882
+    },
+    {
+      "status": "fail",
+      "experiment": "E12",
+      "base_case": [
+        "pelvis",
+        "mattopo",
+        "matched"
+      ],
+      "variant_case": [
+        "pelvis",
+        "mattopo",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.55419921875,
+      "final_positive": 0.55322265625,
+      "final_reverse": 0.003662109375,
+      "retained_by_x_third": [
+        1.0,
+        0.9869451697127938,
+        1.0
+      ],
+      "center_p95_diagonal": 0.008139989048793895
+    },
+    {
+      "status": "fail",
+      "experiment": "E13",
+      "base_case": [
+        "pelvis",
+        "mattopo",
+        "matched"
+      ],
+      "variant_case": [
+        "pelvis",
+        "mattopo",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.55419921875,
+      "final_positive": 0.5390625,
+      "final_reverse": 0.00146484375,
+      "retained_by_x_third": [
+        0.9576271186440678,
+        0.9869451697127938,
+        0.9593023255813954
+      ],
+      "center_p95_diagonal": 0.008101265481220745
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E07",
+      "base_case": [
+        "plate_control",
+        "cgal",
+        "smooth"
+      ],
+      "variant_case": [
+        "plate_control",
+        "cgal",
+        "ridge"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.194091796875,
+      "final_positive": 0.194091796875,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "center_p95_diagonal": 0.012767967835166757
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E08",
+      "base_case": [
+        "plate_control",
+        "cgal",
+        "smooth"
+      ],
+      "variant_case": [
+        "plate_control",
+        "cgal",
+        "ridge"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.194091796875,
+      "final_positive": 0.1455078125,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        0.2805755395683453,
+        0.9980392156862745,
+        0.3287671232876712
+      ],
+      "center_p95_diagonal": 0.05600587153595093
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E09",
+      "base_case": [
+        "plate_control",
+        "cgal",
+        "smooth"
+      ],
+      "variant_case": [
+        "plate_control",
+        "cgal",
+        "ridge"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.194091796875,
+      "final_positive": 0.194091796875,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "center_p95_diagonal": 0.021758103133089603
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E10",
+      "base_case": [
+        "plate_control",
+        "cgal",
+        "smooth"
+      ],
+      "variant_case": [
+        "plate_control",
+        "cgal",
+        "ridge"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.194091796875,
+      "final_positive": 0.392333984375,
+      "final_reverse": 0.00244140625,
+      "retained_by_x_third": [
+        0.60431654676259,
+        0.7627450980392156,
+        0.8424657534246576
+      ],
+      "center_p95_diagonal": 0.0286309537640842
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E11",
+      "base_case": [
+        "plate_control",
+        "cgal",
+        "smooth"
+      ],
+      "variant_case": [
+        "plate_control",
+        "cgal",
+        "ridge"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.194091796875,
+      "final_positive": 0.185791015625,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        1.0,
+        0.9980392156862745,
+        0.773972602739726
+      ],
+      "center_p95_diagonal": 0.019215261883789303
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E12",
+      "base_case": [
+        "plate_control",
+        "cgal",
+        "smooth"
+      ],
+      "variant_case": [
+        "plate_control",
+        "cgal",
+        "ridge"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.194091796875,
+      "final_positive": 0.19384765625,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        1.0,
+        0.9980392156862745,
+        1.0
+      ],
+      "center_p95_diagonal": 0.019339011374226917
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E13",
+      "base_case": [
+        "plate_control",
+        "cgal",
+        "smooth"
+      ],
+      "variant_case": [
+        "plate_control",
+        "cgal",
+        "ridge"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.194091796875,
+      "final_positive": 0.19384765625,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        1.0,
+        0.9980392156862745,
+        1.0
+      ],
+      "center_p95_diagonal": 0.021881020038253488
+    },
+    {
+      "status": "pass",
+      "experiment": "E07",
+      "base_case": [
+        "plate_control",
+        "mattopo",
+        "smooth"
+      ],
+      "variant_case": [
+        "plate_control",
+        "mattopo",
+        "ridge"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.994140625,
+      "final_positive": 0.994140625,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "center_p95_diagonal": 0.08684961617947147
+    },
+    {
+      "status": "pass",
+      "experiment": "E08",
+      "base_case": [
+        "plate_control",
+        "mattopo",
+        "smooth"
+      ],
+      "variant_case": [
+        "plate_control",
+        "mattopo",
+        "ridge"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.994140625,
+      "final_positive": 0.982666015625,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        0.9815225424981523,
+        0.9867938371239912,
+        0.9948377581120944
+      ],
+      "center_p95_diagonal": 0.02456853357456008
+    },
+    {
+      "status": "pass",
+      "experiment": "E09",
+      "base_case": [
+        "plate_control",
+        "mattopo",
+        "smooth"
+      ],
+      "variant_case": [
+        "plate_control",
+        "mattopo",
+        "ridge"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.994140625,
+      "final_positive": 0.987548828125,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        0.9896526237989652,
+        0.9948642699926632,
+        0.995575221238938
+      ],
+      "center_p95_diagonal": 0.022222725285314906
+    },
+    {
+      "status": "fail",
+      "experiment": "E10",
+      "base_case": [
+        "plate_control",
+        "mattopo",
+        "smooth"
+      ],
+      "variant_case": [
+        "plate_control",
+        "mattopo",
+        "ridge"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.994140625,
+      "final_positive": 0.818359375,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        0.7509238728750924,
+        0.9288334556126192,
+        0.7728613569321534
+      ],
+      "center_p95_diagonal": 0.028413955107323606
+    },
+    {
+      "status": "pass",
+      "experiment": "E11",
+      "base_case": [
+        "plate_control",
+        "mattopo",
+        "smooth"
+      ],
+      "variant_case": [
+        "plate_control",
+        "mattopo",
+        "ridge"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.994140625,
+      "final_positive": 0.971923828125,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        0.9549150036954915,
+        0.9904622157006603,
+        0.9874631268436578
+      ],
+      "center_p95_diagonal": 0.022154781508764484
+    },
+    {
+      "status": "pass",
+      "experiment": "E12",
+      "base_case": [
+        "plate_control",
+        "mattopo",
+        "smooth"
+      ],
+      "variant_case": [
+        "plate_control",
+        "mattopo",
+        "ridge"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.994140625,
+      "final_positive": 0.990966796875,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        0.9926090169992609,
+        0.9985326485693323,
+        0.9977876106194691
+      ],
+      "center_p95_diagonal": 0.05545408037283255
+    },
+    {
+      "status": "pass",
+      "experiment": "E13",
+      "base_case": [
+        "plate_control",
+        "mattopo",
+        "smooth"
+      ],
+      "variant_case": [
+        "plate_control",
+        "mattopo",
+        "ridge"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.994140625,
+      "final_positive": 0.9853515625,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        0.9866962305986696,
+        0.9933969185619956,
+        0.9933628318584071
+      ],
+      "center_p95_diagonal": 0.021562370911960404
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E07",
+      "base_case": [
+        "rib",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "rib",
+        "cgal",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.0039050071361552913
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E08",
+      "base_case": [
+        "rib",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "rib",
+        "cgal",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.008710413755990661
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E09",
+      "base_case": [
+        "rib",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "rib",
+        "cgal",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.01011923108502057
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E10",
+      "base_case": [
+        "rib",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "rib",
+        "cgal",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.015625,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.0
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E11",
+      "base_case": [
+        "rib",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "rib",
+        "cgal",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.008063203614808698
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E12",
+      "base_case": [
+        "rib",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "rib",
+        "cgal",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.0073139069507127405
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E13",
+      "base_case": [
+        "rib",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "rib",
+        "cgal",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.010064357889372653
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E07",
+      "base_case": [
+        "rib",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "rib",
+        "cgal",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.003965967711580035
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E08",
+      "base_case": [
+        "rib",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "rib",
+        "cgal",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.005388751064126486
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E09",
+      "base_case": [
+        "rib",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "rib",
+        "cgal",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.010835834576222442
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E10",
+      "base_case": [
+        "rib",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "rib",
+        "cgal",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0166015625,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.006944444444444418
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E11",
+      "base_case": [
+        "rib",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "rib",
+        "cgal",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.009122543814199554
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E12",
+      "base_case": [
+        "rib",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "rib",
+        "cgal",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.007995297653116955
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E13",
+      "base_case": [
+        "rib",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "rib",
+        "cgal",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.00915521936374543
+    },
+    {
+      "status": "large-bump comparison",
+      "experiment": "E07",
+      "base_case": [
+        "rib",
+        "mattopo",
+        "matched"
+      ],
+      "variant_case": [
+        "rib",
+        "mattopo",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.95947265625,
+      "final_positive": 0.95947265625,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "center_p95_diagonal": 0.003592796477436168
+    },
+    {
+      "status": "large-bump comparison",
+      "experiment": "E08",
+      "base_case": [
+        "rib",
+        "mattopo",
+        "matched"
+      ],
+      "variant_case": [
+        "rib",
+        "mattopo",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.95947265625,
+      "final_positive": 0.955078125,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        1.0,
+        0.9878326996197718,
+        0.9929467084639498
+      ],
+      "center_p95_diagonal": 0.0052961851602350484
+    },
+    {
+      "status": "large-bump comparison",
+      "experiment": "E09",
+      "base_case": [
+        "rib",
+        "mattopo",
+        "matched"
+      ],
+      "variant_case": [
+        "rib",
+        "mattopo",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.95947265625,
+      "final_positive": 0.953857421875,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        0.9977595220313666,
+        0.9840304182509506,
+        0.9937304075235109
+      ],
+      "center_p95_diagonal": 0.005714757664102267
+    },
+    {
+      "status": "large-bump comparison",
+      "experiment": "E10",
+      "base_case": [
+        "rib",
+        "mattopo",
+        "matched"
+      ],
+      "variant_case": [
+        "rib",
+        "mattopo",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.95947265625,
+      "final_positive": 0.335693359375,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        0.34652725914861837,
+        0.29125475285171104,
+        0.322884012539185
+      ],
+      "center_p95_diagonal": 1.1102230246251563e-16
+    },
+    {
+      "status": "large-bump comparison",
+      "experiment": "E11",
+      "base_case": [
+        "rib",
+        "mattopo",
+        "matched"
+      ],
+      "variant_case": [
+        "rib",
+        "mattopo",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.95947265625,
+      "final_positive": 0.953125,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        0.9865571321882002,
+        0.9855513307984791,
+        0.9937304075235109
+      ],
+      "center_p95_diagonal": 0.005478388945603249
+    },
+    {
+      "status": "large-bump comparison",
+      "experiment": "E12",
+      "base_case": [
+        "rib",
+        "mattopo",
+        "matched"
+      ],
+      "variant_case": [
+        "rib",
+        "mattopo",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.95947265625,
+      "final_positive": 0.945556640625,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        0.9955190440627334,
+        0.9749049429657795,
+        0.9764890282131662
+      ],
+      "center_p95_diagonal": 0.005122345900290613
+    },
+    {
+      "status": "large-bump comparison",
+      "experiment": "E13",
+      "base_case": [
+        "rib",
+        "mattopo",
+        "matched"
+      ],
+      "variant_case": [
+        "rib",
+        "mattopo",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.95947265625,
+      "final_positive": 0.95654296875,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        0.9992531740104555,
+        0.9901140684410646,
+        0.9929467084639498
+      ],
+      "center_p95_diagonal": 0.005851729889999751
+    },
+    {
+      "status": "fail",
+      "experiment": "E07",
+      "base_case": [
+        "rib",
+        "mattopo",
+        "matched"
+      ],
+      "variant_case": [
+        "rib",
+        "mattopo",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.886962890625,
+      "final_positive": 0.886962890625,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "center_p95_diagonal": 0.0026605811414697434
+    },
+    {
+      "status": "fail",
+      "experiment": "E08",
+      "base_case": [
+        "rib",
+        "mattopo",
+        "matched"
+      ],
+      "variant_case": [
+        "rib",
+        "mattopo",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.886962890625,
+      "final_positive": 0.86083984375,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        0.9581881533101045,
+        0.9472402597402597,
+        0.9744612928970471
+      ],
+      "center_p95_diagonal": 0.004527100790902329
+    },
+    {
+      "status": "fail",
+      "experiment": "E09",
+      "base_case": [
+        "rib",
+        "mattopo",
+        "matched"
+      ],
+      "variant_case": [
+        "rib",
+        "mattopo",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.886962890625,
+      "final_positive": 0.88134765625,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        0.9834494773519163,
+        0.9991883116883117,
+        0.9720670391061452
+      ],
+      "center_p95_diagonal": 0.00502574797824927
+    },
+    {
+      "status": "pass",
+      "experiment": "E10",
+      "base_case": [
+        "rib",
+        "mattopo",
+        "matched"
+      ],
+      "variant_case": [
+        "rib",
+        "mattopo",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.886962890625,
+      "final_positive": 0.03125,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        0.004355400696864111,
+        0.004058441558441558,
+        0.07581803671189145
+      ],
+      "center_p95_diagonal": 0.0
+    },
+    {
+      "status": "fail",
+      "experiment": "E11",
+      "base_case": [
+        "rib",
+        "mattopo",
+        "matched"
+      ],
+      "variant_case": [
+        "rib",
+        "mattopo",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.886962890625,
+      "final_positive": 0.86328125,
+      "final_reverse": 0.000244140625,
+      "retained_by_x_third": [
+        0.9843205574912892,
+        0.9569805194805194,
+        0.9489225857940942
+      ],
+      "center_p95_diagonal": 0.004411630162195785
+    },
+    {
+      "status": "fail",
+      "experiment": "E12",
+      "base_case": [
+        "rib",
+        "mattopo",
+        "matched"
+      ],
+      "variant_case": [
+        "rib",
+        "mattopo",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.886962890625,
+      "final_positive": 0.7744140625,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        0.8527874564459931,
+        0.8766233766233766,
+        0.8627294493216281
+      ],
+      "center_p95_diagonal": 0.00465178423434798
+    },
+    {
+      "status": "fail",
+      "experiment": "E13",
+      "base_case": [
+        "rib",
+        "mattopo",
+        "matched"
+      ],
+      "variant_case": [
+        "rib",
+        "mattopo",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.886962890625,
+      "final_positive": 0.88232421875,
+      "final_reverse": 0.000244140625,
+      "retained_by_x_third": [
+        0.9912891986062717,
+        0.9991883116883117,
+        0.9712689545091779
+      ],
+      "center_p95_diagonal": 0.0049346822650883386
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E07",
+      "base_case": [
+        "ring",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "ring",
+        "cgal",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.01025390625,
+      "final_positive": 0.01025390625,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "center_p95_diagonal": 0.007891659545709105
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E08",
+      "base_case": [
+        "ring",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "ring",
+        "cgal",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.01025390625,
+      "final_positive": 0.06787109375,
+      "final_reverse": 0.00830078125,
+      "retained_by_x_third": [
+        0.2857142857142857,
+        0.0,
+        0.0
+      ],
+      "center_p95_diagonal": 0.0854808567866076
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E09",
+      "base_case": [
+        "ring",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "ring",
+        "cgal",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.01025390625,
+      "final_positive": 0.0556640625,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        0.8571428571428571,
+        0.8928571428571429,
+        1.0
+      ],
+      "center_p95_diagonal": 0.03940542930788691
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E10",
+      "base_case": [
+        "ring",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "ring",
+        "cgal",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.01025390625,
+      "final_positive": 0.0146484375,
+      "final_reverse": 0.0244140625,
+      "retained_by_x_third": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "center_p95_diagonal": 0.006767506996601277
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E11",
+      "base_case": [
+        "ring",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "ring",
+        "cgal",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.01025390625,
+      "final_positive": 0.008056640625,
+      "final_reverse": 0.01416015625,
+      "retained_by_x_third": [
+        0.0,
+        0.42857142857142855,
+        0.42857142857142855
+      ],
+      "center_p95_diagonal": 0.055185981256100726
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E12",
+      "base_case": [
+        "ring",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "ring",
+        "cgal",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.01025390625,
+      "final_positive": 0.016357421875,
+      "final_reverse": 0.006591796875,
+      "retained_by_x_third": [
+        0.0,
+        0.07142857142857142,
+        0.14285714285714285
+      ],
+      "center_p95_diagonal": 0.040916188129358246
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E13",
+      "base_case": [
+        "ring",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "ring",
+        "cgal",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.01025390625,
+      "final_positive": 0.01611328125,
+      "final_reverse": 0.006591796875,
+      "retained_by_x_third": [
+        0.0,
+        0.07142857142857142,
+        0.14285714285714285
+      ],
+      "center_p95_diagonal": 0.044989694797682014
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E07",
+      "base_case": [
+        "ring",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "ring",
+        "cgal",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.1337890625,
+      "final_positive": 0.1337890625,
+      "final_reverse": 0.000244140625,
+      "retained_by_x_third": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "center_p95_diagonal": 0.0031556711416735354
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E08",
+      "base_case": [
+        "ring",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "ring",
+        "cgal",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.1337890625,
+      "final_positive": 0.103271484375,
+      "final_reverse": 0.0029296875,
+      "retained_by_x_third": [
+        0.2469879518072289,
+        0.04240282685512368,
+        0.0
+      ],
+      "center_p95_diagonal": 0.02164929073714227
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E09",
+      "base_case": [
+        "ring",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "ring",
+        "cgal",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.1337890625,
+      "final_positive": 0.17529296875,
+      "final_reverse": 0.000244140625,
+      "retained_by_x_third": [
+        0.7168674698795181,
+        0.9646643109540636,
+        0.9595959595959596
+      ],
+      "center_p95_diagonal": 0.022494687551047762
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E10",
+      "base_case": [
+        "ring",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "ring",
+        "cgal",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.1337890625,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "center_p95_diagonal": 0.006533507949645121
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E11",
+      "base_case": [
+        "ring",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "ring",
+        "cgal",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.1337890625,
+      "final_positive": 0.22021484375,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        0.42168674698795183,
+        0.7102473498233216,
+        0.494949494949495
+      ],
+      "center_p95_diagonal": 0.0408058298838393
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E12",
+      "base_case": [
+        "ring",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "ring",
+        "cgal",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.1337890625,
+      "final_positive": 0.13427734375,
+      "final_reverse": 0.0458984375,
+      "retained_by_x_third": [
+        0.7710843373493976,
+        0.6643109540636042,
+        0.5757575757575758
+      ],
+      "center_p95_diagonal": 0.04258465744390332
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E13",
+      "base_case": [
+        "ring",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "ring",
+        "cgal",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.1337890625,
+      "final_positive": 0.169677734375,
+      "final_reverse": 0.001708984375,
+      "retained_by_x_third": [
+        0.4879518072289157,
+        0.5865724381625441,
+        0.2828282828282828
+      ],
+      "center_p95_diagonal": 0.043585400739695995
+    },
+    {
+      "status": "large-bump comparison",
+      "experiment": "E07",
+      "base_case": [
+        "ring",
+        "mattopo",
+        "baseline"
+      ],
+      "variant_case": [
+        "ring",
+        "mattopo",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.974609375,
+      "final_positive": 0.974609375,
+      "final_reverse": 0.000244140625,
+      "retained_by_x_third": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "center_p95_diagonal": 0.013745990491963888
+    },
+    {
+      "status": "large-bump comparison",
+      "experiment": "E08",
+      "base_case": [
+        "ring",
+        "mattopo",
+        "baseline"
+      ],
+      "variant_case": [
+        "ring",
+        "mattopo",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.974609375,
+      "final_positive": 0.914794921875,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        0.9690098261526833,
+        0.9108614232209737,
+        0.9092953523238381
+      ],
+      "center_p95_diagonal": 0.014020522087855048
+    },
+    {
+      "status": "large-bump comparison",
+      "experiment": "E09",
+      "base_case": [
+        "ring",
+        "mattopo",
+        "baseline"
+      ],
+      "variant_case": [
+        "ring",
+        "mattopo",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.974609375,
+      "final_positive": 0.96728515625,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        0.9962207105064248,
+        0.9565543071161049,
+        0.9962518740629686
+      ],
+      "center_p95_diagonal": 0.01934840019419088
+    },
+    {
+      "status": "large-bump comparison",
+      "experiment": "E10",
+      "base_case": [
+        "ring",
+        "mattopo",
+        "baseline"
+      ],
+      "variant_case": [
+        "ring",
+        "mattopo",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.974609375,
+      "final_positive": 0.172119140625,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        0.11791383219954649,
+        0.25617977528089886,
+        0.13793103448275862
+      ],
+      "center_p95_diagonal": 0.00659877381934321
+    },
+    {
+      "status": "large-bump comparison",
+      "experiment": "E11",
+      "base_case": [
+        "ring",
+        "mattopo",
+        "baseline"
+      ],
+      "variant_case": [
+        "ring",
+        "mattopo",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.974609375,
+      "final_positive": 0.91455078125,
+      "final_reverse": 0.00048828125,
+      "retained_by_x_third": [
+        0.9546485260770975,
+        0.8958801498127341,
+        0.93928035982009
+      ],
+      "center_p95_diagonal": 0.016733262512962987
+    },
+    {
+      "status": "large-bump comparison",
+      "experiment": "E12",
+      "base_case": [
+        "ring",
+        "mattopo",
+        "baseline"
+      ],
+      "variant_case": [
+        "ring",
+        "mattopo",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.974609375,
+      "final_positive": 0.97119140625,
+      "final_reverse": 0.00048828125,
+      "retained_by_x_third": [
+        0.9931972789115646,
+        0.9932584269662922,
+        0.9910044977511244
+      ],
+      "center_p95_diagonal": 0.018695228171179218
+    },
+    {
+      "status": "large-bump comparison",
+      "experiment": "E13",
+      "base_case": [
+        "ring",
+        "mattopo",
+        "baseline"
+      ],
+      "variant_case": [
+        "ring",
+        "mattopo",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.974609375,
+      "final_positive": 0.95556640625,
+      "final_reverse": 0.00048828125,
+      "retained_by_x_third": [
+        0.9705215419501134,
+        0.9640449438202248,
+        0.9782608695652174
+      ],
+      "center_p95_diagonal": 0.015654016787031686
+    },
+    {
+      "status": "fail",
+      "experiment": "E07",
+      "base_case": [
+        "ring",
+        "mattopo",
+        "baseline"
+      ],
+      "variant_case": [
+        "ring",
+        "mattopo",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.91552734375,
+      "final_positive": 0.91552734375,
+      "final_reverse": 0.002197265625,
+      "retained_by_x_third": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "center_p95_diagonal": 0.01359765428384713
+    },
+    {
+      "status": "fail",
+      "experiment": "E08",
+      "base_case": [
+        "ring",
+        "mattopo",
+        "baseline"
+      ],
+      "variant_case": [
+        "ring",
+        "mattopo",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.91552734375,
+      "final_positive": 0.88525390625,
+      "final_reverse": 0.000244140625,
+      "retained_by_x_third": [
+        0.9114624505928853,
+        0.9538702111024238,
+        0.9502487562189055
+      ],
+      "center_p95_diagonal": 0.014017717840713135
+    },
+    {
+      "status": "fail",
+      "experiment": "E09",
+      "base_case": [
+        "ring",
+        "mattopo",
+        "baseline"
+      ],
+      "variant_case": [
+        "ring",
+        "mattopo",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.91552734375,
+      "final_positive": 0.94140625,
+      "final_reverse": 0.000732421875,
+      "retained_by_x_third": [
+        0.9952569169960475,
+        0.9937451133698202,
+        0.9950248756218906
+      ],
+      "center_p95_diagonal": 0.018767779344982586
+    },
+    {
+      "status": "pass",
+      "experiment": "E10",
+      "base_case": [
+        "ring",
+        "mattopo",
+        "baseline"
+      ],
+      "variant_case": [
+        "ring",
+        "mattopo",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.91552734375,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "center_p95_diagonal": 0.006711761255222814
+    },
+    {
+      "status": "fail",
+      "experiment": "E11",
+      "base_case": [
+        "ring",
+        "mattopo",
+        "baseline"
+      ],
+      "variant_case": [
+        "ring",
+        "mattopo",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.91552734375,
+      "final_positive": 0.8876953125,
+      "final_reverse": 0.001220703125,
+      "retained_by_x_third": [
+        0.8988142292490119,
+        0.9765441751368257,
+        0.9344941956882256
+      ],
+      "center_p95_diagonal": 0.01618534586185671
+    },
+    {
+      "status": "fail",
+      "experiment": "E12",
+      "base_case": [
+        "ring",
+        "mattopo",
+        "baseline"
+      ],
+      "variant_case": [
+        "ring",
+        "mattopo",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.91552734375,
+      "final_positive": 0.8916015625,
+      "final_reverse": 0.00146484375,
+      "retained_by_x_third": [
+        0.9857707509881423,
+        0.9867083659108679,
+        0.9038142620232172
+      ],
+      "center_p95_diagonal": 0.01743140193439952
+    },
+    {
+      "status": "fail",
+      "experiment": "E13",
+      "base_case": [
+        "ring",
+        "mattopo",
+        "baseline"
+      ],
+      "variant_case": [
+        "ring",
+        "mattopo",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.91552734375,
+      "final_positive": 0.9150390625,
+      "final_reverse": 0.0009765625,
+      "retained_by_x_third": [
+        0.9438735177865613,
+        0.9734167318217357,
+        0.9776119402985075
+      ],
+      "center_p95_diagonal": 0.01611326514534192
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E07",
+      "base_case": [
+        "scapula",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "scapula",
+        "cgal",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.008680538531890577
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E08",
+      "base_case": [
+        "scapula",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "scapula",
+        "cgal",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.008890373992400068
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E09",
+      "base_case": [
+        "scapula",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "scapula",
+        "cgal",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.011952618257145593
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E10",
+      "base_case": [
+        "scapula",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "scapula",
+        "cgal",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.006675069952002151
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E11",
+      "base_case": [
+        "scapula",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "scapula",
+        "cgal",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.011482411806157796
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E12",
+      "base_case": [
+        "scapula",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "scapula",
+        "cgal",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.009998663957181101
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E13",
+      "base_case": [
+        "scapula",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "scapula",
+        "cgal",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.01372839257127142
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E07",
+      "base_case": [
+        "scapula",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "scapula",
+        "cgal",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.020083224130982145
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E08",
+      "base_case": [
+        "scapula",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "scapula",
+        "cgal",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.016838702004993836
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E09",
+      "base_case": [
+        "scapula",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "scapula",
+        "cgal",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.02750302716560007
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E10",
+      "base_case": [
+        "scapula",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "scapula",
+        "cgal",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.00694444444444442
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E11",
+      "base_case": [
+        "scapula",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "scapula",
+        "cgal",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.013097712561051016
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E12",
+      "base_case": [
+        "scapula",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "scapula",
+        "cgal",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.014734452045702189
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E13",
+      "base_case": [
+        "scapula",
+        "cgal",
+        "baseline"
+      ],
+      "variant_case": [
+        "scapula",
+        "cgal",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.0,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        null,
+        null,
+        null
+      ],
+      "center_p95_diagonal": 0.019627906197254425
+    },
+    {
+      "status": "large-bump comparison",
+      "experiment": "E07",
+      "base_case": [
+        "scapula",
+        "mattopo",
+        "baseline"
+      ],
+      "variant_case": [
+        "scapula",
+        "mattopo",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.87451171875,
+      "final_positive": 0.87451171875,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "center_p95_diagonal": 0.004258494795833469
+    },
+    {
+      "status": "large-bump comparison",
+      "experiment": "E08",
+      "base_case": [
+        "scapula",
+        "mattopo",
+        "baseline"
+      ],
+      "variant_case": [
+        "scapula",
+        "mattopo",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.87451171875,
+      "final_positive": 0.899169921875,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        0.9215189873417722,
+        0.9583333333333334,
+        0.928
+      ],
+      "center_p95_diagonal": 0.007014965789025858
+    },
+    {
+      "status": "large-bump comparison",
+      "experiment": "E09",
+      "base_case": [
+        "scapula",
+        "mattopo",
+        "baseline"
+      ],
+      "variant_case": [
+        "scapula",
+        "mattopo",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.87451171875,
+      "final_positive": 0.8564453125,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        0.950210970464135,
+        0.9410377358490566,
+        0.9706666666666667
+      ],
+      "center_p95_diagonal": 0.009639928166999191
+    },
+    {
+      "status": "large-bump comparison",
+      "experiment": "E10",
+      "base_case": [
+        "scapula",
+        "mattopo",
+        "baseline"
+      ],
+      "variant_case": [
+        "scapula",
+        "mattopo",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.87451171875,
+      "final_positive": 0.5478515625,
+      "final_reverse": 0.00048828125,
+      "retained_by_x_third": [
+        0.3780590717299578,
+        0.6155660377358491,
+        0.7386666666666667
+      ],
+      "center_p95_diagonal": 0.005875479857805571
+    },
+    {
+      "status": "large-bump comparison",
+      "experiment": "E11",
+      "base_case": [
+        "scapula",
+        "mattopo",
+        "baseline"
+      ],
+      "variant_case": [
+        "scapula",
+        "mattopo",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.87451171875,
+      "final_positive": 0.75048828125,
+      "final_reverse": 0.01220703125,
+      "retained_by_x_third": [
+        0.8362869198312236,
+        0.8805031446540881,
+        0.824
+      ],
+      "center_p95_diagonal": 0.008821981580278148
+    },
+    {
+      "status": "large-bump comparison",
+      "experiment": "E12",
+      "base_case": [
+        "scapula",
+        "mattopo",
+        "baseline"
+      ],
+      "variant_case": [
+        "scapula",
+        "mattopo",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.87451171875,
+      "final_positive": 0.863525390625,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        0.9721518987341772,
+        0.9449685534591195,
+        0.9324444444444444
+      ],
+      "center_p95_diagonal": 0.008651185084171096
+    },
+    {
+      "status": "large-bump comparison",
+      "experiment": "E13",
+      "base_case": [
+        "scapula",
+        "mattopo",
+        "baseline"
+      ],
+      "variant_case": [
+        "scapula",
+        "mattopo",
+        "bump_large"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.87451171875,
+      "final_positive": 0.881591796875,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        0.9611814345991562,
+        0.9551886792452831,
+        0.9182222222222223
+      ],
+      "center_p95_diagonal": 0.009545191367040533
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E07",
+      "base_case": [
+        "scapula",
+        "mattopo",
+        "baseline"
+      ],
+      "variant_case": [
+        "scapula",
+        "mattopo",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.390380859375,
+      "final_positive": 0.390380859375,
+      "final_reverse": 0.0078125,
+      "retained_by_x_third": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "center_p95_diagonal": 0.0036195827515207
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E08",
+      "base_case": [
+        "scapula",
+        "mattopo",
+        "baseline"
+      ],
+      "variant_case": [
+        "scapula",
+        "mattopo",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.390380859375,
+      "final_positive": 0.0,
+      "final_reverse": 0.0,
+      "retained_by_x_third": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "center_p95_diagonal": 0.007415847730206855
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E09",
+      "base_case": [
+        "scapula",
+        "mattopo",
+        "baseline"
+      ],
+      "variant_case": [
+        "scapula",
+        "mattopo",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.390380859375,
+      "final_positive": 0.36962890625,
+      "final_reverse": 0.006591796875,
+      "retained_by_x_third": [
+        0.9892665474060823,
+        0.8793103448275862,
+        0.9195652173913044
+      ],
+      "center_p95_diagonal": 0.008443058915924362
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E10",
+      "base_case": [
+        "scapula",
+        "mattopo",
+        "baseline"
+      ],
+      "variant_case": [
+        "scapula",
+        "mattopo",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.390380859375,
+      "final_positive": 0.291748046875,
+      "final_reverse": 0.0068359375,
+      "retained_by_x_third": [
+        0.0035778175313059034,
+        0.35517241379310344,
+        0.3
+      ],
+      "center_p95_diagonal": 0.0
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E11",
+      "base_case": [
+        "scapula",
+        "mattopo",
+        "baseline"
+      ],
+      "variant_case": [
+        "scapula",
+        "mattopo",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.390380859375,
+      "final_positive": 0.205322265625,
+      "final_reverse": 0.123779296875,
+      "retained_by_x_third": [
+        0.6797853309481217,
+        0.296551724137931,
+        0.5434782608695652
+      ],
+      "center_p95_diagonal": 0.006927998711429837
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E12",
+      "base_case": [
+        "scapula",
+        "mattopo",
+        "baseline"
+      ],
+      "variant_case": [
+        "scapula",
+        "mattopo",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.390380859375,
+      "final_positive": 0.3837890625,
+      "final_reverse": 0.013916015625,
+      "retained_by_x_third": [
+        0.9803220035778175,
+        0.9362068965517242,
+        0.9173913043478261
+      ],
+      "center_p95_diagonal": 0.008060146823684933
+    },
+    {
+      "status": "insufficient input contrast",
+      "experiment": "E13",
+      "base_case": [
+        "scapula",
+        "mattopo",
+        "baseline"
+      ],
+      "variant_case": [
+        "scapula",
+        "mattopo",
+        "bump_small"
+      ],
+      "probes": 4096,
+      "raw_positive": 0.390380859375,
+      "final_positive": 0.232421875,
+      "final_reverse": 0.0029296875,
+      "retained_by_x_third": [
+        0.8747763864042933,
+        0.296551724137931,
+        0.5173913043478261
+      ],
+      "center_p95_diagonal": 0.008360147735539844
+    }
+  ]
+}

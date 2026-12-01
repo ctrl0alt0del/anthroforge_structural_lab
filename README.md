@@ -93,7 +93,7 @@ python tools/render_inventory.py --dataset runs/phase0-reproduction --out runs/p
 
 ## Phase 2 simplification
 
-The [first branch-length experiment](docs/phase2.md) measures the geometry and topology retained when short terminal branches are removed from CGAL and MATTopo outputs.
+The [full Phase 2 results](docs/phase2-results.md) cover E07–E13 on CGAL graphs and MATTopo sheets. The combined rule kept the controlled long ridge and both measured openings at half the original vertex count. It failed small-bump rejection and the fidelity limits on seven of eight baselines. [Illustrated web report](docs/phase2-results.html) · [Measurements](benchmarks/phase2/summary.csv)
 
 ## Phase 1 extraction comparison
 
