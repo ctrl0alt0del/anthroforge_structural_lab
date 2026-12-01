@@ -1,0 +1,108 @@
+"""Run the local Phase 2 simplification editor from the Structural Lab root."""
+import argparse
+import gzip
+import json
+import mimetypes
+import os
+import threading
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import urlsplit
+
+from model import CASES_BY_ID, recipe, result, specimen
+from display import inputs, section, view
+
+HERE = Path(__file__).resolve().parent
+THREE = Path(os.environ.get("AFLAB_THREE",HERE/"node_modules/three"))
+ASSETS = {"/":HERE/"index.html",**{"/"+p:p for p in ("editor.css","editor.js","viewport.js","section.js")}}
+LIBRARIES = {"three.module.js":"build/three.module.js","three.core.js":"build/three.core.js",
+             "OrbitControls.js":"examples/jsm/controls/OrbitControls.js"}
+LOCK = threading.Lock()
+
+
+def preview(key, request):
+    base = recipe(key,request["base"])
+    draft = recipe(key,request["draft"])
+    vertex = request.get("focus")
+    if vertex is not None and (type(vertex)!=int or not 0<=vertex<len(specimen(key).surface.vertices)):
+        raise ValueError("Invalid section point.")
+    sweep = bool(draft[1] and draft[1][-1][:2]==("smooth",(vertex,)) and request.get("sweep"))
+    data = dict(output=view(key,draft),section=section(key,base,draft,vertex,sweep))
+    if request.get("withBase"):
+        data["base"] = view(key,base)
+    return data
+
+
+def operation(route, data):
+    key = data["case"]
+    if key not in CASES_BY_ID:
+        raise ValueError("Unknown Phase 2 specimen.")
+    if route=="/api/export":
+        return "application/octet-stream",result(key,recipe(key,data["draft"]))[1]
+    if route=="/api/input":
+        response = inputs(key)
+    elif route=="/api/preview":
+        response = preview(key,data)
+    else:
+        raise ValueError("Unknown editor operation.")
+    return "application/json",json.dumps(response,separators=(",",":"),allow_nan=False).encode()
+
+
+class Editor(BaseHTTPRequestHandler):
+    def send_bytes(self, status, kind, data):
+        compress = "gzip" in self.headers.get("Accept-Encoding","") and len(data)>12000
+        body = gzip.compress(data,compresslevel=1) if compress else data
+        self.send_response(status)
+        self.send_header("Content-Type",kind)
+        self.send_header("Content-Length",str(len(body)))
+        self.send_header("Cache-Control","no-cache")
+        if compress:
+            self.send_header("Content-Encoding","gzip")
+        self.end_headers()
+        try:
+            self.wfile.write(body)
+        except (ConnectionError,BrokenPipeError):
+            pass
+
+    def do_GET(self):
+        route = urlsplit(self.path).path
+        if route in ASSETS:
+            path = HERE/ASSETS[route]
+        elif route.removeprefix("/lib/") in LIBRARIES and route.startswith("/lib/"):
+            path = THREE/LIBRARIES[route[5:]]
+        else:
+            return self.send_error(404)
+        if not path.is_file():
+            return self.send_error(503,"Missing viewer asset. Install the pinned three package.")
+        self.send_bytes(200,mimetypes.guess_type(path)[0] or "application/octet-stream",path.read_bytes())
+
+    def request_data(self):
+        host = self.headers.get("Host","")
+        if host not in {f"{n}:{self.server.server_port}" for n in ("127.0.0.1","localhost")}:
+            raise ValueError("Use the loopback editor address.")
+        if self.headers.get("Origin","http://"+host)!="http://"+host:
+            raise ValueError("Editor requests must come from its local page.")
+        size = int(self.headers.get("Content-Length",0))
+        if not 0<size<=65536 or self.headers.get_content_type()!="application/json":
+            raise ValueError("Invalid editor request.")
+        return json.loads(self.rfile.read(size))
+
+    def do_POST(self):
+        try:
+            data = self.request_data()
+            with LOCK:
+                kind,body = operation(self.path,data)
+            self.send_bytes(200,kind,body)
+        except (ValueError,TypeError,KeyError,FileNotFoundError) as exc:
+            self.send_bytes(422,"text/plain",str(exc).encode())
+        except Exception:
+            import traceback
+            traceback.print_exc()
+            self.send_bytes(500,"text/plain",b"Geometry computation failed. See the editor service log.")
+
+
+if __name__=="__main__":
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--port",type=int,default=63372)
+    port = cli.parse_args().port
+    ThreadingHTTPServer(("127.0.0.1",port),Editor).serve_forever()

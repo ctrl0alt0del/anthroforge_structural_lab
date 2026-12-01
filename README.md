@@ -1,5 +1,7 @@
 # AnthroForge Structural Lab
 
+[Open the local medial simplification editor](http://127.0.0.1:63372/) · [Prototype setup and controls](experiments/editor/README.md)
+
 A portable C++17/CMake research sandbox for inverse procedural mesh modeling: mixed-dimensional medial complexes, multiscale simplification, axial parameterization and eventually editable SCPs. Phase 0 and the initial Phase 1 extraction comparison are complete. The [Phase 1 decision](docs/phase1-decision.md) compares six experiments across eight specimens and identifies MATTopo as the Phase 2 research candidate.
 
 Open the [illustrated Phase 1 atlas](docs/phase1-report.html) in a browser to compare eight specimens, inspect all 70 CGAL contraction stages and filter the measured run records. The HTML file also works offline. Its [CGAL-guided loft experiment](docs/cgal-guided-loft.md) adds measured cross-sections, editable profile archives and a localized rib edit.

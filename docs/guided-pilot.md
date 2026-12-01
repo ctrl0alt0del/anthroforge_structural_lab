@@ -2,7 +2,7 @@
 
 **The stroke protected the selected ridge. One perfectly placed click did not reliably recover the surface beneath a bump.** On the femur, the click brought residual bump contrast down from 32.9% to 15.8%, inside the 20% target. It also cut away 306 of 1,952 nearby interior samples that both unmarked outputs contained. The 15.7% loss exceeded the 5% tolerance.
 
-[Open the blind marking trial on the local atlas](http://127.0.0.1:63371/guided-input/) · [Frozen pilot protocol](../experiments/guided/protocol.json) · [Per-specimen results and timings](../benchmarks/guided-pilot/results.json)
+[Open the working simplification editor](http://127.0.0.1:63372/) · [Open the blind marking trial on the local atlas](http://127.0.0.1:63371/guided-input/) · [Frozen pilot protocol](../experiments/guided/protocol.json) · [Per-specimen results and timings](../benchmarks/guided-pilot/results.json)
 
 ## What we actually tested
 

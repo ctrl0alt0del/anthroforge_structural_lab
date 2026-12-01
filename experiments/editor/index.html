@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>Medial editor · AnthroForge</title><link rel="stylesheet" href="/editor.css">
+<script type="importmap">{"imports":{"three":"/lib/three.module.js"}}</script></head>
+<body><header><strong><i></i> AnthroForge</strong><span>Structural Lab</span><a href="http://127.0.0.1:63371/">Open atlas ↗</a></header>
+<main><div class="title"><div><p>Phase 2 / MATTopo</p><h1>Medial simplification</h1></div>
+<label class="case">Specimen<select id="case"><optgroup label="Worked examples"><option value="femur_bump">Femur · added bump</option><option value="ridge">Plate · long ridge</option></optgroup>
+<optgroup label="Original Phase 1 inputs"><option value="scapula">Scapula</option><option value="femur">Femur</option><option value="pelvis">Pelvis</option><option value="rib">Rib</option><option value="ring">Ring</option><option value="branch">Branching tube</option><option value="curved_tube">Curved tube</option><option value="bent_plate">Bent plate</option></optgroup></select></label></div>
+<div class="layout"><aside><h2>Reduction</h2><label for="budget">Target vertices to keep</label>
+<select id="budget"><option value="50">50% of original</option><option value="75">75% of original</option><option value="100">100% of original</option></select>
+<h2>Local edit</h2><div class="tools"><button data-tool="inspect">Orbit</button><button data-tool="smooth">Smooth point</button><button data-tool="keep">Protect ridge</button></div>
+<p id="help"></p><button id="example" class="subtle" hidden>Use example mark</button><button id="clear" class="subtle" disabled>Clear draft mark</button>
+<div id="depth-box"><label for="depth">Smoothing depth <output id="depth-value">50%</output></label><input id="depth" type="range" min="0" max="100" step="10" value="50"><small>Share of the estimated radius reduction</small></div>
+<div class="actions"><button id="apply" disabled>Apply step</button><button id="undo" disabled>Undo last step</button><button id="export" disabled>Export applied .ma ↓</button></div>
+<h2>Applied steps</h2><ol id="history"></ol><p id="empty">Original MATTopo mesh</p></aside>
+<section class="work"><div class="viewbar"><h2>Geometry</h2><label>Display <select id="display"><option value="edit">Input surface / preview sheet</option><option value="sheet">Applied / preview sheets</option><option value="solid">Applied / preview solids</option></select></label></div>
+<div class="stage"><canvas id="view" aria-label="Linked 3D views of the specimen"></canvas><div class="divider"></div>
+<span class="tag left" id="left-tag">Input surface</span><span class="tag right" id="right-tag">Preview sheet</span><button id="fit">Fit view</button></div>
+<div class="metrics"><div><small>Medial vertices</small><strong id="count">—</strong></div><div><small>Sheet triangles</small><strong id="faces">—</strong></div><div><small title="Against the source surface on the 216-resolution validation grid">Volume overlap ⓘ</small><strong id="iou">—</strong></div><div><small>Sheet crossings</small><strong id="crossings">—</strong></div></div>
+<div class="section-head"><h2>Local cross-section</h2><div class="legend"><span>Input</span><span>Applied</span><span>Preview</span></div></div>
+<canvas id="cut" aria-label="Local cross-section at the selected surface vertex"></canvas>
+<p id="section-info"></p><p id="status" role="status" aria-live="polite">Loading specimen…</p>
+</section></div></main><script type="module" src="/editor.js"></script></body></html>

@@ -4,6 +4,7 @@
 *.pyc
 /runs/
 /third_party/
+/experiments/editor/node_modules/
 /examples/generated/
 
 # Keep STL source meshes local, regardless of extension case.

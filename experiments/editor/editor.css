@@ -1,0 +1,25 @@
+*{box-sizing:border-box}body{margin:0;color:#202f2f;background:#f6f5ef;font:15px/1.45 Inter,"Segoe UI",sans-serif}
+header{height:56px;display:flex;align-items:center;gap:18px;background:#153732;color:#dce8dc;padding:0 4vw}
+header strong{font-size:20px;letter-spacing:-.6px;color:white}header i{display:inline-block;width:13px;height:17px;border:2px solid #b7d79c;border-radius:55% 28% 50% 30%;vertical-align:-2px;transform:rotate(25deg)}
+header span{border-left:1px solid #729087;padding-left:16px}header a{margin-left:auto;color:#e0eadb;text-decoration:none}
+main{width:min(1440px,100%);margin:auto;padding:22px clamp(14px,3.5vw,56px) 35px}.title{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:19px}
+.title p{margin:0;color:#567367}.title h1{font:normal clamp(30px,4vw,52px)/1.08 Georgia,serif;letter-spacing:-1.9px;margin:4px 0 0}
+label,small{font-size:13px;color:#415b53}label{display:block;font-weight:600}
+select,button{font:inherit;color:#1e3832;background:white;border:1px solid #bbc7bd;border-radius:6px;padding:7px 10px}
+button{cursor:pointer}button:hover:enabled{border-color:#497968}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #efa55e;outline-offset:2px}
+button:disabled,input:disabled{opacity:.46;cursor:default}.case select,aside select{display:block;width:100%;margin-top:5px}.case{min-width:200px}
+.layout{display:grid;grid-template-columns:minmax(200px,240px) minmax(0,1fr);gap:20px}aside,.work{background:#fffefa;border:1px solid #d7ddd3;border-radius:11px}
+aside{padding:17px;align-self:start}h2{font-size:17px;margin:0 0 12px;letter-spacing:-.3px}aside h2:not(:first-child){margin-top:24px}
+.tools,.actions{display:grid;gap:6px}.tools{grid-template-columns:1fr 1fr}.tools button:first-child{grid-column:1/-1}.tools button{font-size:13px}
+.tools button[aria-pressed=true]{background:#dbeade;color:#144b3b;border-color:#5e8b74}#help,#empty,#section-info{font-size:13px;color:#556d64}
+.subtle{font-size:12px;padding:4px 7px;margin:1px 2px 4px 0}#depth-box{margin:14px 0}#depth-box label{display:flex;justify-content:space-between}
+input[type=range]{width:100%;accent-color:#267357}#depth-box small{font-size:11px}.actions{margin-top:17px}#apply{background:#21674f;color:white;border-color:#21674f;font-weight:650}
+#history{padding-left:1.25rem;font-size:13px;color:#465950}.work{padding:13px;min-width:0}.viewbar,.section-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.viewbar{margin-bottom:11px}.viewbar h2,.section-head h2{margin:0}.viewbar select{font-size:13px}.stage{position:relative;background:#203634;border-radius:8px;overflow:hidden}
+#view{display:block;width:100%;height:clamp(230px,35vh,410px);touch-action:none}.divider{position:absolute;inset:0 auto 0 50%;width:1px;background:#59736c;pointer-events:none}
+.tag,#fit{position:absolute;top:10px;padding:4px 8px;border-radius:4px;font-size:11px;background:#e9f1e2;color:#263e32}.tag{pointer-events:none}.left{left:10px}.right{left:calc(50% + 10px)}
+#fit{top:auto;bottom:8px;right:8px;border:0;background:#334e47;color:white}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:12px 2px;border-bottom:1px solid #d7ddd3}.metrics strong{display:block;font-size:clamp(13px,1.4vw,19px);font-variant-numeric:tabular-nums}.metrics small{font-size:11px}
+.section-head{margin-top:13px}.legend{display:flex;gap:12px;font-size:11px}.legend span:before{content:"";display:inline-block;vertical-align:middle;width:13px;border-top:2px dashed #646a60;margin-right:4px}.legend span:nth-child(2):before{border:1px solid #258389}.legend span:nth-child(3):before{border:1px solid #c54f23}
+#cut{width:100%;height:140px;display:block;margin-top:8px;border:1px solid #dce1d6;border-radius:5px;background:#f8f8f2}#status{padding:9px 12px;background:#edf2e8;border-radius:5px;font-size:13px;margin:8px 0 0}#status.bad{background:#f9e5d7;color:#873f20}
+@media(max-width:760px){main{padding:15px 10px}.layout{grid-template-columns:1fr}.work{order:-1}.title{align-items:start}.case{min-width:0}.case select{max-width:160px}.viewbar select{max-width:175px}.metrics{grid-template-columns:1fr 1fr}aside{padding:14px}#view{height:260px}.title p,header span{display:none}}

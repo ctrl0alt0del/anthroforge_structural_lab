@@ -56,9 +56,9 @@ def trial(model, score, protected, level, path, log):
     return True
 
 
-def guarded(model, score, anchors, source, path, homology, tunnels):
+def guarded(model, score, anchors, source, path, homology, tunnels, minimum=.5):
     log = []
-    for level in (.5,.75,1.):
+    for level in (v for v in (.5,.75,1.) if v>=minimum):
         protected = set(anchors)
         for _ in range(6 if level<1 else 1):
             if not trial(model,score,protected,level,path,log):
