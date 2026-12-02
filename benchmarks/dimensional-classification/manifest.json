@@ -1,0 +1,86 @@
+{
+  "cases": [
+    {
+      "specimen": "rib",
+      "extractor": "cgal",
+      "surface": "benchmarks/phase0-v2/meshes/rib/baseline.obj",
+      "surface_sha256": "095819431dd47c2d7d4d4b5a98cdd9e27246b1d831a047ec2869438d68d320fa",
+      "faces": 41634,
+      "segments": 4,
+      "medial_archive": "benchmarks/phase1-comparison/archives/cgal-rib.zip",
+      "medial_member": "runs/phase1-official/cgal/rib/result.ma",
+      "medial_sha256": "3e8c3a0bc4955e4c28af966ab297123e2f2571fd12f7740a2fcff39044620c85",
+      "centres": 197,
+      "free_edges": 196,
+      "triangles": 0,
+      "sdf_sha256": "f0b13ca40268abd979daae17aad8a2ccb23d613e8536a8f9181de4f3288bf1bd"
+    },
+    {
+      "specimen": "femur",
+      "extractor": "cgal",
+      "surface": "benchmarks/phase0-v2/meshes/femur/baseline.obj",
+      "surface_sha256": "74365bfe4e9eec9be406a6c7f4edaa1a0196f56c979f6adaf4f4241af9b05647",
+      "faces": 12990,
+      "segments": 4,
+      "medial_archive": "benchmarks/phase1-comparison/archives/cgal-femur.zip",
+      "medial_member": "runs/phase1-official/cgal/femur/result.ma",
+      "medial_sha256": "af2d257113f980c61f35e98bbfbdc797f30079b9e0930d3ec72d4378edb46fa4",
+      "centres": 151,
+      "free_edges": 150,
+      "triangles": 0,
+      "sdf_sha256": "572dce65f7f2a3610805d8a680471bad068ad895d5cb790945cc7bd773c9659d"
+    },
+    {
+      "specimen": "pelvis",
+      "extractor": "mattopo",
+      "surface": "benchmarks/phase0-v2/meshes/pelvis/baseline.obj",
+      "surface_sha256": "0c7f8ec63d7b2dc6904796ded80eb9e276ca0e5ae5bc28db811e6550a21c1ff4",
+      "faces": 9716,
+      "segments": 3,
+      "medial_archive": "benchmarks/phase1-comparison/archives/mattopo-pelvis.zip",
+      "medial_member": "runs/phase1-final/mattopo/pelvis/result.ma",
+      "medial_sha256": "876d9089c7f808d87efc2b44caa33a8eb4acfb989de30beec13b32217d42a986",
+      "centres": 2187,
+      "free_edges": 0,
+      "triangles": 4871,
+      "sdf_sha256": "32d11f5693668ad6cbdcd19a120ae60c2414985ca5c898921ab54fb4adb020bb"
+    },
+    {
+      "specimen": "scapula",
+      "extractor": "mattopo",
+      "surface": "benchmarks/phase0-v2/meshes/scapula/baseline.obj",
+      "surface_sha256": "c11f4d9cefa775be6962e8c8354ce80d45c9e7e5b332f8b2e290571eeeeab6d3",
+      "faces": 113256,
+      "segments": 12,
+      "medial_archive": "benchmarks/mattopo-power-clip/scapula.zip",
+      "medial_member": "runs/phase1-clip-verified/mattopo/scapula/result.ma",
+      "medial_sha256": "220a7e409cd402e77d876ec610e9b78ac8402fa862a4e8be210c0e42747beb95",
+      "centres": 2378,
+      "free_edges": 0,
+      "triangles": 4831,
+      "sdf_sha256": "37b7423d585831c0fd5c1bd080ebb0961cee912d59460cbae6fb0ff0990fa9d5"
+    }
+  ],
+  "source_sha256": {
+    "routed_run.py": "4db4f2ddf33ab27b1801759e2af02f2a63c02298ef2aca4ba1f78ffaf1ab2585",
+    "classification.py": "3111f4fa952a903b41cc1570715e840fb8f0b09848d9173d4634027bdc2f80d3",
+    "dimensional_regions.py": "61307571fc2bc7399b9d5c28f17caec135ab751282cfb0a88973c2053ae3799a",
+    "run.py": "613b4e6074627f2387f60d85f14608108afb1665591c147dc75309a279ba6c8c",
+    "metrics.py": "a99f71d67e136bf2397a9dc037457c026b9770e167828973ea6e829594dcc07f",
+    "protocol.json": "ab40b799d2e28f9bece66009ec45a1f12beb6a9338f453186d453509b7b7992b"
+  },
+  "native_patch_archive_sha256": "e54e46dfddf3bd58d9d47ea141f8e70e6f3cd57dad35d78f916b26caa2bc56a5",
+  "python": "3.10.6",
+  "packages": {
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "vtk": "9.7.2",
+    "trimesh": "4.12.2"
+  },
+  "archive_sha256": "c9e18feefcf1eca5b064dfaa261ba31da2a23c2a10514559c965a30ebd8a877a",
+  "grids": [
+    160,
+    208
+  ],
+  "replay": "Two independent classifications matched on all face arrays, case metrics and zones."
+}

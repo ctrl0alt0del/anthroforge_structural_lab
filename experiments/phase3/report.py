@@ -19,6 +19,8 @@ from metrics import NAMES, regions
 from phase0 import load
 from run import CASES, METHODS, digest, write_csv
 from views import specimen_views
+from dimensional_regions import CURRENT
+from routed_views import comparison_figure, current_layers
 
 DISPLAY = {"pelvis":"Hip bone","branch":"Branching tube","bulb_sweep":"Bulb and stem"}
 
@@ -60,7 +62,14 @@ def verify_repeat(first, second):
     return rows
 
 
-def case_payload(info, run, metrics, zones):
+def historical_summary(surface, fields):
+    idx = fields["scales"][fields["centre_index"]]
+    share = [float(np.average(idx == i, weights=surface.area_faces)) for i in range(3)]
+    raw, _ = regions(surface, fields["E19_unregularized"])
+    return dict(scale_area=share, before_regions=int(raw.max()+1))
+
+
+def case_payload(info, run, metrics, zones, current):
     from render import load_ma
     name = info["specimen"]
     surface = load(Path(info["surface"]))
@@ -68,12 +77,10 @@ def case_payload(info, run, metrics, zones):
         diameter = 2 * load_ma(Path(info["medial"]))[-1][fields["centre_index"]] / np.linalg.norm(surface.extents)
         rows = [row for m in METHODS for row in region_rows(name,m,surface,fields[m],diameter)]
         result = dict(title=title(name), **specimen_views(name,surface,fields), native=info["segments"])
-        idx = fields["scales"][fields["centre_index"]]
-        result["scale_area"] = [float(np.average(idx == i,weights=surface.area_faces)) for i in range(3)]
-        raw, _ = regions(surface,fields["E19_unregularized"])
-        result["before_regions"] = int(raw.max()+1)
-    result["metrics"] = {r["method"]:r for r in metrics if r["specimen"] == name}
-    result["zones"] = [r for r in zones if r["specimen"] == name]
+        result.update(historical_summary(surface,fields))
+        result["metrics"] = {r["method"]:r for r in metrics if r["specimen"] == name}
+        result["zones"] = [r for r in zones if r["specimen"] == name]
+        current_layers(info,surface,fields,result,current)
     return result, rows
 
 
@@ -82,7 +89,7 @@ def atlas_data(args, cases):
     zones = read_rows(args.run/"zones.csv")
     data, rows = {}, []
     for case in cases:
-        result, regions_for_case = case_payload(case,args.run,metrics,zones)
+        result, regions_for_case = case_payload(case,args.run,metrics,zones,args.current)
         data[case["specimen"]] = result
         rows.extend(regions_for_case)
     write_csv(args.out/"regions.csv",rows)
@@ -133,6 +140,7 @@ def publish(args):
     cases = package(args,hashes)
     data = atlas_data(args,cases)
     contact_sheet(data,args.out)
+    comparison_figure(data,args.out/"anatomical-dimensions.png")
     guide = args.out / "primitive-guides.png"
     guide_figure(cases,guide)
     html = args.html or args.out / "atlas.html"
@@ -144,4 +152,5 @@ if __name__ == "__main__":
     for key in ("run","repeat","mid","out"):
         cli.add_argument(key,type=Path)
     cli.add_argument("--html", type=Path)
+    cli.add_argument("--current", type=Path, default=CURRENT, help="Verified four-bone Phase 2 directory")
     publish(cli.parse_args())

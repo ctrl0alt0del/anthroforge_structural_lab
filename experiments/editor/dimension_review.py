@@ -7,7 +7,7 @@ import numpy as np
 from model import CASES_BY_ID, specimen
 
 sys.path.append(str(Path(__file__).resolve().parents[1] / "phase3"))
-from dimensional_regions import classification, manifest
+from dimensional_regions import current_classification
 
 
 @lru_cache(maxsize=8)
@@ -15,8 +15,7 @@ def face_map(key, source_hash):
     name, variant = CASES_BY_ID[key]
     if variant != "baseline":
         return None
-    info = next(row for row in manifest() if row["specimen"] == name)
-    dimensions, ids, patches, _, _ = classification(info, specimen(key).surface, source_hash)
+    dimensions, ids, patches, _, _ = current_classification(name, specimen(key).surface, source_hash)
     return dimensions, ids, patches
 
 

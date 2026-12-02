@@ -2,7 +2,23 @@
 
 The [protocol](protocol.json) defines E14–E19 and the provisional acceptance checks. The [report](../../docs/phase3-results.md) and [self-contained atlas](../../docs/phase3-results.html) compare their outputs. Use the project Python environment and the Phase 1 dependency versions. Run from the repository root. The upstream SDF package used Ubuntu 22.04 CGAL 5.4, GCC with C++17, GMP and MPFR in the project WSL distribution. CGAL's Surface Mesh Segmentation package is GPL-3.0-or-later or commercial. The helper is a separate research executable. [CGAL package and defaults](https://doc.cgal.org/5.4/Surface_mesh_segmentation/index.html)
 
-## Run and replay
+## Current anatomical run
+
+Use the original CGAL graphs for rib and femur and the original thinned MATTopo exports for the hip bone and scapula. Verify the source, medial and native patch archives. At both grids use the original E17 rule, radius 0.16 of the bounding-box diagonal, and nearest-centre assignment. CGAL radii are the archived nonnegative interior distances to the original boundary. CGAL SDF patches come from the same immutable surface used in the earlier study. Vote by face area and join adjacent equal-dimension patches. No bone name enters the scoring function. [Current matrix](../../benchmarks/dimensional-classification/metrics.csv) · [Recorded software and inputs](../../benchmarks/dimensional-classification/manifest.json)
+
+Run from the lab root in its Python environment, supplying fresh output directories.
+
+~~~powershell
+$env:OPENBLAS_NUM_THREADS='1'
+$env:OMP_NUM_THREADS='1'
+python experiments/phase3/routed_run.py runs/anatomy-nominal
+python experiments/phase3/routed_run.py runs/anatomy-replay
+python experiments/phase3/routed_publish.py runs/anatomy-nominal runs/anatomy-replay runs/anatomy-verified
+~~~
+
+The publisher checks all face arrays and case tables before writing the archive and patch votes. `E17` and `E17_check` are initial face labels. `dimension` and `dimension_check` are patch-voted labels. `region` gives the nominal connected-component ID and `segments` retains each native CGAL patch ID. `centre_index` points into the selected original medial file recorded in the manifest. The four published cases are in `benchmarks/dimensional-classification`. Controls and the frozen Phase 4 replay retain their earlier inputs.
+
+## Original six-method run and replay
 
 The classifier reads the archived Phase 1 MATTopo and CGAL originals directly, verifies each against the recorded input digest and stores it under the fresh run’s `originals/` directory. Run this step before simplification. The eight original benchmark OBJ files are tracked. The analytical sphere and surface of revolution add independent compact and mixed controls with explicitly supplied centre generators. The archives retain the asset transform and original input identities. Commands below require fresh destination directories. The experiment does not write to the source inventory. [Phase 1 archives](../phase1/README.md) · [Anatomical source licence](../../inventory/ATTRIBUTION.md)
 
@@ -21,7 +37,7 @@ python -m unittest discover -s tests -p test_phase3.py
 python tools/inventory.py verify --require-all
 ~~~
 
-The report command compares every saved array across its two input runs, including missing values, and checks both CSVs byte-for-byte before publishing. By default the offline atlas is written below its fresh output directory. An explicit `--html` selects the publication path. The four generated anatomical labels use the archived source face order. Rejoin the native CGAL triangle results by vertex IDs. Each case in the manifest records surface, medial and native SDF input hashes, number of faces and centres, convergence, and Python classification/evaluation wall time. The CGAL compile, SDF run and atlas rendering are outside that wall time. Peak memory was not recorded.
+The report command compares every saved array across its two input runs, including missing values, and checks both CSVs byte-for-byte before publishing. By default the offline atlas is written below its fresh output directory. An explicit `--html` selects the publication path. Pass `--current runs/anatomy-verified` to render that fresh four-bone replay beside the historical comparison. The four generated anatomical labels use the archived source face order. Rejoin the native CGAL triangle results by vertex IDs. Each case in the manifest records surface, medial and native SDF input hashes, number of faces and centres, convergence, and Python classification/evaluation wall time. The CGAL compile, SDF run and atlas rendering are outside that wall time. Peak memory was not recorded.
 
 ## Inputs and scores
 

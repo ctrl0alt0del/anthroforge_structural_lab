@@ -2,7 +2,7 @@
 
 The research order is **1. Extract → 2. Classify dimensions → 3. Simplify features → 4. Parameterize**. Phase 2 supplies both the connected 0D/1D/2D regions and the underlying CGAL patches. Phase 3 uses this context to review an edit. The seven earlier simplification experiments are the unguided baseline. Their archive paths and experiment IDs remain stable. [Research roadmap](docs/roadmap.md)
 
-[Phase 2 classification atlas](docs/phase3-results.html) · [Phase 3 simplification comparison](docs/phase2-results.html) · [Phase 4 coordinate atlas](docs/phase4-results.html) · [Scapula boundary experiment](docs/phase4-results.md#can-patch-boundaries-help-simplification)
+[Phase 2 classification atlas](docs/phase3-results.html) · [CGAL rib/femur and MATTopo pelvis/scapula results](docs/phase3-results.md#current-four-bone-result) · [Phase 3 simplification comparison](docs/phase2-results.html) · [Phase 4 coordinate atlas](docs/phase4-results.html) · [Scapula boundary experiment](docs/phase4-results.md#can-patch-boundaries-help-simplification)
 
 [Adjust the acromion boundary](http://127.0.0.1:63372/?example=acromion) · [Select the plate ridge](http://127.0.0.1:63372/?example=ridge) · [Prototype setup and controls](experiments/editor/README.md)
 

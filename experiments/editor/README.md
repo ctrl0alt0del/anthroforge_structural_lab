@@ -1,6 +1,6 @@
 # Phase 3 feature removal
 
-For the eight original surfaces, selecting a feature shows the Phase 2 dimensions, connected region IDs and number of native CGAL patches touched. These describe the selected source faces. Feature extent and removal still use the picker and its existing geometry checks. The ridge and added-bump variants have no matching classification.
+For the eight original surfaces, selecting a feature shows the Phase 2 dimensions, connected region IDs and number of native CGAL patches touched. These describe the selected source faces. For the rib and femur this readout uses the CGAL-centred Phase 2 run. For pelvis and scapula it uses MATTopo-centred E17. Controls retain the earlier classification. The editor’s own medial-removal prototype uses its original MATTopo input. Feature extent and removal still use the picker and its existing geometry checks. The ridge and added-bump variants have no matching classification.
 
 The [single-click editor](http://127.0.0.1:63372/) accepts one point on the source surface. **Boundary offset** moves the orange outline along the mesh, as a percentage of the model diagonal. Drag left to shrink or right to extend. A positive offset also lets a point closer to the attachment select a protrusion that missed that point at zero. Release the slider to check removal.
 

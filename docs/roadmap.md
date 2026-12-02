@@ -37,6 +37,8 @@ MATTopo qualifies as the primary medial-sheet research candidate on seven primar
 
 ## Phase 2 — Dimensional classification
 
+Use the selected CGAL curve graphs for rib and femur and the selected MATTopo medial meshes for pelvis and scapula. The four-bone rerun recovered one compact femoral region and one shaft region. [Four-bone results and limits](phase3-results.md#current-four-bone-result) · [Current matrix](../benchmarks/dimensional-classification/metrics.csv)
+
 Classify the original solid before removing features. E17 gives each face an initial guide dimension. Vote by surface area inside each native CGAL shape-diameter patch, then join adjacent faces of equal dimension. Carry both the connected region IDs and the original patch IDs into Phase 3. Adjacent plate-like features can require separate treatment.
 
 E14–E19 ran on the eight original specimens and two analytic controls. Thickness-to-extent ratios passed six of eight original screens. The combined rule passed three and misclassified the ring and most of the branching tube. The scapular body and upper iliac wing generally received plate labels, with excess fragmentation on both specimens. [Results](phase3-results.md) · [Atlas](phase3-results.html) · [Experiment matrix](../benchmarks/phase3/metrics.csv)

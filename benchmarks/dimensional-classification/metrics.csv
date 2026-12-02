@@ -1,0 +1,5 @@
+specimen,extractor,regions,tiny_area,compact,compact_largest,compact_diameter,sweep,sweep_largest,sweep_diameter,plate,plate_largest,plate_diameter,coverage,agreement,transition_p95,target_area,coherent_region,full_coverage,fragmentation_ok,stable_area,stable_boundary,passed,initial_changed,final_changed
+rib,cgal,1,0.0,0.0,0.0,,1.0,0.9999999999999928,0.03123089794106427,0.0,0.0,,1.0,1.0,0.0,True,True,True,True,True,True,True,0.0,0.0
+femur,cgal,2,0.0,0.10961979505918644,0.10961979505918609,0.06623410912164882,0.8903802049408135,0.8903802049408144,0.048716047226993554,0.0,0.0,,1.0,1.0,0.0,True,True,True,True,True,True,True,0.3283005711219245,0.1822821803395947
+pelvis,mattopo,2,0.0073168275457069715,0.0,0.0,,0.007316827545706972,0.0073168275457069715,0.01372578848765609,0.992683172454293,0.9926831724542946,0.028133950239062896,1.0,1.0,0.0,True,True,True,True,True,True,True,0.0,0.0
+scapula,mattopo,1,0.0,0.0,0.0,,0.0,0.0,,1.0,1.0000000000000286,0.016578698979640163,1.0,1.0,0.0,True,True,True,True,True,True,True,0.0,0.0

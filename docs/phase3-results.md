@@ -1,6 +1,25 @@
 # Phase 2 · Dimensional classification
 
-**E17, thickness-to-extent ratios, passed six of the eight original benchmark cases. The combined E19 classifier passed three. The original comparison did not qualify an automatic method for the full inventory.** All six experiments ran on four bones, four original synthetic controls and two additional analytic controls. Each started from the reference solid and the original medial structure. The current handoff uses an area-weighted E17 vote in each native CGAL patch. Phase 3 receives the connected equal-dimension regions together with the underlying patch IDs. The filenames retain the original experiment numbering. [Open the live atlas](http://127.0.0.1:63371/phase2.html) · [Offline atlas](phase3-results.html) · [Run protocol](../experiments/phase3/protocol.json)
+## Current four-bone result
+
+Phase 2 uses the verified Phase 1 CGAL curve graph for the rib and femur, and the thinned MATTopo medial mesh for the hip bone and scapula. E17 estimates local dimension around the selected centres on the original solid. Each native CGAL shape-diameter patch takes the **area-weighted plurality** of its source-face E17 labels. Adjacent patches with the same winning dimension form a connected region. The original patch IDs remain available as candidate boundaries. [Live atlas](http://127.0.0.1:63371/phase2.html?specimen=femur) · [Face labels and region IDs](../benchmarks/dimensional-classification/face-labels.zip)
+
+| Specimen | Phase 1 structure | CGAL patches → final regions | 0D compact | 1D sweep | 2D sheet |
+|---|---|---:|---:|---:|---:|
+| Rib | CGAL, 197 centres | 4 → 1 | 0% | 100% | 0% |
+| Femur | CGAL, 151 centres | 4 → 2 | 10.96% | 89.04% | 0% |
+| Right hip bone (pelvis) | MATTopo, 2,187 centres | 3 → 2 | 0% | 0.73% | 99.27% |
+| Scapula | MATTopo, 2,378 centres | 12 → 1 | 0% | 0% | 100% |
+
+![Initial dimensions above and final dimensions with native CGAL patch boundaries below, on the four original bones.](../benchmarks/dimensional-classification/anatomical-dimensions.png)
+
+Shares are fractions of original surface area. With CGAL, 32.83% of femoral surface area changed its initial E17 dimension relative to MATTopo and 18.23% changed its final dimension. The new compact region contains the entire exploratory head-cap mask. The prescribed shaft mask lies entirely in the sweep. Patch 3 has a narrow win for sweep (38.05%), ahead of compact (34.10%) and sheet (27.84%). An independently annotated head–neck boundary would be needed to establish its anatomical accuracy. [Patch votes](../benchmarks/dimensional-classification/patches.csv) · [Zone measurements](../benchmarks/dimensional-classification/zones.csv)
+
+All four final face maps were identical between the nominal and finer shifted grid. All four passed the existing broad regional screens. The scapula still receives one sheet label across the blade and processes. No anatomical separation or Phase 4 coordinate edit was tested here. The frozen Phase 4 atlas retains its earlier inputs. [Experiment matrix](../benchmarks/dimensional-classification/metrics.csv) · [Two-run verification, input and software hashes](../benchmarks/dimensional-classification/manifest.json)
+
+## Earlier six-method comparison
+
+**E17, thickness-to-extent ratios, passed six of the eight original benchmark cases. The combined E19 classifier passed three. The original comparison did not qualify an automatic method for the full inventory.** All six experiments ran on four bones, four original synthetic controls and two additional analytic controls. Each started from the reference solid and the original medial structure. The filenames retain the original experiment numbering. [Open the live atlas](http://127.0.0.1:63371/phase2.html) · [Offline atlas](phase3-results.html) · [Run protocol](../experiments/phase3/protocol.json)
 
 ## What dimension did a region receive?
 

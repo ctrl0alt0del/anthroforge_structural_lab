@@ -22,12 +22,16 @@ table{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%}td,t
 <h1>Phase 2 · Dimensional classification</h1>
 <p class="lead">Which guide describes this part of the bone? A point locates a compact body (0D). A curve runs along a shaft (1D). A sheet spans the length and width of a blade (2D). <a href="#guide-examples">See the three guides</a>.</p>
 <div class="controls"><label>Specimen <select id="specimen"></select></label><label>Camera <select id="camera"><option value="0">Broad view</option><option value="1">Oblique view</option></select></label></div>
+<p id="route"></p>
 <p class="instructions"><strong>Click a part of the bone</strong> to read both predictions at that point. The outline encloses the selected connected region. Each panel initially selects its largest visible region.</p>
 <div class="legend" aria-label="Structural classes"><span><i class="swatch" style="background:#9969b3"></i>Compact · 0D</span><span><i class="swatch" style="background:#d88539"></i>Sweep · 1D</span><span><i class="swatch" style="background:#319b8a"></i>Plate · 2D</span></div>
 <div class="pair"><article><label>Left <select id="left"></select></label><div class="stage"><img id="image-left" alt=""><canvas id="overlay-left" aria-hidden="true"></canvas></div>
 <div class="inspect" id="inspect-left"><label>Region <select id="region-left" aria-label="Left predicted region"></select></label><p id="readout-left" aria-live="polite"></p></div><p id="caption-left"></p></article>
 <article><label>Right <select id="right"></select></label><div class="stage"><img id="image-right" alt=""><canvas id="overlay-right" aria-hidden="true"></canvas></div>
 <div class="inspect" id="inspect-right"><label>Region <select id="region-right" aria-label="Right predicted region"></select></label><p id="readout-right" aria-live="polite"></p></div><p id="caption-right"></p></article></div>
+<h2>Current results across the four bones</h2>
+<div class="scroll"><table><thead><tr><th>Specimen</th><th>Structural input</th><th>Candidate patches</th><th>Final regions</th><th>0D compact</th><th>1D sweep</th><th>2D sheet</th></tr></thead><tbody id="current-bones"></tbody></table></div>
+<p>Each share is a percentage of the original surface area. The compact femoral region contains the full exploratory head-cap mask. Its anatomical boundary still needs independent validation.</p>
 <h2 id="guide-examples">What 0D, 1D and 2D describe</h2>
 <img class="guides" src="data:image/png;base64,/*GUIDE_IMAGE*/" alt="A point at the centre of a sphere, a centreline inside a curved tube, and a triangulated middle sheet inside a bent plate.">
 <p>These are the known guides used to generate three controls. On a bone, the label gives the predicted guide type for the outlined region. A face can receive a 1D prediction even though the triangle itself is two-dimensional.</p>
@@ -37,7 +41,7 @@ table{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%}td,t
 <h2>Did the expected feature receive the right class?</h2>
 <div class="scroll"><table><thead><tr id="zones-head"></tr></thead><tbody id="zones"></tbody></table></div>
 <p>Inspect the evaluation mask with <strong>Evaluation zones</strong> in either view. The bone masks are broad atlas-coordinate checks. Their boundaries have no independent anatomical annotation. The femoral head cap is exploratory. The other masks enter the acceptance screen.</p>
-<h2>What the comparison established</h2>
+<h2>What the original six-method comparison established</h2>
 <p><strong>E17, local thickness and extent, passed six of eight original cases.</strong> It recovered the entire synthetic ring as a sweep and 97.7% of the upper hip-bone wing as plate. It reached only 75.2% correct on the branching tube and 75.2% on the inferior scapular body. E19 reached 89.0% plate on the latter, but scattered small regions exceeded the fragmentation limit on both flat bones.</p>
 <p><strong>A stable label can be wrong.</strong> E19 classified 97.6% of the ring as compact and reproduced that assignment on the second grid. Switch the ring to <strong>E16 selected scale</strong>. At the largest tested radius, PCA labelled the entire ring sweep. E16 chose the smallest radius for 97.0% of its area. That neighborhood usually fits inside the solid tube and samples an almost spherical volume. It gives strong compact evidence even though the whole tube follows a circular sweep. <a href="?specimen=ring&amp;left=E16&amp;right=pca16">Compare adaptive and large-radius PCA on the ring</a>.</p>
 <p><strong>Connectivity inherits the extractor’s representation.</strong> On the eight originals, CGAL connectivity labelled the entire surface sweep when projected from curve graphs. The MATTopo incidence rule labelled the eight original surfaces plate. The source-face maps show whether volume and thickness evidence can recover the missing distinctions.</p>
@@ -49,23 +53,29 @@ table{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%}td,t
 <details><summary>Methods, acceptance criteria and source data</summary>
 <p>E14 uses incident medial faces, free edges and isolated vertices. E15 uses local volume covariance at 8% of the diagonal. E16 selects the minimum-entropy dimensional score across radii of 4%, 8% and 16%. E17 compares three robust local spans with the medial diameter. E18 uses official CGAL shape-diameter segmentation, then names each patch by its area-weighted E15 scores. Native SDF patches are also viewable. E19 combines connectivity, multiscale PCA, thickness and SDF evidence and regularizes the labels across source-face adjacency.</p>
 <p>The screen requires 80% correctly classified evaluation area, 70% within one connected correct region, full label coverage, at most 5% area in small regions, at least 95% grid agreement, and a 95th-percentile boundary displacement of at most 2.5% of the diagonal. These provisional settings preceded classification. They apply to this sample of four bones, four original synthetic controls and two analytic supplemental controls.</p>
-<p>The original MATTopo centres and the reference solids were reused. The current handoff gives Phase 3 the connected E17-by-CGAL-patch dimensions and the underlying patch boundaries. Bone names and anatomical masks entered evaluation only. No bone surface was removed, fitted, or edited during classification.</p>
-<p>BodyParts3D, © The Database Center for Life Science, CC BY 4.0. <a href="https://github.com/ctrl0alt0del/anthroforge_structural_lab/blob/main/inventory/ATTRIBUTION.md">Attribution</a> · <a href="https://isprs-archives.copernicus.org/articles/XXXVIII-5-W12/97/">Dimensional PCA</a> · <a href="https://doc.cgal.org/5.4/Surface_mesh_segmentation/index.html">CGAL shape-diameter segmentation</a> · <a href="https://github.com/ctrl0alt0del/anthroforge_structural_lab/tree/main/benchmarks/phase3">Measurements and face labels</a> · <a href="https://github.com/ctrl0alt0del/anthroforge_structural_lab/tree/main/experiments/phase3">Protocol and reproduction</a></p></details>
+<p>The original six-method comparison used MATTopo on all four bones. Current Phase 2 uses CGAL graph centres for the rib and femur, and MATTopo for the hip bone and scapula. Source faces take the E17 label of the nearest centre. An area-weighted E17 vote in each native CGAL patch defines its dimension. Connected patches with equal dimensions form the final regions. Phase 3 also receives the retained candidate boundaries. Bone names and anatomical masks entered evaluation only. No bone surface was removed, fitted, or edited during classification.</p>
+<p>BodyParts3D, © The Database Center for Life Science, CC BY 4.0. <a href="https://github.com/ctrl0alt0del/anthroforge_structural_lab/blob/main/inventory/ATTRIBUTION.md">Attribution</a> · <a href="https://isprs-archives.copernicus.org/articles/XXXVIII-5-W12/97/">Dimensional PCA</a> · <a href="https://doc.cgal.org/5.4/Surface_mesh_segmentation/index.html">CGAL shape-diameter segmentation</a> · <a href="https://github.com/ctrl0alt0del/anthroforge_structural_lab/tree/main/benchmarks/dimensional-classification">Current measurements and face labels</a> · <a href="https://github.com/ctrl0alt0del/anthroforge_structural_lab/tree/main/benchmarks/phase3">Original six-method comparison</a> · <a href="https://github.com/ctrl0alt0del/anthroforge_structural_lab/tree/main/experiments/phase3">Protocol and reproduction</a></p></details>
 </main><script>
 const cases=/*PHASE3_DATA*/;
 const names={E14:"E14 · Connectivity",E15:"E15 · Local volume PCA",E16:"E16 · Multiscale PCA",E17:"E17 · Thickness and extent",E18:"E18 · Shape diameter",E19:"E19 · Combined",source:"Source surface",zone:"Evaluation zones",sdf:"Native SDF patches",scale:"E16 selected scale",E19_unregularized:"E19 before regularization",pca4:"Volume PCA · 4% radius",pca16:"Volume PCA · 16% radius"};
 const methods=Object.keys(names).slice(0,6);
+const currentNames={currentE17:"Current · Initial E17",currentFinal:"Current · Patch vote and boundaries",previousFinal:"Previous · MATTopo patch vote"};
+Object.assign(names,currentNames);
 const order=["rib","femur","scapula","pelvis","curved_tube","bent_plate","branch","ring","sphere","bulb_sweep"];
 const el=id=>document.getElementById(id);
 const pct=n=>(100*Number(n)).toFixed(1)+"%";
 const cells=values=>"<tr>"+values.map(v=>"<td>"+v+"</td>").join("")+"</tr>";
 function options(id,values,display,selected){
  const select=el(id);
+ select.replaceChildren();
  values.forEach(k=>select.add(new Option(display(k),k)));
  const requested=new URLSearchParams(location.search).get(id);
  select.value=values.includes(requested)?requested:selected;
 }
 function caption(key,data){
+ if(key==="currentE17") return "Initial dimension estimated from the local solid around each "+extractor(data)+" centre.";
+ if(key==="currentFinal") return "Area-weighted E17 vote in each patch. Dark lines mark visible changes of native CGAL patch, including within one dimension.";
+ if(key==="previousFinal") return "Earlier all-MATTopo result, using the same E17 rule and the same CGAL patches.";
  if(key==="source") return "Original reference triangles, shown in the same camera as the labels.";
  if(key==="zone") return "Expected class is shown inside the evaluation masks. Grey marks unscored area.";
  if(key==="sdf") return data.native+" native connected CGAL patches. Colours identify patches within this specimen.";
@@ -83,13 +93,27 @@ function panel(side,data){
  inspectPanel(side,key,data);
 }
 function tables(data){
- el("result").innerHTML=methods.map(k=>{const m=data.metrics[k];return cells([names[k],pct(m.compact),pct(m.sweep),pct(m.plate),m.regions,pct(m.tiny_area),pct(m.agreement)]);}).join("");
+ const rows=data.route?[...Object.keys(currentNames),...methods]:methods;
+ el("result").innerHTML=rows.map(k=>{const m=data.metrics[k];return cells([names[k],pct(m.compact),pct(m.sweep),pct(m.plate),m.regions,pct(m.tiny_area),pct(m.agreement)]);}).join("");
  const zones=data.zones.filter(z=>z.method==="E19");
  el("zones-head").innerHTML=["Method",...zones.map(z=>z.zone+" · "+z.expected)].map(t=>"<th>"+t+"</th>").join("");
- el("zones").innerHTML=methods.map(k=>cells([names[k],...data.zones.filter(z=>z.method===k).map(z=>pct(z.correct))])).join("");
+ el("zones").innerHTML=rows.map(k=>cells([names[k],...data.zones.filter(z=>z.method===k).map(z=>pct(z.correct))])).join("");
 }
+function extractor(data){return data.route.extractor==="cgal"?"CGAL graph":"MATTopo medial mesh";}
+function setLayers(){
+ const data=cases[el("specimen").value];
+ const keys=data.route?[...Object.keys(currentNames),...Object.keys(names).filter(k=>!(k in currentNames))]:Object.keys(data.views);
+ for(const [side,start,legacy] of [["left","currentE17","E17"],["right","currentFinal","E19"]]){
+   const previous=el(side).value;
+   const selected=keys.includes(previous) && Boolean(data.route)===lastRouted?previous:(data.route?start:legacy);
+   options(side,keys,k=>data.route && methods.includes(k)?"Original · "+names[k]:names[k],selected);
+ }
+ lastRouted=Boolean(data.route);
+}
+let lastRouted=null;
 function update(){
  const data=cases[el("specimen").value];
+ el("route").textContent=data.route?data.title+" · "+extractor(data)+" · "+data.route.centres.toLocaleString()+" centres · "+data.route.patches+" candidate CGAL patches.":"Control from the original six-method comparison.";
  el("case-title").textContent=data.title;
  panel("left",data);
  panel("right",data);
@@ -100,9 +124,13 @@ function passing(keys,method){
 }
 /*REGION_INSPECTOR*/
 ["left","right"].forEach(wireInspector);
-options("specimen",order,k=>cases[k].title,"scapula");
-options("left",Object.keys(names),k=>names[k],"E17");
-options("right",Object.keys(names),k=>names[k],"E19");
+options("specimen",order,k=>cases[k].title,"femur");
+setLayers();
+el("specimen").addEventListener("change",setLayers);
+el("current-bones").innerHTML=order.filter(k=>cases[k].route).map(k=>{
+ const data=cases[k],m=data.metrics.currentFinal;
+ return cells([data.title,extractor(data),data.native,m.regions,pct(m.compact),pct(m.sweep),pct(m.plate)]);
+}).join("");
 el("totals").innerHTML=methods.map(k=>cells([names[k],passing(order.slice(0,8),k),passing(order.slice(8),k)])).join("");
 ["specimen","camera","left","right"].forEach(k=>el(k).addEventListener("change",update));
 update();
