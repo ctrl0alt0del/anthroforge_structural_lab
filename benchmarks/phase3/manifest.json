@@ -1,0 +1,343 @@
+{
+  "cases": [
+    {
+      "specimen": "bent_plate",
+      "surface": "benchmarks\\phase0-v2\\meshes\\bent_plate\\baseline.obj",
+      "surface_sha256": "4761b01551d1765dcb6a5fdf9154d37289753c21488b02645b9725d36d90e261",
+      "medial": "runs\\phase2-final\\bent_plate-mattopo-baseline\\original.ma",
+      "medial_sha256": "1eb980b233530d042a0742fff9627a3115f2a6ba071edc2e3c8e8932dddcc945",
+      "sdf_sha256": "0a82d010570bc42db9a6ab1b4be11a58d8d5ff86680b4dbc526039423df063b3",
+      "faces": 304,
+      "centres": 2330,
+      "segments": 1,
+      "grids": [
+        {
+          "sweeps": 1,
+          "converged": true,
+          "volume_samples": 59777,
+          "scale_unresolved": 0
+        },
+        {
+          "sweeps": 2,
+          "converged": true,
+          "volume_samples": 130601,
+          "scale_unresolved": 0
+        }
+      ],
+      "seconds": 5.997457299999951,
+      "cgal_ma_sha256": "44a5d2fca115abfeb4e333d0b3d912cb2392f34f5ae7f23c5502d2343c6e7cf8",
+      "cgal_connectivity_area": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "specimen": "branch",
+      "surface": "benchmarks\\phase0-v2\\meshes\\branch\\baseline.obj",
+      "surface_sha256": "3de373a91a24eee4128cef3716f876a14910c1f47ccb3a248455ca44ea1e33a5",
+      "medial": "runs\\phase2-final\\branch-mattopo-baseline\\original.ma",
+      "medial_sha256": "2e151045c32ba7e85474a7bbe18dd750aa709f0b9e9565028362f32d106a998d",
+      "sdf_sha256": "3caefe1152103912798e764653225eb9d16de22ed6da1b5e15864653c25f205e",
+      "faces": 13236,
+      "centres": 1290,
+      "segments": 2,
+      "grids": [
+        {
+          "sweeps": 3,
+          "converged": true,
+          "volume_samples": 60602,
+          "scale_unresolved": 0
+        },
+        {
+          "sweeps": 3,
+          "converged": true,
+          "volume_samples": 133604,
+          "scale_unresolved": 0
+        }
+      ],
+      "seconds": 8.502191800000219,
+      "cgal_ma_sha256": "039d3db7368f3b6a4c607e8316ad52e0fac1f1943478856b0cac9054a6a03061",
+      "cgal_connectivity_area": [
+        0.0,
+        0.9999999999999921,
+        0.0
+      ]
+    },
+    {
+      "specimen": "curved_tube",
+      "surface": "benchmarks\\phase0-v2\\meshes\\curved_tube\\baseline.obj",
+      "surface_sha256": "3ddd970138ed02defce512c1c25b9ff052c475647dfd10b52f56b7ff07e200e7",
+      "medial": "runs\\phase2-final\\curved_tube-mattopo-baseline\\original.ma",
+      "medial_sha256": "11bbf9e944aae89881035e3909c9e1708303f7c600e2dfbee3a39b33f80099e8",
+      "sdf_sha256": "9625771cb8fc27c7ce787456c7573dca6af18ece80862d50a64dee7e7ce702e9",
+      "faces": 1968,
+      "centres": 1312,
+      "segments": 2,
+      "grids": [
+        {
+          "sweeps": 5,
+          "converged": true,
+          "volume_samples": 13887,
+          "scale_unresolved": 0
+        },
+        {
+          "sweeps": 5,
+          "converged": true,
+          "volume_samples": 30457,
+          "scale_unresolved": 0
+        }
+      ],
+      "seconds": 2.1578058000004603,
+      "cgal_ma_sha256": "9468601ed297d2931fac778ed3d21d41bf10e5337aa04dbbaa74b18fa17e9964",
+      "cgal_connectivity_area": [
+        0.0,
+        1.0000000000000007,
+        0.0
+      ]
+    },
+    {
+      "specimen": "ring",
+      "surface": "benchmarks\\phase0-v2\\meshes\\ring\\baseline.obj",
+      "surface_sha256": "a4282c8162d010f4a416d426bf95630199d366ef858474beb7e99215c46338fb",
+      "medial": "runs\\phase2-final\\ring-mattopo-baseline\\original.ma",
+      "medial_sha256": "09733699eaf4cf1ddaa6f51e07d27ff2ffa0225f349df7c64f9533ebb5c88826",
+      "sdf_sha256": "5414aec04af7d3297550dbbcfe3b177738b91332effdb1d375c52a4fa7f6e385",
+      "faces": 5120,
+      "centres": 1696,
+      "segments": 1,
+      "grids": [
+        {
+          "sweeps": 4,
+          "converged": true,
+          "volume_samples": 113660,
+          "scale_unresolved": 0
+        },
+        {
+          "sweeps": 4,
+          "converged": true,
+          "volume_samples": 252252,
+          "scale_unresolved": 0
+        }
+      ],
+      "seconds": 13.400510699999359,
+      "cgal_ma_sha256": "172f55b7bbfa1962e92e2c1edd52e974e2dc58a4b04e220a604515ff973f9dd4",
+      "cgal_connectivity_area": [
+        0.0,
+        1.0000000000000078,
+        0.0
+      ]
+    },
+    {
+      "specimen": "rib",
+      "surface": "benchmarks\\phase0-v2\\meshes\\rib\\baseline.obj",
+      "surface_sha256": "095819431dd47c2d7d4d4b5a98cdd9e27246b1d831a047ec2869438d68d320fa",
+      "medial": "runs\\phase2-final\\rib-mattopo-baseline\\original.ma",
+      "medial_sha256": "0639fa7ecefac31679515d49c2ea02af1f1550c306bee8cb4f19e47fd7e802c8",
+      "sdf_sha256": "f0b13ca40268abd979daae17aad8a2ccb23d613e8536a8f9181de4f3288bf1bd",
+      "faces": 41634,
+      "centres": 2327,
+      "segments": 4,
+      "grids": [
+        {
+          "sweeps": 3,
+          "converged": true,
+          "volume_samples": 8128,
+          "scale_unresolved": 0
+        },
+        {
+          "sweeps": 3,
+          "converged": true,
+          "volume_samples": 17813,
+          "scale_unresolved": 0
+        }
+      ],
+      "seconds": 2.920196200000646,
+      "cgal_ma_sha256": "3e8c3a0bc4955e4c28af966ab297123e2f2571fd12f7740a2fcff39044620c85",
+      "cgal_connectivity_area": [
+        0.0,
+        0.9999999999999928,
+        0.0
+      ]
+    },
+    {
+      "specimen": "femur",
+      "surface": "benchmarks\\phase0-v2\\meshes\\femur\\baseline.obj",
+      "surface_sha256": "74365bfe4e9eec9be406a6c7f4edaa1a0196f56c979f6adaf4f4241af9b05647",
+      "medial": "runs\\phase2-final\\femur-mattopo-baseline\\original.ma",
+      "medial_sha256": "94da4afc88219bc3690368f35a60e0e913bfbae4507a18a3bc37dba7cfa1e94d",
+      "sdf_sha256": "572dce65f7f2a3610805d8a680471bad068ad895d5cb790945cc7bd773c9659d",
+      "faces": 12990,
+      "centres": 2221,
+      "segments": 4,
+      "grids": [
+        {
+          "sweeps": 6,
+          "converged": true,
+          "volume_samples": 20368,
+          "scale_unresolved": 0
+        },
+        {
+          "sweeps": 11,
+          "converged": true,
+          "volume_samples": 44872,
+          "scale_unresolved": 0
+        }
+      ],
+      "seconds": 5.532602199999928,
+      "cgal_ma_sha256": "af2d257113f980c61f35e98bbfbdc797f30079b9e0930d3ec72d4378edb46fa4",
+      "cgal_connectivity_area": [
+        0.0,
+        0.9999999999999984,
+        0.0
+      ]
+    },
+    {
+      "specimen": "pelvis",
+      "surface": "benchmarks\\phase0-v2\\meshes\\pelvis\\baseline.obj",
+      "surface_sha256": "0c7f8ec63d7b2dc6904796ded80eb9e276ca0e5ae5bc28db811e6550a21c1ff4",
+      "medial": "runs\\phase2-final\\pelvis-mattopo-baseline\\original.ma",
+      "medial_sha256": "876d9089c7f808d87efc2b44caa33a8eb4acfb989de30beec13b32217d42a986",
+      "sdf_sha256": "32d11f5693668ad6cbdcd19a120ae60c2414985ca5c898921ab54fb4adb020bb",
+      "faces": 9716,
+      "centres": 2187,
+      "segments": 3,
+      "grids": [
+        {
+          "sweeps": 7,
+          "converged": true,
+          "volume_samples": 51309,
+          "scale_unresolved": 0
+        },
+        {
+          "sweeps": 7,
+          "converged": true,
+          "volume_samples": 112731,
+          "scale_unresolved": 0
+        }
+      ],
+      "seconds": 7.666743599999791,
+      "cgal_ma_sha256": "0f3d695fd32bfd0797ce3c5f94f1a347949685e32d746ed3becc9bd49105e142",
+      "cgal_connectivity_area": [
+        0.0,
+        1.0000000000000022,
+        0.0
+      ]
+    },
+    {
+      "specimen": "scapula",
+      "surface": "benchmarks\\phase0-v2\\meshes\\scapula\\baseline.obj",
+      "surface_sha256": "c11f4d9cefa775be6962e8c8354ce80d45c9e7e5b332f8b2e290571eeeeab6d3",
+      "medial": "runs\\phase2-final\\scapula-mattopo-baseline\\original.ma",
+      "medial_sha256": "220a7e409cd402e77d876ec610e9b78ac8402fa862a4e8be210c0e42747beb95",
+      "sdf_sha256": "37b7423d585831c0fd5c1bd080ebb0961cee912d59460cbae6fb0ff0990fa9d5",
+      "faces": 113256,
+      "centres": 2378,
+      "segments": 12,
+      "grids": [
+        {
+          "sweeps": 5,
+          "converged": true,
+          "volume_samples": 27373,
+          "scale_unresolved": 0
+        },
+        {
+          "sweeps": 6,
+          "converged": true,
+          "volume_samples": 60288,
+          "scale_unresolved": 0
+        }
+      ],
+      "seconds": 6.716847299999245,
+      "cgal_ma_sha256": "ff36e48a0f196fd8609824ee9cb61ea2365ab6eb6c6eb9ee45a20e0debc6b8b0",
+      "cgal_connectivity_area": [
+        0.0,
+        1.0000000000000286,
+        0.0
+      ]
+    },
+    {
+      "specimen": "sphere",
+      "surface": "runs\\phase3-controls-v1\\sphere.obj",
+      "surface_sha256": "4f053dbec90cab359737a7ae39947c7759bff5fc490006c4fd49e5f61023bc07",
+      "medial": "runs\\phase3-controls-v1\\sphere.ma",
+      "medial_sha256": "c6d8a41acb5c09b2194849a2ba69e8b5cda8338e6e21c92168982b22bcc4cbdd",
+      "sdf_sha256": "ae315f45d26509a9fd1f79caad9a94a2deafce5dca4d4b70493ed9f19ed981f5",
+      "faces": 1280,
+      "centres": 1,
+      "segments": 1,
+      "grids": [
+        {
+          "sweeps": 1,
+          "converged": true,
+          "volume_samples": 409175,
+          "scale_unresolved": 0
+        },
+        {
+          "sweeps": 1,
+          "converged": true,
+          "volume_samples": 899052,
+          "scale_unresolved": 0
+        }
+      ],
+      "seconds": 0.329684699999234
+    },
+    {
+      "specimen": "bulb_sweep",
+      "surface": "runs\\phase3-controls-v1\\bulb_sweep.obj",
+      "surface_sha256": "aab64807681296957b8dfd5309b3a4c46c6e4e9f633a7f944bcc496c8758b5c6",
+      "medial": "runs\\phase3-controls-v1\\bulb_sweep.ma",
+      "medial_sha256": "cb53d1a6a350a6617085bc193059c4c0ae6f4f3c6b0182e85d3eb8f33f8bc946",
+      "sdf_sha256": "5f2af4f54b80b4c10daf24304a414ba11ca4a6c4dc0e7ff681f500ffc3423e29",
+      "faces": 9504,
+      "centres": 49,
+      "segments": 2,
+      "grids": [
+        {
+          "sweeps": 1,
+          "converged": true,
+          "volume_samples": 125686,
+          "scale_unresolved": 0
+        },
+        {
+          "sweeps": 1,
+          "converged": true,
+          "volume_samples": 276529,
+          "scale_unresolved": 0
+        }
+      ],
+      "seconds": 0.634439200000088
+    }
+  ],
+  "python": "3.10.6",
+  "platform": "Windows-10-10.0.26320-SP0",
+  "packages": {
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "trimesh": "4.12.2",
+    "vtk": "9.7.2"
+  },
+  "source_sha256": {
+    "protocol.json": "ab40b799d2e28f9bece66009ec45a1f12beb6a9338f453186d453509b7b7992b",
+    "classification.py": "3111f4fa952a903b41cc1570715e840fb8f0b09848d9173d4634027bdc2f80d3",
+    "controls.py": "87a4d47d108726a6b50d7853e0e89bdee3937dd4c0214980c30aace8c52d38bf",
+    "metrics.py": "a99f71d67e136bf2397a9dc037457c026b9770e167828973ea6e829594dcc07f",
+    "run.py": "5407334c9a072f3bf37888a31380d6881225696768ad8b43971156ba3474c51e",
+    "sdf.cpp": "f281bbaf0adfeb31ce5e47ffa995a694aa5c7b958dd74b266d493068cf6c7dee",
+    "run_sdf.sh": "bfcc307067f860453f4ae0c4625477ae91e3232542984243b3045e6e4e38a1a9"
+  },
+  "arrays_sha256": {
+    "bent_plate": "e57ec0bfb214a7f74534b87c480e954382fc40ba216f93463cf2b8bc56e1ba44",
+    "branch": "e2d61fd7c5d88c045ad5f2d0db3379de4045777534622ee296889bff9a7e8728",
+    "curved_tube": "5e8b3295445713099abb7dc26913e34914fd258be0df12d4d9ec7c89e510b0eb",
+    "ring": "fbabe26dcaafba9d05aa2e2120c4e71ab9bb0e6fdd854870f394c6cf0c4b37e8",
+    "rib": "1203a770f4e93bc2b33098e6f75f1f846f9917fd03d6351233d2362beb2b5737",
+    "femur": "d26fbd160d96d3eea920cfa2272a648de13652eff2205d8a54fb38c66c06742e",
+    "pelvis": "c033f4890dbd5058702e5236d8a5ebbea302428a99cf3091b35af50dfb55106a",
+    "scapula": "ad8750a948ef17707ecc6012688bbf9821bea530df80e75e20f600fe8fd12d6a",
+    "sphere": "fe566f42d6938d4767ef6f14cc67e953ce0d8f4802a68bd945983b21201c9f95",
+    "bulb_sweep": "28ab6c2a225beffd3a6c57be2acfe5fe315dca0526933f4fea6716c34e863289"
+  },
+  "repeat": "All saved arrays and both metric tables matched across two complete runs.",
+  "archive_sha256": "e54e46dfddf3bd58d9d47ea141f8e70e6f3cd57dad35d78f916b26caa2bc56a5"
+}

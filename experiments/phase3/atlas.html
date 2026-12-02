@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phase 3 · Structural classification</title>
+<style>
+:root{color-scheme:light;--ink:#1b3530;--paper:#f8f8f2;--line:#ced6ca;--teal:#216e62}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.55 "Inter",Arial,sans-serif}
+main{max-width:1240px;margin:auto;padding:32px clamp(16px,4vw,58px) 64px}header{padding:14px clamp(16px,5vw,80px);background:#193d37;color:white;font-weight:600}
+h1,h2{font-family:"Hedvig Letters Serif",Georgia,serif;line-height:1.15}h1{font-size:clamp(40px,5vw,70px);font-weight:500;letter-spacing:-.04em;margin:0 0 16px}
+h2{font-size:clamp(25px,3vw,36px);font-weight:500;margin:38px 0 12px}p{max-width:83ch}a{color:var(--teal)}
+.lead{font-size:20px}.controls,.legend{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center;margin:18px 0}
+label{display:inline-flex;align-items:center;gap:8px;font-weight:600}select{font:inherit;background:white;color:var(--ink);padding:.4em .65em;border:1px solid #80988d;border-radius:4px;max-width:100%}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}article{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fafbf7}
+article label,article p{margin:12px 14px}article img{display:block;width:100%;height:auto;aspect-ratio:1.48;background:var(--paper)}article p{font-size:14px;min-height:3em}
+.swatch{width:.9em;height:.9em;border-radius:2px;display:inline-block;margin-right:.35em}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%}td,th{padding:.5em .7em;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}td:first-child,th:first-child{text-align:left}th{background:#e8eee5;font-size:14px}
+.scroll{overflow:auto}details{border-bottom:1px solid var(--line);padding:12px 0}summary{font-weight:600;cursor:pointer}
+@media(max-width:700px){.pair{grid-template-columns:1fr}article label{flex-wrap:wrap}main{padding-top:22px}.lead{font-size:18px}}
+</style></head><body><header>AnthroForge Structural Lab</header><main>
+<h1>Phase 3 · Structural classification</h1>
+<p class="lead">Which parts of a bone can be described by a compact primitive, a sweep along a curve, or a plate? Six methods classified the same source surfaces. None passed all eight benchmark specimens.</p>
+<div class="controls"><label>Specimen <select id="specimen"></select></label><label>Camera <select id="camera"><option value="0">Broad view</option><option value="1">Oblique view</option></select></label></div>
+<div class="legend" aria-label="Structural classes"><span><i class="swatch" style="background:#9969b3"></i>Compact · 0D</span><span><i class="swatch" style="background:#d88539"></i>Sweep · 1D</span><span><i class="swatch" style="background:#319b8a"></i>Plate · 2D</span></div>
+<div class="pair"><article><label>Left <select id="left"></select></label><img id="image-left" alt=""><p id="caption-left"></p></article>
+<article><label>Right <select id="right"></select></label><img id="image-right" alt=""><p id="caption-right"></p></article></div>
+<h2>Results on <span id="case-title"></span></h2>
+<div class="scroll"><table><thead><tr><th>Method</th><th>Compact</th><th>Sweep</th><th>Plate</th><th>Regions</th><th>Area in small regions</th><th>Grid agreement</th></tr></thead><tbody id="result"></tbody></table></div>
+<p>Class shares use source surface area. A region consists of adjacent faces with the same label. A small region occupies less than 1% of the specimen. Grid agreement measures how much area kept its label when the volume grid changed from 160 to 208 samples per diagonal and shifted half a cell.</p>
+<h2>Did the expected feature receive the right class?</h2>
+<div class="scroll"><table><thead><tr id="zones-head"></tr></thead><tbody id="zones"></tbody></table></div>
+<p>Inspect the evaluation mask with <strong>Evaluation zones</strong> in either view. The bone masks are broad atlas-coordinate checks. Their boundaries have no independent anatomical annotation. The femoral head cap is exploratory. The other masks enter the acceptance screen.</p>
+<h2>What the comparison established</h2>
+<p><strong>E17, local thickness and extent, passed six of eight original cases.</strong> It recovered the entire synthetic ring as a sweep and 97.7% of the upper hip-bone wing as plate. It reached only 75.2% correct on the branching tube and 75.2% on the inferior scapular body. E19 reached 89.0% plate on the latter, but scattered small regions exceeded the fragmentation limit on both flat bones.</p>
+<p><strong>A stable label can be wrong.</strong> E19 classified 97.6% of the ring as compact and reproduced that assignment on the second grid. Switch the ring to <strong>E16 selected scale</strong>. At the largest tested radius, PCA labelled the entire ring sweep. E16 chose the smallest radius for 97.0% of its area. That neighborhood usually fits inside the solid tube and samples an almost spherical volume. It gives strong compact evidence even though the whole tube follows a circular sweep. <a href="?specimen=ring&amp;left=E16&amp;right=pca16">Compare adaptive and large-radius PCA on the ring</a>.</p>
+<p><strong>Connectivity inherits the extractor’s representation.</strong> On the eight originals, CGAL connectivity labelled the entire surface sweep when projected from curve graphs. The MATTopo incidence rule labelled the eight original surfaces plate. The source-face maps show whether volume and thickness evidence can recover the missing distinctions.</p>
+<div class="scroll"><table><thead><tr><th>Method</th><th>Original cases passing / 8</th><th>Additional controls passing / 2</th></tr></thead><tbody id="totals"></tbody></table></div>
+<h2>Can opposite walls locate a plate’s middle?</h2>
+<p>On the synthetic bent plate, the 95th-percentile distance to the known generating sheet was <strong>0.32% of the specimen diagonal</strong> for opposing-wall ray midpoints and <strong>1.50%</strong> for equally many samples from the raw MATTopo triangles. In the reverse direction the distances were 1.15% and 1.23%. Valid opposite-wall pairs covered 86.2% of sampled starts. This measures point location and coverage. A connected, editable mid-surface still needs construction and validation.</p>
+<p>Opposing-wall pairs were found at 87.8% of sampled starts in the inferior scapular body and 86.7% in the upper hip-bone wing. Their midpoint-to-raw-sheet distances at the 95th percentile were 0.24% and 0.44% of the specimen diagonal. Neither bone has an independently measured middle surface here.</p>
+<details><summary>Methods, acceptance criteria and source data</summary>
+<p>E14 uses incident medial faces, free edges and isolated vertices. E15 uses local volume covariance at 8% of the diagonal. E16 selects the minimum-entropy dimensional score across radii of 4%, 8% and 16%. E17 compares three robust local spans with the medial diameter. E18 uses official CGAL shape-diameter segmentation, then names each patch by its area-weighted E15 scores. Native SDF patches are also viewable. E19 combines connectivity, multiscale PCA, thickness and SDF evidence and regularizes the labels across source-face adjacency.</p>
+<p>The screen requires 80% correctly classified evaluation area, 70% within one connected correct region, full label coverage, at most 5% area in small regions, at least 95% grid agreement, and a 95th-percentile boundary displacement of at most 2.5% of the diagonal. These provisional settings preceded classification. They apply to this sample of four bones, four original synthetic controls and two analytic supplemental controls.</p>
+<p>The original MATTopo centres and the reference solids were reused. Phase 2 automatic simplification remains unqualified. Bone names and anatomical masks entered evaluation only. No bone surface was removed, fitted, or edited in Phase 3.</p>
+<p>BodyParts3D, © The Database Center for Life Science, CC BY 4.0. <a href="https://github.com/ctrl0alt0del/anthroforge_structural_lab/blob/main/inventory/ATTRIBUTION.md">Attribution</a> · <a href="https://isprs-archives.copernicus.org/articles/XXXVIII-5-W12/97/">Dimensional PCA</a> · <a href="https://doc.cgal.org/5.4/Surface_mesh_segmentation/index.html">CGAL shape-diameter segmentation</a> · <a href="https://github.com/ctrl0alt0del/anthroforge_structural_lab/tree/main/benchmarks/phase3">Measurements and face labels</a> · <a href="https://github.com/ctrl0alt0del/anthroforge_structural_lab/tree/main/experiments/phase3">Protocol and reproduction</a></p></details>
+</main><script>
+const cases=/*PHASE3_DATA*/;
+const names={E14:"E14 · Connectivity",E15:"E15 · Local volume PCA",E16:"E16 · Multiscale PCA",E17:"E17 · Thickness and extent",E18:"E18 · Shape diameter",E19:"E19 · Combined",source:"Source surface",zone:"Evaluation zones",sdf:"Native SDF patches",scale:"E16 selected scale",E19_unregularized:"E19 before regularization",pca4:"Volume PCA · 4% radius",pca16:"Volume PCA · 16% radius"};
+const methods=Object.keys(names).slice(0,6);
+const order=["rib","femur","scapula","pelvis","curved_tube","bent_plate","branch","ring","sphere","bulb_sweep"];
+const el=id=>document.getElementById(id);
+const pct=n=>(100*Number(n)).toFixed(1)+"%";
+const cells=values=>"<tr>"+values.map(v=>"<td>"+v+"</td>").join("")+"</tr>";
+function options(id,values,display,selected){
+ const select=el(id);
+ values.forEach(k=>select.add(new Option(display(k),k)));
+ const requested=new URLSearchParams(location.search).get(id);
+ select.value=values.includes(requested)?requested:selected;
+}
+function caption(key,data){
+ if(key==="source") return "Original reference triangles, shown in the same camera as the labels.";
+ if(key==="zone") return "Expected class is shown inside the evaluation masks. Grey marks unscored area.";
+ if(key==="sdf") return data.native+" native connected CGAL patches. Colours identify patches within this specimen.";
+ if(key==="pca4"||key==="pca16") return "Local dimensionality at a fixed "+(key==="pca4"?"4%":"16%")+" of the specimen diagonal. Grey marks insufficient samples.";
+ if(key==="scale") return "Selected radius as a fraction of the diagonal. Gold 4%, green 8%, blue 16%. Their area shares are "+data.scale_area.map(pct).join(" / ")+".";
+ if(key==="E19_unregularized") return data.before_regions+" connected regions before adjacency regularization.";
+ const m=data.metrics[key];
+ return (m.passed==="True"?"Passed":"Failed")+" the case screen. "+m.regions+" regions, with "+pct(m.tiny_area)+" of area in small regions.";
+}
+function panel(side,data){
+ const key=el(side).value, im=el("image-"+side);
+ im.src="data:image/webp;base64,"+data.views[key][Number(el("camera").value)];
+ im.alt=data.title+" · "+names[key]+" · "+el("camera").selectedOptions[0].text;
+ el("caption-"+side).textContent=caption(key,data);
+}
+function tables(data){
+ el("result").innerHTML=methods.map(k=>{const m=data.metrics[k];return cells([names[k],pct(m.compact),pct(m.sweep),pct(m.plate),m.regions,pct(m.tiny_area),pct(m.agreement)]);}).join("");
+ const zones=data.zones.filter(z=>z.method==="E19");
+ el("zones-head").innerHTML=["Method",...zones.map(z=>z.zone+" · "+z.expected)].map(t=>"<th>"+t+"</th>").join("");
+ el("zones").innerHTML=methods.map(k=>cells([names[k],...data.zones.filter(z=>z.method===k).map(z=>pct(z.correct))])).join("");
+}
+function update(){
+ const data=cases[el("specimen").value];
+ el("case-title").textContent=data.title;
+ panel("left",data);
+ panel("right",data);
+ tables(data);
+}
+function passing(keys,method){
+ return keys.filter(k=>cases[k].metrics[method].passed==="True").length+" / "+keys.length;
+}
+options("specimen",order,k=>cases[k].title,"scapula");
+options("left",Object.keys(names),k=>names[k],"E17");
+options("right",Object.keys(names),k=>names[k],"E19");
+el("totals").innerHTML=methods.map(k=>cells([names[k],passing(order.slice(0,8),k),passing(order.slice(8),k)])).join("");
+["specimen","camera","left","right"].forEach(k=>el(k).addEventListener("change",update));
+update();
+</script></body></html>

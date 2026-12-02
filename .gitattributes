@@ -2,6 +2,11 @@
 experiments/phase1/patches/*.patch -text -whitespace
 experiments/phase1/*.sh text eol=lf
 experiments/phase2/*.sh text eol=lf
+experiments/phase3/*.sh text eol=lf
+experiments/phase3/*.py text eol=lf
+experiments/phase3/*.cpp text eol=lf
+experiments/phase3/*.json text eol=lf
+benchmarks/phase3/*.csv text eol=lf
 
 # The comparison verifies the byte hashes of these inputs on Linux and Windows.
 benchmarks/phase0-v2/meshes/**/baseline.obj text eol=lf

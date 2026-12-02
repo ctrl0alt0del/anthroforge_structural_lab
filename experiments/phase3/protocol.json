@@ -1,0 +1,45 @@
+{
+  "methods": {
+    "E14": "Highest incident simplex dimension at the nearest original MATTopo centre. Repeat on CGAL as a representation check.",
+    "E15": "Covariance of uniform occupied reference-solid grid samples around the medial centre, radius 0.08 times the reference diagonal.",
+    "E16": "Choose minimum entropy of the three square-root-eigenvalue dimensional saliencies across radii 0.04, 0.08, 0.16 diagonals.",
+    "E17": "Compare local axial spans at radius 0.16D and clamp the shortest span by the local medial diameter. Relative gaps measure compact, sweep and plate support.",
+    "E18": "Official CGAL 5.4 SDF (25 rays, 120 degree cone, postprocessed, 5 clusters, smoothing 0.26). Name each connected segment by its area-weighted E15 scores; retain native SDF segment IDs.",
+    "E19": "Combine E14, E16, E17 and E18 scores with weights 0.10,0.45,0.30,0.15; regularize labels on the source surface via edge-neighbour Potts energy, lambda 0.18, up to 50 colour sweeps."
+  },
+  "domain": "Source triangle order, centroid assigned to nearest original medial centre in Euclidean distance. Area-weight aggregate; preserve high-frequency source mesh and connectivity.",
+  "radii": [
+    0.04,
+    0.08,
+    0.16
+  ],
+  "grid": 160,
+  "check_grid": 208,
+  "grid_shift_pitch": 0.5,
+  "min_samples": 12,
+  "score_order": [
+    "compact",
+    "sweep",
+    "plate"
+  ],
+  "weights": [
+    0.1,
+    0.45,
+    0.3,
+    0.15
+  ],
+  "potts": 0.18,
+  "iterations": 50,
+  "checks": {
+    "expected_area": 0.8,
+    "single_correct_region_area": 0.7,
+    "tiny_patch_area": 0.01,
+    "max_total_tiny_area": 0.05,
+    "min_grid_agreement": 0.95,
+    "transition_p95_diagonal": 0.025,
+    "scope": "Provisional research gates. Synthetic generating type for the 4 archived shapes plus analytic compact sphere; mixed bulb and sweep scored away from join. Named anatomical zones are evaluation proxies without expert face boundaries.",
+    "anatomy": "Craniocaudal height in original atlas bounds: scapula 18-48% for inferior body, pelvis 68-90% for upper wing, femur 25-68% for shaft; rib whole. Femoral head exploratory proximal-medial cap (height >=90%, x >=60%). No anatomy enters prediction."
+  },
+  "midsurface": "4096 deterministic area-weighted inward normal casts. Use first opposite face with dot product <= -0.75 (reject other first hits). Compare midpoints with unpruned medial sheet and analytic plate.",
+  "seed": 20261202
+}

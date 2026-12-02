@@ -1,0 +1,34 @@
+{
+  "bent_plate": {
+    "zone": "whole",
+    "accepted": 3529,
+    "attempted": 4096,
+    "roi_hit": 0.861572265625,
+    "roi_median_to_raw": 0.00029663638992137614,
+    "roi_p95_to_raw": 0.0020471771943133175,
+    "chord_midpoints": {
+      "to_generator_p95": 0.003151210635139209,
+      "from_generator_p95": 0.011535870576278256
+    },
+    "raw_sheet_samples": {
+      "to_generator_p95": 0.014982660368107711,
+      "from_generator_p95": 0.012260569366890023
+    }
+  },
+  "scapula": {
+    "zone": "inferior body",
+    "accepted": 3189,
+    "attempted": 4096,
+    "roi_hit": 0.8781664656212304,
+    "roi_median_to_raw": 0.0002561053428579728,
+    "roi_p95_to_raw": 0.0024290235517764936
+  },
+  "pelvis": {
+    "zone": "upper wing",
+    "accepted": 2758,
+    "attempted": 4096,
+    "roi_hit": 0.8671152228763667,
+    "roi_median_to_raw": 0.0005696630288265258,
+    "roi_p95_to_raw": 0.0043626173543961574
+  }
+}

@@ -1,5 +1,7 @@
 # Phase 2 results
 
+[Continue to the Phase 3 classification atlas](http://127.0.0.1:63371/phase3.html) · [Phase 3 results and evidence](phase3-results.md)
+
 **The experiments are complete. The combined simplifier failed the Phase 2 acceptance test.** At half the MATTopo vertex count it retained the long ridge on a controlled plate and kept both measured openings. All seven informative small bumps remained above the rejection threshold. Only the ring passed every baseline shape and topology check. These results leave automatic protrusion rejection open. [Frozen protocol](../experiments/phase2/protocol.json) · [All gate outcomes](../benchmarks/phase2/gates.json)
 
 <a id="method-comparison"></a>

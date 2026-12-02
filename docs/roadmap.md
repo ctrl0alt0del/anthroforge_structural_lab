@@ -49,7 +49,9 @@ All seven experiments ran. The combined 50% MATTopo result preserved both openin
 
 Compare each strategy independently before combining them. Investigate Q-MAT/Q-MAT+ and structural MAT-style correspondence-aware simplification. A small-volume feature can be significant if it represents a coherent long ridge. Preserve raw outputs, record Pareto curves of complexity vs geometry and topology, and distinguish user abstraction level from meshing density. Use small and large artificial bumps and independently constructed meaningful feature-removal controls (the measured control removes a long ridge from a synthetic plate). Insignificant perturbations should not change the dominant primitive structure; significant changes should. Preserve the pelvis/ring tunnel. Gate: repeatable topology-aware reduction with robust rejection of small bumps and retention of significant thin structures; establish measured tolerances before declaring success.
 
-## Phase 3 — Dimensional classification (planned)
+## Phase 3 — Dimensional classification (experiments run, acceptance failed)
+
+E14–E19 ran on the eight original specimens and two analytic controls. Thickness-to-extent ratios passed six of eight original screens. The combined rule passed three and misclassified the ring and most of the branching tube. The scapular body and upper iliac wing generally received plate labels, with excess fragmentation on both specimens. [Results](phase3-results.md) · [Atlas](phase3-results.html) · [Experiment matrix](../benchmarks/phase3/metrics.csv)
 
 | ID | Experiment |
 |---|---|
