@@ -1,3 +1,4 @@
+import base64
 import sys
 import tempfile
 import unittest
@@ -9,9 +10,21 @@ from scipy.sparse import csr_matrix
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "experiments/phase3"))
 from classification import connectivity, face_colors, labels, multiscale, named_segments, neighborhood, regularize
 from experiments.phase3.run import read_segments
+from region_views import visible_regions
 
 
 class DimensionalEvidenceTests(unittest.TestCase):
+    def test_region_hit_map_preserves_background_occlusion_and_component_ids(self):
+        lookup = np.array([[-1, 1, 0, 2], [2, -1, 1, 0]])
+        projected = visible_regions(lookup, np.array([0, 2, 0, 1]))
+        pairs = np.frombuffer(base64.b64decode(projected["runs"]), "<u4").reshape(-1,2)
+        counts = np.diff(np.r_[0, pairs[:,0]])
+        pixels = np.repeat(pairs[:,1], counts).reshape(lookup.shape)
+        np.testing.assert_array_equal(pixels, [[0,3,1,1],[1,0,3,1]])
+        self.assertEqual(set(projected["anchors"]), {0,2})
+        for region, (x,y) in projected["anchors"].items():
+            self.assertEqual(pixels[y,x], region + 1)
+
     def test_compact_curve_and_plate_scores_are_rigid_invariant(self):
         grid = np.array(np.meshgrid(*([np.arange(-2, 3)] * 3))).reshape(3,-1).T
         a = .72

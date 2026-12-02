@@ -2,6 +2,14 @@
 
 **E17, thickness-to-extent ratios, passed six of the eight original benchmark cases. The combined E19 classifier passed three. Phase 3 did not qualify an automatic method for the full inventory.** All six experiments ran on four bones, four original synthetic controls and two additional analytic controls. Each started from the reference solid and the original medial structure. Phase 2 simplification remains unqualified. [Open the live atlas](http://127.0.0.1:63371/phase3.html) · [Offline atlas](phase3-results.html) · [Run protocol](../experiments/phase3/protocol.json)
 
+## What dimension did a region receive?
+
+On the scapula, the combined method assigns **2D** to its largest connected region. That region covers 71.1% of the surface and is a candidate for a sheet with local thickness. On the rib, the same method assigns **1D** to a connected region covering 99.4%, a candidate for a path with cross-sections. On the sphere control the prediction is **0D**, a compact body around one centre. The dimension describes the proposed guide. The width and thickness of the physical object remain finite.
+
+![The known control generators: a point inside a sphere, a curve inside a tube and a triangulated middle sheet inside a plate.](../benchmarks/phase3/primitive-guides.png)
+
+The atlas outlines each selected connected region and writes its predicted dimension on the geometry. Clicking a visible surface point compares the two methods at that same point. The region menus also list predictions hidden in the current camera view. Region IDs match the downloadable table. Geometric fitting of the predicted guides on real bones remains a later phase. [Inspect the scapula](http://127.0.0.1:63371/phase3.html?specimen=scapula) · [Region dimensions](../benchmarks/phase3/regions.csv)
+
 ![Combined dimensional labels projected onto the actual eight baseline surfaces. Purple marks compact, orange sweep and teal plate.](../benchmarks/phase3/classified.png)
 
 A compact region can be described around a point, a sweep extends along a path, and a plate extends over a surface. The colours label the triangles of the unchanged input. Percentages below measure surface area. The experiment did not build fitted primitives.

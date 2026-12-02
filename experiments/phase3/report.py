@@ -14,6 +14,7 @@ from matplotlib.figure import Figure
 from PIL import Image
 
 from classification import SPEC
+from guide_figure import guide_figure
 from metrics import NAMES, regions
 from phase0 import load
 from run import CASES, METHODS, digest, write_csv
@@ -40,7 +41,7 @@ def region_rows(name, method, surface, labels, diameter):
         xyz = surface.vertices[surface.faces[use]].reshape(-1,3)
         neighbors = np.unique(pairs[np.any(pairs == i,axis=1)])
         dim = labels[np.flatnonzero(use)[0]]
-        yield dict(specimen=name,method=method,region=i,label=NAMES[dim] if dim >= 0 else "unresolved",
+        yield dict(specimen=name,method=method,region=i,dimension=int(dim),label=NAMES[dim] if dim >= 0 else "unresolved",
                    area_fraction=fraction,extent_diagonal=np.linalg.norm(np.ptp(xyz,axis=0))/np.linalg.norm(surface.extents),
                    mean_medial_diameter=np.average(diameter[use],weights=surface.area_faces[use]),
                    adjacent_regions=" ".join(map(str,neighbors[neighbors != i])))
@@ -66,7 +67,7 @@ def case_payload(info, run, metrics, zones):
     with np.load(run/(name+".npz")) as fields:
         diameter = 2 * load_ma(Path(info["medial"]))[-1][fields["centre_index"]] / np.linalg.norm(surface.extents)
         rows = [row for m in METHODS for row in region_rows(name,m,surface,fields[m],diameter)]
-        result = dict(title=title(name), views=specimen_views(name,surface,fields), native=info["segments"])
+        result = dict(title=title(name), **specimen_views(name,surface,fields), native=info["segments"])
         idx = fields["scales"][fields["centre_index"]]
         result["scale_area"] = [float(np.average(idx == i,weights=surface.area_faces)) for i in range(3)]
         raw, _ = regions(surface,fields["E19_unregularized"])
@@ -118,15 +119,24 @@ def package(args, hashes):
     return manifest["cases"]
 
 
+def atlas_html(data, guide):
+    template = Path(__file__).with_name("atlas.html").read_text(encoding="utf8")
+    script = Path(__file__).with_name("region_inspector.js").read_text(encoding="utf8")
+    text = template.replace("/*REGION_INSPECTOR*/",script)
+    text = text.replace("/*GUIDE_IMAGE*/",base64.b64encode(guide.read_bytes()).decode("ascii"))
+    return text.replace("/*PHASE3_DATA*/",json.dumps(data,separators=(",",":")))
+
+
 def publish(args):
     hashes = verify_repeat(args.run,args.repeat)
     args.out.mkdir(parents=True,exist_ok=False)
     cases = package(args,hashes)
     data = atlas_data(args,cases)
     contact_sheet(data,args.out)
-    template = Path(__file__).with_name("atlas.html").read_text(encoding="utf8")
+    guide = args.out / "primitive-guides.png"
+    guide_figure(cases,guide)
     html = args.html or args.out / "atlas.html"
-    html.write_bytes(template.replace("/*PHASE3_DATA*/",json.dumps(data,separators=(",",":"))).encode("utf8"))
+    html.write_bytes(atlas_html(data,guide).encode("utf8"))
 
 
 if __name__ == "__main__":

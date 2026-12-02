@@ -1,5 +1,7 @@
 # Structural Lab research handoff
 
+The Phase 3 atlas displays 0D point, 1D curve and 2D sheet predictions on individual connected regions. Select a region or click the same surface point across methods. Region IDs and dimensions are exported in the [region table](../benchmarks/phase3/regions.csv). The [guide illustration](../benchmarks/phase3/primitive-guides.png) shows the known synthetic generators.
+
 Phase 3 E14–E19 are measured on eight archived baselines and two analytic controls. The original input surfaces and medial structures were used because the Phase 2 simplifier failed qualification. E17 passed six original screens, E19 three. E19 captured the main scapular and iliac plates, exceeded the fragmentation limit on both, and misclassified the torus and branching tube. Keep Phase 4 unqualified. [Illustrated comparison](phase3-results.html) · [Results and limits](phase3-results.md) · [Reproduction and evidence](../experiments/phase3/README.md)
 
 Phase 1 closed on 1 December 2026. MATTopo is the candidate for Phase 2 simplification on the initial eight specimens. Seven primary runs produced qualifying thinned meshes. The scapula required a second boundary-preserving tetrahedralization to complete thinning. Keep its primary failure, raw result and successful alternative in the comparison. Read the [decision and measurements](phase1-decision.md), [48-row experiment matrix](../benchmarks/phase1-matrix.csv) and [reproduction guide](../experiments/phase1/README.md).

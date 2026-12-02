@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Phase 3 · Structural classification</title>
+<title>Phase 3 · Primitive dimensionality</title>
 <style>
 :root{color-scheme:light;--ink:#1b3530;--paper:#f8f8f2;--line:#ced6ca;--teal:#216e62}
 *{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.55 "Inter",Arial,sans-serif}
@@ -15,15 +15,24 @@ article label,article p{margin:12px 14px}article img{display:block;width:100%;he
 table{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%}td,th{padding:.5em .7em;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}td:first-child,th:first-child{text-align:left}th{background:#e8eee5;font-size:14px}
 .scroll{overflow:auto}details{border-bottom:1px solid var(--line);padding:12px 0}summary{font-weight:600;cursor:pointer}
 @media(max-width:700px){.pair{grid-template-columns:1fr}article label{flex-wrap:wrap}main{padding-top:22px}.lead{font-size:18px}}
+[hidden]{display:none!important}.stage{position:relative}.stage canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+.inspect{padding:0 14px}.inspect label{display:flex;flex-wrap:wrap;margin:12px 0 4px}.inspect select{font-size:14px}.inspect p{margin:4px 0 12px;min-height:0}
+.guides{display:block;width:min(100%,900px);height:auto}.instructions{margin:12px 0}.legend{margin:8px 0}
 </style></head><body><header>AnthroForge Structural Lab</header><main>
-<h1>Phase 3 · Structural classification</h1>
-<p class="lead">Which parts of a bone can be described by a compact primitive, a sweep along a curve, or a plate? Six methods classified the same source surfaces. None passed all eight benchmark specimens.</p>
+<h1>Phase 3 · Primitive dimensionality</h1>
+<p class="lead">Which guide describes this part of the bone? A point locates a compact body (0D). A curve runs along a shaft (1D). A sheet spans the length and width of a blade (2D). <a href="#guide-examples">See the three guides</a>.</p>
 <div class="controls"><label>Specimen <select id="specimen"></select></label><label>Camera <select id="camera"><option value="0">Broad view</option><option value="1">Oblique view</option></select></label></div>
+<p class="instructions"><strong>Click a part of the bone</strong> to read both predictions at that point. The outline encloses the selected connected region. Each panel initially selects its largest visible region.</p>
 <div class="legend" aria-label="Structural classes"><span><i class="swatch" style="background:#9969b3"></i>Compact · 0D</span><span><i class="swatch" style="background:#d88539"></i>Sweep · 1D</span><span><i class="swatch" style="background:#319b8a"></i>Plate · 2D</span></div>
-<div class="pair"><article><label>Left <select id="left"></select></label><img id="image-left" alt=""><p id="caption-left"></p></article>
-<article><label>Right <select id="right"></select></label><img id="image-right" alt=""><p id="caption-right"></p></article></div>
+<div class="pair"><article><label>Left <select id="left"></select></label><div class="stage"><img id="image-left" alt=""><canvas id="overlay-left" aria-hidden="true"></canvas></div>
+<div class="inspect" id="inspect-left"><label>Region <select id="region-left" aria-label="Left predicted region"></select></label><p id="readout-left" aria-live="polite"></p></div><p id="caption-left"></p></article>
+<article><label>Right <select id="right"></select></label><div class="stage"><img id="image-right" alt=""><canvas id="overlay-right" aria-hidden="true"></canvas></div>
+<div class="inspect" id="inspect-right"><label>Region <select id="region-right" aria-label="Right predicted region"></select></label><p id="readout-right" aria-live="polite"></p></div><p id="caption-right"></p></article></div>
+<h2 id="guide-examples">What 0D, 1D and 2D describe</h2>
+<img class="guides" src="data:image/png;base64,/*GUIDE_IMAGE*/" alt="A point at the centre of a sphere, a centreline inside a curved tube, and a triangulated middle sheet inside a bent plate.">
+<p>These are the known guides used to generate three controls. On a bone, the label gives the predicted guide type for the outlined region. A face can receive a 1D prediction even though the triangle itself is two-dimensional.</p>
 <h2>Results on <span id="case-title"></span></h2>
-<div class="scroll"><table><thead><tr><th>Method</th><th>Compact</th><th>Sweep</th><th>Plate</th><th>Regions</th><th>Area in small regions</th><th>Grid agreement</th></tr></thead><tbody id="result"></tbody></table></div>
+<div class="scroll"><table><thead><tr><th>Method</th><th>0D compact</th><th>1D sweep</th><th>2D plate</th><th>Regions</th><th>Area in small regions</th><th>Grid agreement</th></tr></thead><tbody id="result"></tbody></table></div>
 <p>Class shares use source surface area. A region consists of adjacent faces with the same label. A small region occupies less than 1% of the specimen. Grid agreement measures how much area kept its label when the volume grid changed from 160 to 208 samples per diagonal and shifted half a cell.</p>
 <h2>Did the expected feature receive the right class?</h2>
 <div class="scroll"><table><thead><tr id="zones-head"></tr></thead><tbody id="zones"></tbody></table></div>
@@ -70,6 +79,7 @@ function panel(side,data){
  im.src="data:image/webp;base64,"+data.views[key][Number(el("camera").value)];
  im.alt=data.title+" · "+names[key]+" · "+el("camera").selectedOptions[0].text;
  el("caption-"+side).textContent=caption(key,data);
+ inspectPanel(side,key,data);
 }
 function tables(data){
  el("result").innerHTML=methods.map(k=>{const m=data.metrics[k];return cells([names[k],pct(m.compact),pct(m.sweep),pct(m.plate),m.regions,pct(m.tiny_area),pct(m.agreement)]);}).join("");
@@ -87,6 +97,8 @@ function update(){
 function passing(keys,method){
  return keys.filter(k=>cases[k].metrics[method].passed==="True").length+" / "+keys.length;
 }
+/*REGION_INSPECTOR*/
+["left","right"].forEach(wireInspector);
 options("specimen",order,k=>cases[k].title,"scapula");
 options("left",Object.keys(names),k=>names[k],"E17");
 options("right",Object.keys(names),k=>names[k],"E19");

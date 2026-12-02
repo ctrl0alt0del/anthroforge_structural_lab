@@ -7,8 +7,8 @@ import vtk
 from PIL import Image
 from vtk.util.numpy_support import numpy_to_vtk, vtk_to_numpy
 
-from classification import labels
 from metrics import zones
+from region_views import dimension_fields, region_index, visible_regions
 from phase0 import to_vtk
 from phase1_web.figures import camera
 
@@ -86,7 +86,7 @@ def colored_view(surface, lookup, axes, colors):
     return Image.fromarray(pixels)
 
 
-def colors_for(name, surface, evidence):
+def colors_for(name, surface, evidence, fields):
     base = np.tile([201,192,169],(len(surface.faces),1))
     result = {"source":base, "sdf":SEG[evidence["segments"] % len(SEG)]}
     region = np.tile([194,190,182],(len(surface.faces),1))
@@ -94,10 +94,7 @@ def colors_for(name, surface, evidence):
         region[mask] = DIM[target]
     result["zone"] = region
     result["scale"] = SCALES[evidence["scales"][evidence["centre_index"]]]
-    for i, key in ((0,"pca4"),(2,"pca16")):
-        result[key] = DIM[labels(evidence["pca"][:, i])[evidence["centre_index"]]]
-    for k in ("E14","E15","E16","E17","E18","E19","E19_unregularized"):
-        result[k] = DIM[evidence[k]]
+    result.update({key:DIM[value] for key, value in fields.items()})
     return result
 
 
@@ -108,9 +105,14 @@ def encoded(image):
 
 
 def specimen_views(name, surface, evidence):
-    colors = colors_for(name,surface,evidence)
+    fields = dimension_fields(evidence)
+    colors = colors_for(name,surface,evidence,fields)
+    ids, records = region_index(surface, fields)
     views = {key:[] for key in colors}
+    pick = {key:[] for key in fields}
     for lookup, axes in projections(surface):
         for key, values in colors.items():
             views[key].append(encoded(colored_view(surface,lookup,axes,values)))
-    return views
+        for key, region_ids in ids.items():
+            pick[key].append(visible_regions(lookup,region_ids))
+    return dict(views=views, pick=pick, regions=records)
