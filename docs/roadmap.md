@@ -56,6 +56,8 @@ Identify coherent 0D compact, 1D sweep and 2D plate regions, with stable transit
 
 ## Phase 3 — Structural simplification and feature rejection
 
+E07–E13 were run on the four routed bones with the final Phase 2 dimensional regions, and again with their native candidate patches retained as additional constraints. All 224 outputs reproduced. The seeded two-patch scapula candidate achieved 82.76% area IoU with the editor selection. The seven global simplifiers did not selectively excise the acromion. Half-budget sheet crossings remain. [Phase 3 report](structural-simplification.md) · [Atlas](structural-simplification.html) · [Measured matrix](../benchmarks/structural-simplification/sweep.csv)
+
 Use the Phase 2 dimensions and boundaries when deciding which features to keep, separate or remove. A 0D region has a centre and bulk to preserve. For a 1D region measure the source area supported by each branch and retain significant arms and loops. For a 2D region compare each protrusion with the local sheet, its attachment and thickness. Keep a significant attached feature as a separate part when an edit calls for it. A shared dimension alone cannot decide feature importance.
 
 The seven E07–E13 experiments ran before dimensional guidance was available and serve as the unguided comparison. The combined 50% MATTopo result preserved both openings and the controlled ridge, failed seven informative small bumps, and passed the full baseline fidelity test only on the ring. The remaining experiment on the scapula bump had insufficient original contrast. [Unguided simplification results](phase2-results.md) · [E07–E13 matrix](../benchmarks/phase2-matrix.csv)

@@ -1,6 +1,6 @@
 # Phase 3 · Structural simplification and feature rejection
 
-Current Phase 3 follows dimensional classification. E07–E13 below were measured before region guidance was available. They remain the unguided baseline. [Phase 2 classification atlas](http://127.0.0.1:63371/phase2.html) · [Phase 2 results](phase3-results.md) · [Scapula boundary experiment](phase4-results.md#can-patch-boundaries-help-simplification)
+The [current Phase 3 atlas](structural-simplification.html) and [four-bone results](structural-simplification.md) cover the final patch-voted Phase 2 inputs. This report records the earlier unguided study. E07–E13 below were measured before region guidance was available. They remain the unguided baseline. [Phase 2 classification atlas](http://127.0.0.1:63371/phase2.html) · [Phase 2 results](phase3-results.md) · [Scapula boundary experiment](phase4-results.md#can-patch-boundaries-help-simplification)
 
 **The experiments are complete. The combined simplifier failed the simplification acceptance test.** At half the MATTopo vertex count it retained the long ridge on a controlled plate and kept both measured openings. All seven informative small bumps remained above the rejection threshold. Only the ring passed every baseline shape and topology check. These results leave automatic protrusion rejection open. [Frozen protocol](../experiments/phase2/protocol.json) · [All gate outcomes](../benchmarks/phase2/gates.json)
 

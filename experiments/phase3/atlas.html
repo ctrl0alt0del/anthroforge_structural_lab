@@ -29,7 +29,8 @@ table{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%}td,t
 <div class="inspect" id="inspect-left"><label>Region <select id="region-left" aria-label="Left predicted region"></select></label><p id="readout-left" aria-live="polite"></p></div><p id="caption-left"></p></article>
 <article><label>Right <select id="right"></select></label><div class="stage"><img id="image-right" alt=""><canvas id="overlay-right" aria-hidden="true"></canvas></div>
 <div class="inspect" id="inspect-right"><label>Region <select id="region-right" aria-label="Right predicted region"></select></label><p id="readout-right" aria-live="polite"></p></div><p id="caption-right"></p></article></div>
-<h2>Current results across the four bones</h2>
+<h2>Final Phase 2 results across the four bones</h2>
+<p>Phase 3 uses the patch-voted dimension of each source face and keeps the original CGAL patch edges as candidate feature boundaries. <a href="structural-simplification.html">Compare the seven simplifiers</a>.</p>
 <div class="scroll"><table><thead><tr><th>Specimen</th><th>Structural input</th><th>Candidate patches</th><th>Final regions</th><th>0D compact</th><th>1D sweep</th><th>2D sheet</th></tr></thead><tbody id="current-bones"></tbody></table></div>
 <p>Each share is a percentage of the original surface area. The compact femoral region contains the full exploratory head-cap mask. Its anatomical boundary still needs independent validation.</p>
 <h2 id="guide-examples">What 0D, 1D and 2D describe</h2>
@@ -49,7 +50,7 @@ table{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%}td,t
 <h2>Can opposite walls locate a plate’s middle?</h2>
 <p>On the synthetic bent plate, the 95th-percentile distance to the known generating sheet was <strong>0.32% of the specimen diagonal</strong> for opposing-wall ray midpoints and <strong>1.50%</strong> for equally many samples from the raw MATTopo triangles. In the reverse direction the distances were 1.15% and 1.23%. Valid opposite-wall pairs covered 86.2% of sampled starts. This measures point location and coverage. A connected, editable mid-surface still needs construction and validation.</p>
 <p>Opposing-wall pairs were found at 87.8% of sampled starts in the inferior scapular body and 86.7% in the upper hip-bone wing. Their midpoint-to-raw-sheet distances at the 95th percentile were 0.24% and 0.44% of the specimen diagonal. Neither bone has an independently measured middle surface here.</p>
-<p><a href="phase2-results.html">Phase 3 · Structural simplification and feature rejection →</a></p>
+<p><a href="structural-simplification.html">Phase 3 · Structural simplification and feature rejection →</a></p>
 <details><summary>Methods, acceptance criteria and source data</summary>
 <p>E14 uses incident medial faces, free edges and isolated vertices. E15 uses local volume covariance at 8% of the diagonal. E16 selects the minimum-entropy dimensional score across radii of 4%, 8% and 16%. E17 compares three robust local spans with the medial diameter. E18 uses official CGAL shape-diameter segmentation, then names each patch by its area-weighted E15 scores. Native SDF patches are also viewable. E19 combines connectivity, multiscale PCA, thickness and SDF evidence and regularizes the labels across source-face adjacency.</p>
 <p>The screen requires 80% correctly classified evaluation area, 70% within one connected correct region, full label coverage, at most 5% area in small regions, at least 95% grid agreement, and a 95th-percentile boundary displacement of at most 2.5% of the diagonal. These provisional settings preceded classification. They apply to this sample of four bones, four original synthetic controls and two analytic supplemental controls.</p>
@@ -59,7 +60,7 @@ table{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%}td,t
 const cases=/*PHASE3_DATA*/;
 const names={E14:"E14 · Connectivity",E15:"E15 · Local volume PCA",E16:"E16 · Multiscale PCA",E17:"E17 · Thickness and extent",E18:"E18 · Shape diameter",E19:"E19 · Combined",source:"Source surface",zone:"Evaluation zones",sdf:"Native SDF patches",scale:"E16 selected scale",E19_unregularized:"E19 before regularization",pca4:"Volume PCA · 4% radius",pca16:"Volume PCA · 16% radius"};
 const methods=Object.keys(names).slice(0,6);
-const currentNames={currentE17:"Current · Initial E17",currentFinal:"Current · Patch vote and boundaries",previousFinal:"Previous · MATTopo patch vote"};
+const currentNames={currentE17:"Current · Initial E17",currentFinal:"Final · Patch vote and boundaries",previousFinal:"Previous · MATTopo patch vote"};
 Object.assign(names,currentNames);
 const order=["rib","femur","scapula","pelvis","curved_tube","bent_plate","branch","ring","sphere","bulb_sweep"];
 const el=id=>document.getElementById(id);

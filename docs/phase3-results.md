@@ -2,6 +2,8 @@
 
 ## Current four-bone result
 
+**The patch-voted dimensions and native CGAL candidate boundaries are the final Phase 2 result.** The four-bone Phase 3 experiment uses these fields in the original source-face order. [Phase 3 simplification](structural-simplification.md)
+
 Phase 2 uses the verified Phase 1 CGAL curve graph for the rib and femur, and the thinned MATTopo medial mesh for the hip bone and scapula. E17 estimates local dimension around the selected centres on the original solid. Each native CGAL shape-diameter patch takes the **area-weighted plurality** of its source-face E17 labels. Adjacent patches with the same winning dimension form a connected region. The original patch IDs remain available as candidate boundaries. [Live atlas](http://127.0.0.1:63371/phase2.html?specimen=femur) · [Face labels and region IDs](../benchmarks/dimensional-classification/face-labels.zip)
 
 | Specimen | Phase 1 structure | CGAL patches → final regions | 0D compact | 1D sweep | 2D sheet |

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phase 3 · Structural simplification</title>
+<style>
+:root{font:16px/1.55 "Inter",Arial,sans-serif;color:#213b34;background:#fafaf5;color-scheme:light}*{box-sizing:border-box}body{margin:0}header{background:#173d35;color:white;padding:12px max(4vw,calc((100vw - 1150px)/2));display:flex;gap:2rem;align-items:center}header a{color:#e8f2e8}main{max-width:1220px;margin:auto;padding:30px 4vw 65px}h1,h2{font-family:"Hedvig Letters Serif",Georgia,serif;font-weight:500;line-height:1.12;letter-spacing:-.026em}h1{font-size:clamp(38px,5.6vw,68px);margin:8px 0 12px}h2{font-size:clamp(28px,3.4vw,44px);margin:45px 0 10px}h3{font-size:1rem;margin:0}p{max-width:90ch;margin:9px 0 16px}a{color:#176659;text-underline-offset:3px}.intro{font-size:1.14rem}.controls,.legend{display:flex;align-items:center;flex-wrap:wrap;gap:10px 20px;margin:15px 0}label{display:inline-flex;gap:7px;align-items:center}select{border:1px solid #90a597;border-radius:5px;padding:7px;background:white;color:#17372c;font:inherit;max-width:100%}input{accent-color:#146252}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.panel{margin:0;border:1px solid #c8d3c9;border-radius:7px;overflow:hidden;background:#f8f8f2}.panel h3,.panel figcaption{padding:9px 14px}.panel h3{border-bottom:1px solid #dee4d9}.panel figcaption{font-size:.92rem;background:#f1f4eb;min-height:2.7em}.stage{position:relative}.stage img{width:100%;height:auto;display:block;aspect-ratio:1.48}.stage .overlay{position:absolute;inset:0;pointer-events:none}.legend{font-size:.88rem;color:#38544a}.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:5px;vertical-align:-1px}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:.94rem;font-variant-numeric:tabular-nums}th,td{padding:7px 10px;border-bottom:1px solid #d4dfd2;text-align:right;white-space:nowrap}th{background:#e6eee4}th:first-child,td:first-child{text-align:left}tr.active{background:#e3efe5}.note{font-size:.91rem;color:#445e51}.rule{margin-top:30px;border-top:1px solid #c5d4c7;padding-top:12px}[hidden]{display:none!important}@media(max-width:680px){.pair{grid-template-columns:1fr}main{padding:18px 14px 45px}header{gap:12px}.controls{align-items:start}.panel img{max-height:265px;object-fit:contain}}
+@media(max-width:680px){.controls label:has(select){max-width:100%;display:grid;grid-template-columns:minmax(0,1fr);gap:3px}.controls select{min-width:0;width:100%}}
+</style></head><body><header><strong>AnthroForge Structural Lab</strong><a href="phase3-results.html">Phase 2 dimensions</a></header><main>
+<h1>Phase 3 · Structural simplification</h1>
+<p class="intro">Seven methods were run on four classified bones. Each comparison uses the same original structure and method settings. The second run also respects the native CGAL candidate patches.</p>
+<h2>Can the patches isolate the acromion?</h2>
+<p>A single click supplies the starting patch. The attachment rule considers connected groups containing the click and chooses a group with a short attachment relative to its area. The saved editor selection supplies the comparison surface.</p>
+<div class="controls"><label>Candidate <select id="candidate"><option value="neck_union">Connected patches, short attachment</option><option value="seed_patch">Clicked patch alone</option><option value="region">Final 2D region</option><option value="oracle">Best possible overlap using the reference</option></select></label><label><input id="feature-lines" type="checkbox" checked>Show patch boundaries</label></div>
+<div class="pair"><figure class="panel"><h3>Editor reference</h3><div class="stage"><img id="target" alt="Recorded acromion selection"><img id="lines-target" class="overlay" alt=""></div><figcaption>Extended acromion selection on the original scapula</figcaption></figure><figure class="panel"><h3>Candidate against the reference</h3><div class="stage"><img id="feature" alt="Acromion candidate compared with the saved editor selection"><img id="lines-feature" class="overlay" alt=""></div><figcaption id="feature-stats" aria-live="polite"></figcaption></figure></div>
+<div class="legend"><span><i style="background:#289a85"></i>Match</span><span><i style="background:#f1a548"></i>Missed reference area</span><span><i style="background:#986bb0"></i>Extra selected area</span></div>
+<p class="note">The attachment rule sees the clicked patch, surface area and boundary lengths. Only the best-possible comparison uses the reference to choose patches. The reference is one editor selection on one specimen.</p>
+<h2>What did each method change?</h2>
+<div class="controls"><label>Bone <select id="bone"></select></label><label>Method <select id="method"></select></label><label>View <select id="view"><option value="loss">Material loss on source faces</option><option value="solid">Resulting solid</option></select></label><label><input id="surface-lines" type="checkbox" checked>Show source patch boundaries</label></div>
+<p id="case-summary"></p>
+<div class="pair"><figure class="panel"><h3>Final dimensional regions</h3><div class="stage"><img id="regions" alt="Simplification using dimensional regions"><img id="lines-regions" class="overlay" alt=""></div><figcaption id="stats-regions"></figcaption></figure><figure class="panel"><h3>Dimensional regions and candidate patches</h3><div class="stage"><img id="patches" alt="Simplification with additional patch guidance"><img id="lines-patches" class="overlay" alt=""></div><figcaption id="stats-patches"></figcaption></figure></div>
+<div id="loss-legend" class="legend"><span><i style="background:#a6cdbf"></i>All tested material retained</span><span><i style="background:#e04f24"></i>All tested material lost</span><span><i style="background:#9e9fa2"></i>No eligible probe</span></div>
+<p class="note" id="view-note"></p><p id="local-result"></p>
+<div class="scroll"><table><thead><tr><th>Method</th><th>Region IoU</th><th>Patch IoU</th><th>Patch centres</th><th>Patch sheet crossings</th></tr></thead><tbody id="matrix"></tbody></table></div>
+<p class="note">IoU compares the represented solid to the original bone on the 216 grid. The archive includes both grids, all settings, topology, surface error, thickness and opening measurements. Sheet crossings count intersections between medial triangles. Graphs and ball clouds have no sheet triangles unless interface triangles were retained.</p>
+<p class="rule"><a href="phase2-results.html">Earlier unguided simplification experiments</a> · <a href="https://github.com/ctrl0alt0del/anthroforge_structural_lab/tree/main/benchmarks/structural-simplification">Measurements, candidate boundaries and output geometry</a> · <a href="https://github.com/ctrl0alt0del/anthroforge_structural_lab/blob/main/inventory/ATTRIBUTION.md">BodyParts3D attribution</a></p>
+</main><script>
+const study=/*DATA*/;
+const names={rib:"Rib",femur:"Femur",pelvis:"Right hip bone",scapula:"Scapula"};
+const methods={E07:"Terminal length",E08:"Relative radius",E09:"Surface coverage",E10:"Scale axis",E11:"Scale persistence",E12:"Removal cost",E13:"Combined score"};
+const el=id=>document.getElementById(id), pct=x=>(100*Number(x)).toFixed(1)+"%";
+const web=bits=>"data:image/webp;base64,"+bits, png=bits=>"data:image/png;base64,"+bits;
+function options(id,values,initial){
+ const select=el(id);
+ for(const [key,name] of Object.entries(values)) select.add(new Option(id==="method"?key+" · "+name:name,key));
+ select.value=Object.hasOwn(values,initial)?initial:(id==="method"?"E09":"scapula");
+}
+function lineLayer(id,source,visible){el(id).src=png(source);el(id).hidden=!visible;}
+function drawCandidate(){
+ const key=el("candidate").value,data=study.cases.scapula,row=study.acromion.find(r=>r.candidate===key);
+ el("target").src=web(data.candidates.reference);
+ el("feature").src=web(data.candidates[key]);
+ for(const id of ["lines-target","lines-feature"]) lineLayer(id,data.lines,el("feature-lines").checked);
+ el("feature-stats").textContent="Patches "+row.patches.split(" ").join(", ")+" · "+pct(row.recall)+" of reference covered · "+pct(row.precision)+" precision · "+pct(row.iou)+" overlap";
+}
+function drawArm(arm,data,method,view){
+ const key=arm+"_"+method,r=data.rows[key],delta=data.deltas[key];
+ el(arm).src=web(data[view][key]);
+ lineLayer("lines-"+arm,data.lines,view==="loss" && el("surface-lines").checked);
+ el("stats-"+arm).textContent=pct(r.iou)+" IoU · "+Number(r.centres).toLocaleString()+" centres · "+pct(delta[0])+" of original represented volume lost · "+pct(delta[1])+" added";
+}
+function matrix(data,selected){
+ el("matrix").innerHTML=Object.entries(methods).map(([key,name])=>{
+   const r=data.rows["regions_"+key],p=data.rows["patches_"+key];
+   return '<tr class="'+(key===selected?"active":"")+'"><td>'+key+' · '+name+'</td><td>'+pct(r.iou)+'</td><td>'+pct(p.iou)+'</td><td>'+Number(p.centres).toLocaleString()+'</td><td>'+p.crossings+'</td></tr>';
+ }).join("");
+}
+function describe(data,bone,method,view){
+ const level=method==="E07"?"5% of the bone diagonal":method==="E10"?"scale 1.25, 144-grid axis":"50% of original centres";
+ el("case-summary").textContent=names[bone]+" · "+(data.extractor==="cgal"?"CGAL graph":"MATTopo medial mesh")+" · "+data.patches+" native patches · "+level+" · original IoU "+pct(data.original);
+ el("loss-legend").hidden=view!=="loss";el("surface-lines").disabled=view!=="loss";
+ el("view-note").textContent=view==="loss"?"Each face has three probes towards its original medial centre. Colour shows the share lost among probes initially inside both the source bone and its represented solid. Dark lines trace visible changes of source patch.":"The two solids were reconstructed from the measured outputs on the same 216 grid and viewed with the same camera.";
+ const rows=study.local.filter(r=>r.method===method && r.arm==="patches");
+ el("local-result").textContent=bone==="scapula"?"With patch guidance, "+pct(rows.find(r=>r.selection==="acromion").loss_inside)+" of eligible acromion probes and "+pct(rows.find(r=>r.selection==="other").loss_inside)+" of probes elsewhere lost support.":"";
+}
+function refresh(){
+ const bone=el("bone").value,method=el("method").value,view=el("view").value,data=study.cases[bone];
+ for(const arm of ["regions","patches"]) drawArm(arm,data,method,view);
+ describe(data,bone,method,view);matrix(data,method);
+}
+const query=new URLSearchParams(location.search);
+options("bone",names,query.get("specimen"));options("method",methods,query.get("method"));
+for(const id of ["bone","method","view","surface-lines"]) el(id).addEventListener("change",refresh);
+for(const id of ["candidate","feature-lines"]) el(id).addEventListener("change",drawCandidate);
+drawCandidate();refresh();
+</script></body></html>

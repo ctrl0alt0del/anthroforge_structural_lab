@@ -1,0 +1,297 @@
+{
+  "cases": {
+    "rib": {
+      "input": {
+        "specimen": "rib",
+        "extractor": "cgal",
+        "surface": "benchmarks/phase0-v2/meshes/rib/baseline.obj",
+        "surface_sha256": "095819431dd47c2d7d4d4b5a98cdd9e27246b1d831a047ec2869438d68d320fa",
+        "faces": 41634,
+        "segments": 4,
+        "medial_archive": "benchmarks/phase1-comparison/archives/cgal-rib.zip",
+        "medial_member": "runs/phase1-official/cgal/rib/result.ma",
+        "medial_sha256": "3e8c3a0bc4955e4c28af966ab297123e2f2571fd12f7740a2fcff39044620c85",
+        "centres": 197,
+        "free_edges": 196,
+        "triangles": 0,
+        "sdf_sha256": "f0b13ca40268abd979daae17aad8a2ccb23d613e8536a8f9181de4f3288bf1bd"
+      },
+      "original": {
+        "centres": 197,
+        "triangles": 0,
+        "crossings": 0,
+        "abstract_betti": [
+          1,
+          0,
+          0
+        ],
+        "grids": [
+          {
+            "resolution": 144,
+            "iou": 0.4609769792251544,
+            "p95": 0.017278670119784,
+            "chord": 1.0,
+            "opening": null,
+            "betti": [
+              1,
+              0,
+              0
+            ],
+            "reference_betti": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "resolution": 216,
+            "iou": 0.46114011275840466,
+            "p95": 0.016965287447287744,
+            "chord": 1.0,
+            "opening": null,
+            "betti": [
+              1,
+              0,
+              0
+            ],
+            "reference_betti": [
+              1,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "unowned_centres": 0
+    },
+    "femur": {
+      "input": {
+        "specimen": "femur",
+        "extractor": "cgal",
+        "surface": "benchmarks/phase0-v2/meshes/femur/baseline.obj",
+        "surface_sha256": "74365bfe4e9eec9be406a6c7f4edaa1a0196f56c979f6adaf4f4241af9b05647",
+        "faces": 12990,
+        "segments": 4,
+        "medial_archive": "benchmarks/phase1-comparison/archives/cgal-femur.zip",
+        "medial_member": "runs/phase1-official/cgal/femur/result.ma",
+        "medial_sha256": "af2d257113f980c61f35e98bbfbdc797f30079b9e0930d3ec72d4378edb46fa4",
+        "centres": 151,
+        "free_edges": 150,
+        "triangles": 0,
+        "sdf_sha256": "572dce65f7f2a3610805d8a680471bad068ad895d5cb790945cc7bd773c9659d"
+      },
+      "original": {
+        "centres": 151,
+        "triangles": 0,
+        "crossings": 0,
+        "abstract_betti": [
+          1,
+          0,
+          0
+        ],
+        "grids": [
+          {
+            "resolution": 144,
+            "iou": 0.38367559136989865,
+            "p95": 0.027656092877652177,
+            "chord": 1.0,
+            "opening": null,
+            "betti": [
+              1,
+              0,
+              0
+            ],
+            "reference_betti": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "resolution": 216,
+            "iou": 0.3878081664098613,
+            "p95": 0.027602057695683253,
+            "chord": 1.0,
+            "opening": null,
+            "betti": [
+              1,
+              0,
+              0
+            ],
+            "reference_betti": [
+              1,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "unowned_centres": 0
+    },
+    "pelvis": {
+      "input": {
+        "specimen": "pelvis",
+        "extractor": "mattopo",
+        "surface": "benchmarks/phase0-v2/meshes/pelvis/baseline.obj",
+        "surface_sha256": "0c7f8ec63d7b2dc6904796ded80eb9e276ca0e5ae5bc28db811e6550a21c1ff4",
+        "faces": 9716,
+        "segments": 3,
+        "medial_archive": "benchmarks/phase1-comparison/archives/mattopo-pelvis.zip",
+        "medial_member": "runs/phase1-final/mattopo/pelvis/result.ma",
+        "medial_sha256": "876d9089c7f808d87efc2b44caa33a8eb4acfb989de30beec13b32217d42a986",
+        "centres": 2187,
+        "free_edges": 0,
+        "triangles": 4871,
+        "sdf_sha256": "32d11f5693668ad6cbdcd19a120ae60c2414985ca5c898921ab54fb4adb020bb"
+      },
+      "original": {
+        "centres": 2187,
+        "triangles": 4871,
+        "crossings": 0,
+        "abstract_betti": [
+          1,
+          1,
+          0
+        ],
+        "grids": [
+          {
+            "resolution": 144,
+            "iou": 0.9741823507078158,
+            "p95": 0.0028242588314137357,
+            "chord": 0.25,
+            "opening": 1.0,
+            "betti": [
+              1,
+              1,
+              0
+            ],
+            "reference_betti": [
+              1,
+              1,
+              0
+            ]
+          },
+          {
+            "resolution": 216,
+            "iou": 0.9730370680022188,
+            "p95": 0.002193441065165531,
+            "chord": 0.2222222222222222,
+            "opening": 1.0,
+            "betti": [
+              1,
+              1,
+              0
+            ],
+            "reference_betti": [
+              1,
+              1,
+              0
+            ]
+          }
+        ]
+      },
+      "unowned_centres": 840
+    },
+    "scapula": {
+      "input": {
+        "specimen": "scapula",
+        "extractor": "mattopo",
+        "surface": "benchmarks/phase0-v2/meshes/scapula/baseline.obj",
+        "surface_sha256": "c11f4d9cefa775be6962e8c8354ce80d45c9e7e5b332f8b2e290571eeeeab6d3",
+        "faces": 113256,
+        "segments": 12,
+        "medial_archive": "benchmarks/mattopo-power-clip/scapula.zip",
+        "medial_member": "runs/phase1-clip-verified/mattopo/scapula/result.ma",
+        "medial_sha256": "220a7e409cd402e77d876ec610e9b78ac8402fa862a4e8be210c0e42747beb95",
+        "centres": 2378,
+        "free_edges": 0,
+        "triangles": 4831,
+        "sdf_sha256": "37b7423d585831c0fd5c1bd080ebb0961cee912d59460cbae6fb0ff0990fa9d5"
+      },
+      "original": {
+        "centres": 2378,
+        "triangles": 4831,
+        "crossings": 0,
+        "abstract_betti": [
+          1,
+          0,
+          0
+        ],
+        "grids": [
+          {
+            "resolution": 144,
+            "iou": 0.9631464849798699,
+            "p95": 0.002892788420482176,
+            "chord": 0.5,
+            "opening": null,
+            "betti": [
+              1,
+              0,
+              0
+            ],
+            "reference_betti": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "resolution": 216,
+            "iou": 0.9626173923649225,
+            "p95": 0.0020536850470751523,
+            "chord": 0.3333333333333333,
+            "opening": null,
+            "betti": [
+              1,
+              0,
+              0
+            ],
+            "reference_betti": [
+              1,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "unowned_centres": 447
+    }
+  },
+  "phase2_sha256": "c9e18feefcf1eca5b064dfaa261ba31da2a23c2a10514559c965a30ebd8a877a",
+  "source_sha256": {
+    "experiments/simplification/acromion.py": "4fdbc3278c046361d1115e7f66dd8e0916e9512ec34ab32f489b3055703f4ccd",
+    "experiments/simplification/boundary_inputs.py": "6057118e846c85f29148e14e3aa6d9f115ad7c9ff9a370b63d77e018ce15ba12",
+    "experiments/simplification/run_simplification.py": "ce9aa6f129c3cf0489e9e11e9ac2abd0ba812bb5f0cb58e2efad1fa0e4abcbf6",
+    "experiments/simplification/measurement.py": "daf187f134bc6aefa8fbeb82de1100036f364478c250438a0e351b110929b43b",
+    "experiments/simplification/evaluate.py": "7100a0e3cc1ef2e5a237e9fb31bfbf1bb29efcee130ec8ce19f8378963b27785",
+    "experiments/simplification/methods.py": "159a0e0bcff8d6ac9e574a62a3b62760400625b7b5a1102867dc9ec98e035be4",
+    "experiments/simplification/lineage.py": "c39af3ecfdb3855ab1514d4bc41c1bd3be20baf9025dc1b57c2bc79d72b44fe9",
+    "experiments/simplification/evidence.py": "49e782d097d2df0b8e3ad27de8d5fbe9977babae5f1345068297f9c1d907f64b",
+    "tools/phase2_collapse.py": "8c64a3e3644bffe8b15cdc34fc457da7dca8d343b32269dfa1a070546d899cc7",
+    "tools/phase2_scores.py": "336d7ba3cf96a74c4aec3796728d087421ab124804db51d27d7d88214cd5295d",
+    "tools/phase2_scale.py": "e7b0035d034fb56cf8645329a356628db51138aad65c1bba004219cc745d360f",
+    "tools/phase2_branches.py": "a03889d6abc66c770ae52083fcd634d2ae36584d30c4bfb5be9daa94e41dcbe6",
+    "tools/phase1_fidelity.py": "c66efa76142bedaa06b6c545885253bd91c0373aec17c52b24907f57825166c6",
+    "tools/medial_volume.py": "a1bc212fb138575933568f7820c6bf2bc66be2d50127fc82f2acc903285eff88",
+    "experiments/editor/scapula-example.json": "19c79c27efc3c96748ee8a8e6b61c63e6e96d9b8041ffa2ce821e9420d8b7b6e",
+    "experiments/editor/selection_control.py": "fc56b7646dba61250dab6c68e48fe07a3577d712014469125960672dfbea414f",
+    "experiments/editor/surface_parts.py": "170dcd27b25fbdbaf0209f3a4e68ca979fd5180a80e15ee9098334e74b5f6f11",
+    "experiments/editor/model.py": "da243c061bd83b21cb9c6abe0cfc9bd889b395d1f9d4617bc1b95fe1e3b39dd1",
+    "experiments/phase2/protocol.json": "bc9f46b8cf96599104cb73c53f5c87d731c521bc9259636764f424d34fd8406a"
+  },
+  "packages": {
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "trimesh": "4.12.2",
+    "vtk": "9.7.2",
+    "numba": "0.68.1"
+  },
+  "files_sha256": {
+    "geometry.zip": "3aa41e6d940edfb94291b56eb39a48cc4910756537a78ec665a5545b317b1920",
+    "source-fields.zip": "647de183e8d6f5352820e404e8b678958ae994254426c826bd3af3fb0bc99bc4",
+    "sweep.csv": "5a869ba293538e2147cef088a0e2d412d0b874eebd1125a0b79dc40eb9951b8e",
+    "patch-loss.csv": "6e8df4b8367e301f8f580d0172bf96e28913c5ca1c4da1a9fcfb6df84162e170",
+    "acromion.csv": "f3eab359591f36de8850b1e9a4529c982fb256c2661b50fc9add3abc81cf763e"
+  },
+  "replay": "All 224 geometry hashes, input groups, five score vectors and contraction histories, both evaluation grids and every operating-point loss map reproduced."
+}

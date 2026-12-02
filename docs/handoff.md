@@ -4,6 +4,8 @@ Current order: **extraction → dimensional classification (Phase 2) → structu
 
 Current Phase 2 ran twice with CGAL for rib/femur and MATTopo for hip bone/scapula. Six connected regions across the four bones reached the editor. The femur changed to one 1D and one 0D region, including the exploratory head cap. The published Phase 4 results still use the earlier labels. [Four-bone results](phase3-results.md#current-four-bone-result) · [Phase 2 matrix](../benchmarks/dimensional-classification/metrics.csv)
 
+Phase 2 is settled on the patch vote and native candidate boundaries. Current Phase 3 ran all seven methods twice on each of the four bones with and without the additional patch constraints. Patches 5 and 10 isolated most of the editor’s acromion reference. General-purpose contraction and scale filtering did not reproduce a selective removal. The Phase 4 archive still refers to its original inputs. [Current result](structural-simplification.md) · [Interactive atlas](structural-simplification.html) · [Reproduction](../experiments/simplification/README.md)
+
 ## Experiment history under the original numbering
 
 Phase 4 ran twice on the settled E17-by-CGAL-patch regions. A single rib path supported 34 measured sections and a local width edit with zero detected intersections. The same policy lost a substantial arm on the branching control. The bent-plate chart passed a bend and thickness edit. The whole scapula failed coverage and physical embedding despite zero UV folds for uniform weights. Use the [Phase 4 atlas](phase4-results.html), [findings](phase4-results.md) and [replay protocol](../experiments/phase4/README.md). Preserve Phase 3 region IDs and existing extraction inputs for comparison.
