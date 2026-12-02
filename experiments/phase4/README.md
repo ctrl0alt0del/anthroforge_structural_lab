@@ -1,0 +1,40 @@
+# Phase 4 protocol
+
+Run from the repository root with its Python environment and compiled intersection checker. The unit of analysis is each connected region of the settled, area-weighted E17 vote per native CGAL patch. Use all ten Phase 3 specimens. Freeze the masks before measuring coordinates. No anatomical name, ground-truth axis or selected landmark may orient a chart. The two supplemental controls retain their supplied generators when no extracted CGAL graph exists.
+
+* **Curves** — split the archived graph at junctions and region transitions. Fit natural or periodic cubic splines, sample physical arclength, use parallel transport and distribute any loop closure twist. Cut measured source contours, store local coordinates and section widths, heights and principal-axis twist. Check missing sections, wrong-region contours, geometric intersections and a local section-width edit. Retain joint and seam identities. Compare to known generating paths where available.
+* **Sheets** — use the smallest principal direction of the assigned surface to select one facing skin. Pair inward first hits with opposing faces in the same region, transfer averaged chord offsets onto the original face connectivity and retain boundaries and holes. Compare cotangent harmonic coordinates with a circular boundary, positive uniform-weight coordinates with a circular boundary, and the first two nonconstant Laplace–Beltrami eigenfunctions. Keep connected charts separate. Check local flips, global UV overlaps, 3D crossings, material containment, thickness and the response to a local bend and thickness edit. Report omitted area. Duplicated chart-border vertex IDs permit identifying seams.
+* **Compact** — estimate area-integrated centre and principal axes, store local coordinates and detect eigenvalue ties. A symmetric object can support an isotropic size edit without defining an anatomical orientation.
+* **Stability** — rerun coordinate extraction on the same ordered mesh under a fixed proper rotation and translation. Compare after undoing the motion and allowing the arbitrary choice of chart origin, angle and handedness. Compare the two archived Phase 3 grid masks as a separate upstream sensitivity check. Replay the full nominal run independently. This is a rigid-transform test on fixed connectivity.
+* **Research screen** — for curves require valid sections over every requested station, centre inside each selected contour, no crossing into other labelled regions, no observed loft intersections before or after editing and unchanged path topology. For sheets require at least 80% of candidate facing area retained, no local flips, planar overlaps or 3D intersections, no sampled exterior middle points and maximum aligned UV RMS disagreement of 0.001 diameter in normalized chart space. Report chart coverage separately from whole-surface coverage. For a compact coordinate frame, flag relative eigenvalue gaps below 2% as ambiguous. Do not qualify a mixed solid from independent part checks. This phase measures coordinates and local edits. Final primitive fitting remains Phase 5.
+
+References: [rotation-minimizing frames](https://hub.hku.hk/handle/10722/152386), [CGAL surface parameterization and boundary conditions](https://doc.cgal.org/latest/Surface_mesh_parameterization/index.html). The experiment uses the lab's SciPy/VTK implementation of discrete transport and chart solvers.
+
+## Reproduce
+
+Run from the repository root with the Phase 3 Python environment and a built Release `aflab_intersections`. The run used Python 3.10.6, NumPy 2.2.6, SciPy 1.15.3, trimesh 4.12.2, VTK 9.7.2 and Matplotlib 3.10.9. The lab uses existing installed NumPy, SciPy and VTK (BSD), trimesh (MIT) and Matplotlib (Matplotlib license). The archived extractor results are inputs. No new native extractor or third-party patch is required.
+
+The source OBJs and CGAL graph archives are tracked. On a clean checkout, first regenerate the two supplemental OBJ/MA pairs with `python experiments/phase3/controls.py runs/phase3-controls-v1`. Verify their input hashes through the runner. Supply fresh output directories.
+
+~~~powershell
+$env:OPENBLAS_NUM_THREADS='1'
+$env:OMP_NUM_THREADS='1'
+python tools/inventory.py verify --require-all
+python experiments/phase4/run_phase4.py runs/p4-a
+python experiments/phase4/run_phase4.py runs/p4-b
+python experiments/phase4/trunks.py runs/p4-a
+python experiments/phase4/trunks.py runs/p4-b
+python experiments/phase4/publish.py runs/p4-a runs/p4-b runs/p4-report
+python -m unittest discover -s tests
+python tools/inventory.py verify --require-all
+~~~
+
+## Coordinate and edit conventions
+
+The 1D spline is interpolated on chord-length knots, with natural ends or a periodic seam. A dense chord sum reparameterizes the spline by physical arclength. Discrete minimum-rotation transport uses successive tangents and an intrinsic radial anchor indexed on the source. A closed loop distributes its residual angle over arclength. The controls store ordered path nodes, arclength, centres, tangents, transported axes, actual 32-sample contours, width, height and unoriented major-axis angle. Near-circular contours have an undefined twist. An open branch is capped separately for the intersection test. The optional comparison keeps the weighted diameter of each tree component. Source coverage weights each triangle corner by one third of the face area and uses the archived vertex-to-graph map. Where a guide node owns no source vertices its nearest source triangle supplies its region. The curve screen requires at least 80% source coverage, rigid path/frame agreement within 1e-6 and periodic seam agreement within 1e-6.
+
+For 2D charts, paired samples begin near each source triangle corner and retreat toward that triangle's centroid at fixed fractions (0.92, 0.60, 0.28, 0.06 of the centre-to-corner vector). All three must hit opposing walls in the same predicted region. Source-area-weighted averages yield the middle point and half-chord vector per vertex. The experiment retains source face connectivity. A deterministic split of the face adjacency graph cuts non-disk components into charts until they have one boundary loop and disk Euler characteristic. The nominal assembly reunites equal source vertex IDs. Cotangent harmonic and uniform-weight solvers use arclength on a circular boundary. The spectral variant uses the first two nonconstant cotangent eigenfunctions with lumped mass. Local curvature values and the direction of greatest absolute principal curvature are stored per triangle. At points of equal curvature the direction has no unique interpretation.
+
+The sheet edit raises the middle along its normal by up to 5% of chart span and increases thickness locally by up to 10%. Boundary points stay fixed to preserve seams. The curve edit adds up to 10% width along the first transported axis around a path's middle station. The compact edit applies an isotropic 10% increase about the measured centre. Full-precision files store the coordinates for replay. The web display rounds them to six decimals. Source units are those of each baseline, with the Phase 0 normalization transform available in the source manifest. Curve-guide comparison distances on the original controls therefore use units of the baseline bounding-box diagonal.
+
+Rigid checks use the same face and vertex identities. UV alignment permits reflection, rotation, translation and a common scale. Its reported residual is the norm of the difference of centred, unit-Frobenius-norm embeddings, equivalent to RMS residual divided by RMS chart radius. VTK Reeb graphs use ranked geodesic distance on the region skin, deterministic tie ordering, and a bounded independent process. Their cycle ranks are diagnostics. Surface/UV intersections use the project's floating-point BVH. Negative counts of crossings are never inferred from pictures. The recorded time interval spans primary output writes, and peak memory was not recorded. [Evidence](../../benchmarks/phase4) · [Experimental outcomes](../../docs/phase4-results.md)

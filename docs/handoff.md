@@ -1,5 +1,7 @@
 # Structural Lab research handoff
 
+Phase 4 ran twice on the settled E17-by-CGAL-patch regions. A single rib path supported 34 measured sections and a local width edit with zero detected intersections. The same policy lost a substantial arm on the branching control. The bent-plate chart passed a bend and thickness edit. The whole scapula failed coverage and physical embedding despite zero UV folds for uniform weights. Use the [Phase 4 atlas](phase4-results.html), [findings](phase4-results.md) and [replay protocol](../experiments/phase4/README.md). Preserve Phase 3 region IDs and existing extraction inputs for comparison.
+
 The Phase 3 atlas displays 0D point, 1D curve and 2D sheet predictions on individual connected regions. Select a region or click the same surface point across methods. Region IDs and dimensions are exported in the [region table](../benchmarks/phase3/regions.csv). The [guide illustration](../benchmarks/phase3/primitive-guides.png) shows the known synthetic generators.
 
 Phase 3 E14–E19 are measured on eight archived baselines and two analytic controls. The original input surfaces and medial structures were used because the Phase 2 simplifier failed qualification. E17 passed six original screens, E19 three. E19 captured the main scapular and iliac plates, exceeded the fragmentation limit on both, and misclassified the torus and branching tube. Keep Phase 4 unqualified. [Illustrated comparison](phase3-results.html) · [Results and limits](phase3-results.md) · [Reproduction and evidence](../experiments/phase3/README.md)

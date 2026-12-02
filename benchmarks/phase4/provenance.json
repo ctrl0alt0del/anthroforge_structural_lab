@@ -1,0 +1,23 @@
+{
+  "code_sha256": {
+    "assembly.py": "6b37fa1ddc1da4bb8c134c6ea2263b4bc14d5471e9548ede28aaf81ec49f2971",
+    "atlas.html": "18afd479007b8a1e9166e1a04c9ccb5b89d50d091a0a752aa1966833935ca9fe",
+    "atlas.js": "86f58d702b9f5ce54d7ac5c774660aaa5255116099556ec1ea7ab07a8f65e4b5",
+    "atlas_data.py": "70a8d7a654e40f2cfc1f2d01688b91dba08f91482389cf1280b9d7d5f8c01df2",
+    "charts.py": "299621909d0799405ac3f0a7e16c3c0ec7fc7590976f87d269f93cf385c5fd40",
+    "checks.py": "b98f1439fd65a00cece8ae9b6bc63d64a753fd75d118e2a3fb1a3cca0668c812",
+    "curves.py": "215caa49f583f378bb6b1ec5fd68eb83a7873335faf46350494c9a0fe7ff6675",
+    "figure.py": "76171eccab5a7ee0fa828fe2d4585f7cc5a12f2205ef14a82b4074f984ed7f58",
+    "inputs.py": "aacb38448619ae89288bb91f62ffde4a3ffc28b1e7798a346a6007051bfc2a2e",
+    "publish.py": "6e83c65e72d98f55747f6348987c1f2317beeda33a39962541deb58201b800d8",
+    "README.md": "4429c1834dd68430e9f6ce100055e0bcd578013a279998bea368bd859eed6aef",
+    "run_phase4.py": "d182fe3f4904f46b57c87103bccf0188c8c624cbb5833fd31c8692bac97ee581",
+    "sheets.py": "8194ae94c2abb277f0433441cdfe9b0affedd2bac4d9efb3e2c9878d6b6dd908",
+    "trunks.py": "fb08d35d3f36e6a8702b9755b69c8b1cbe7f1f9318940b19f34ff1653b3e6df5"
+  },
+  "coordinates_sha256": "f513983c108dab084469dd29748b44626ff1ddc502d4f108646cd4dc625fe457",
+  "primary_output_interval_seconds": 327.23,
+  "peak_memory": null,
+  "parent_phase3_commit": "c4b8036e9fec6326d9bc4501a49f4d66f710cc8c",
+  "coordinate_system": "Baseline source units. Phase 0 source.json contains original-to-baseline transform."
+}

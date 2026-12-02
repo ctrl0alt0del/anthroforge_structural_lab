@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phase 4 · Intrinsic coordinates</title><style>
+:root{color-scheme:light;--ink:#193b37;--line:#c7d2c9;--paper:#f8f8f2;--deep:#193d37}*{box-sizing:border-box}
+body{background:var(--paper);margin:0;color:var(--ink);font:16px/1.5 "Inter",Arial,sans-serif}header{background:var(--deep);color:white;padding:.8rem max(4vw,18px);font-weight:600}
+main{max-width:1220px;margin:auto;padding:26px clamp(14px,4vw,46px) 60px}h1,h2{font-family:"Hedvig Letters Serif",Georgia,serif;font-weight:500;line-height:1.1}
+h1{font-size:clamp(36px,4.6vw,62px);margin:0 0 10px}h2{font-size:29px;margin:26px 0 9px}p{max-width:85ch;margin:8px 0 16px}
+.controls{display:flex;gap:15px 20px;flex-wrap:wrap;padding:12px 0;align-items:center}label{display:flex;align-items:center;gap:7px;font-weight:600;flex-wrap:wrap}
+select,button{font:inherit;color:inherit;border:1px solid #91a59a;background:#fff;border-radius:4px;padding:5px 7px}input{accent-color:#1f7366;max-width:130px}
+.pair{display:grid;grid-template-columns:1.3fr 1fr;gap:13px}.panel{min-width:0;border:1px solid var(--line);background:#fffef8;border-radius:5px;overflow:hidden}
+.panel h3{font:600 16px/1.3 "Inter",Arial,sans-serif;margin:12px 16px}.panel p{margin:4px 16px 12px;font-size:14px;min-height:2.7em}canvas{width:100%;height:auto;display:block}
+#message{font-size:17px}.status{background:#e8eee5;border-left:4px solid #437565;padding:10px 14px;margin:12px 0}.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;vertical-align:top;padding:6px 9px;border-bottom:1px solid var(--line)}th{background:#e8eee5}
+a{color:#176459}output{min-width:3ch;font-variant-numeric:tabular-nums}[hidden]{display:none!important}@media(max-width:740px){.pair{grid-template-columns:1fr}.controls{gap:9px 14px}}
+</style></head><body><header>AnthroForge Structural Lab</header><main>
+<h1>Phase 4 · Intrinsic coordinates</h1>
+<p>Inspect a point, a curve with cross-sections, or a two-dimensional middle sheet. Change its shape and compare the physical geometry with its local coordinates.</p>
+<div class="controls"><label>Specimen <select id="specimen"></select></label><label>Region <select id="region"></select></label><label>Piece <select id="piece"></select></label><label id="method-wrap">Sheet coordinates <select id="method"><option value="uniform">Uniform circular boundary</option><option value="harmonic">Cotangent harmonic</option><option value="spectral">Laplace–Beltrami modes</option></select></label></div>
+<label id="policy-wrap" hidden>Curve paths <select id="policy"><option value="all">All graph branches</option><option value="tree">Longest path per tree</option></select></label>
+<div class="pair"><section class="panel"><h3 id="world-title">Source and guide</h3><canvas id="world" width="650" height="405" aria-label="Measured source and selected editable guide"></canvas><p id="world-note"></p></section>
+<section class="panel"><h3 id="local-title">Local coordinates</h3><canvas id="local" width="520" height="405" aria-label="Local chart or measured section"></canvas><p id="local-note"></p></section></div>
+<div class="controls"><label>View angle <input id="angle" type="range" min="-150" max="150" value="0"><output id="angle-out">0°</output></label>
+<label id="station-wrap">Station <input id="station" type="range" min="0" max="100" value="50"><output id="station-out"></output></label>
+<label id="bend-wrap">Local bend <input id="bend" type="range" min="0" max="100" value="0"><output id="bend-out"></output></label>
+<label><span id="size-name">Thickness</span><input id="size" type="range" min="100" max="110" value="100"><output id="size-out">100%</output></label>
+<label><input id="source" type="checkbox" checked>Show source</label><button id="reset" type="button">Reset view and edit</button></div>
+<p class="status" id="message" aria-live="polite">Loading measured coordinates…</p>
+<h2>Results by region</h2><p>The physical checks use all pieces of the region together. Curve intersections include contact between separately capped branches. The sheet screen also requires supported wall pairs over at least 80% of the candidate facing surface. Symmetric compact bodies can pass a size edit with an ambiguous orientation.</p>
+<div class="scroll"><table><thead><tr><th>Specimen</th><th>Region</th><th>Guide</th><th>Measured outcome</th></tr></thead><tbody id="matrix"></tbody></table></div>
+<p>Curves use source contours at arclength stations in transported frames. Sheet previews use the recovered middle triangles, their opposing-wall thicknesses and chart-local bend field. Chart boundaries stay fixed during the sheet edit. The sphere and bulb-and-stem controls use their supplied guide centres. Bone geometry derives from BodyParts3D, © The Database Center for Life Science, CC BY 4.0. <a href="https://github.com/ctrl0alt0del/anthroforge_structural_lab/tree/main/experiments/phase4">Protocol and reproduction</a> · <a href="https://github.com/ctrl0alt0del/anthroforge_structural_lab/tree/main/benchmarks/phase4">Full-precision results</a></p>
+</main><script id="payload" type="application/octet-stream">/*DATA*/</script><script>/*SCRIPT*/</script></body></html>

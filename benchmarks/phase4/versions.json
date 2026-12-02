@@ -1,0 +1,10 @@
+{
+  "python": "3.10.6",
+  "packages": {
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "vtk": "9.7.2",
+    "trimesh": "4.12.2",
+    "matplotlib": "3.10.9"
+  }
+}

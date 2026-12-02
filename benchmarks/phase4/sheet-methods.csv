@@ -1,0 +1,16 @@
+specimen,region,method,passed,folds,uv_overlaps,edited_crossings,seam_gap,max_bend,rigid_uv_error,reason
+bent_plate,0,harmonic,True,0,0,0,0.0,0.04626434694849681,6.693359497259673e-16,
+bent_plate,0,uniform,True,0,0,0,0.0,0.04698345114889658,5.639764589106388e-16,
+bent_plate,0,spectral,True,0,0,0,0.0,0.04666898480267837,1.1101762885985903e-15,
+femur,1,harmonic,False,0,0,0,0.0,0.0,5.693071311616846e-14,
+femur,1,uniform,False,0,0,0,0.0,0.0,5.693071311616846e-14,
+femur,1,spectral,False,,,,,,,missing UV chart
+femur,3,harmonic,False,17,147,17588,0.0,0.00420652192088402,2.1457232542761301e-13,
+femur,3,uniform,False,0,0,17502,0.0,0.003998241064005474,2.1457232542761301e-13,
+femur,3,spectral,False,,,,,,,missing UV chart
+pelvis,0,harmonic,False,17,158,21017,0.0,0.015569704426104659,2.1570334474131088e-13,
+pelvis,0,uniform,False,0,0,21028,0.0,0.016076391673576464,2.1570334474131088e-13,
+pelvis,0,spectral,False,,,,,,,missing UV chart
+scapula,0,harmonic,False,153,1069,234997,0.0,0.027599700475784555,3.593773221667565e-12,
+scapula,0,uniform,False,0,0,232717,0.0,0.02758167456041939,3.593773221667565e-12,
+scapula,0,spectral,False,,,,,,,missing UV chart

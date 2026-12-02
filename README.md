@@ -1,5 +1,7 @@
 # AnthroForge Structural Lab
 
+[Phase 4 coordinate atlas](docs/phase4-results.html) · [Findings on editable ribs, plates and branch junctions](docs/phase4-results.md)
+
 [Phase 3 classification atlas](docs/phase3-results.html) · [Measured outcomes for all six methods](docs/phase3-results.md) · [Run the comparison locally](experiments/phase3/README.md)
 
 [Adjust the acromion boundary](http://127.0.0.1:63372/?example=acromion) · [Select the plate ridge](http://127.0.0.1:63372/?example=ridge) · [Prototype setup and controls](experiments/editor/README.md)

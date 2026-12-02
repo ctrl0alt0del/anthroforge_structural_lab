@@ -1,0 +1,29 @@
+{
+  "repeat": {
+    "array_files": 5300,
+    "different_arrays": [],
+    "metrics_match": true,
+    "phase3_labels_sha256": "e54e46dfddf3bd58d9d47ea141f8e70e6f3cd57dad35d78f916b26caa2bc56a5",
+    "tree_paths_match": true
+  },
+  "known_sheet": {
+    "uniform": {
+      "flips": 0,
+      "collapsed": 0,
+      "overlaps": 0,
+      "area_distortion_p95": 0.7376820479252995
+    },
+    "harmonic": {
+      "flips": 0,
+      "collapsed": 0,
+      "overlaps": 0,
+      "area_distortion_p95": 0.641626521562435
+    },
+    "spectral": {
+      "flips": 0,
+      "collapsed": 0,
+      "overlaps": 0,
+      "area_distortion_p95": 2.0886180741146725
+    }
+  }
+}

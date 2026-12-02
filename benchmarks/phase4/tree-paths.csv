@@ -1,0 +1,6 @@
+specimen,region,dimension,area,passed,complete_paths,station_faults,stations,source_coverage,baseline_crossings,edited_crossings
+branch,0,1,0.9999999999999921,False,1,0,26,0.6874415872864439,103,129
+curved_tube,0,1,1.0000000000000007,True,1,0,32,1.0,0,0
+rib,0,1,0.9999999999999928,True,1,0,34,0.9965497490815651,0,0
+femur,0,1,0.8177178196604079,False,4,10,35,0.9764181921681119,461,412
+bulb_sweep,1,1,0.24507032064349385,False,1,1,15,1.0,0,0
