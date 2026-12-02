@@ -1,60 +1,78 @@
 # Phase 2 results
 
-**The experiments are complete. The combined simplifier failed the Phase 2 acceptance test.** At half the MATTopo vertex count it retained the long ridge on a controlled plate and kept both measured openings. It also retained most small bumps. Seven of eight baseline specimens exceeded at least one fidelity tolerance. These results leave automatic protrusion rejection open. [Frozen protocol](../experiments/phase2/protocol.json) · [All gate outcomes](../benchmarks/phase2/gates.json)
+**The experiments are complete. The combined simplifier failed the Phase 2 acceptance test.** At half the MATTopo vertex count it retained the long ridge on a controlled plate and kept both measured openings. All seven informative small bumps remained above the rejection threshold. Only the ring passed every baseline shape and topology check. These results leave automatic protrusion rejection open. [Frozen protocol](../experiments/phase2/protocol.json) · [All gate outcomes](../benchmarks/phase2/gates.json)
+
+<a id="method-comparison"></a>
+
+## Method comparison
+
+Phase 2 asked whether we could make the internal bone structure easier to edit, discard a small protrusion, and still preserve a long thin ridge, openings and local thickness. A smaller mesh and a vanished feature were measured separately. The feature tests used known additions to a surface so we could measure exactly what survived. The acromion and scapular spine had no labelled removal boundary in these seven experiments.
+
+| Method | How it decides what to remove | Small bumps rejected | Ridge kept in weakest third | Scapula volume overlap |
+|---|---|---:|---:|---:|
+| E07 · Terminal length | Cut free branches at or below 5% of the specimen diagonal. A sheet-supported protrusion has no free branch to cut. | 0 / 7 | 100.0% | 96.26% |
+| E08 · Relative radius | Merge centres with small medial balls first. Thin blade margins score poorly under this rule. | 1 / 7 | 98.2% | 80.54% |
+| E09 · Surface coverage | Keep centres whose ball boundaries account for more sampled surface area. | 0 / 7 | 99.0% | **95.69%** |
+| E10 · Digital scale axis | Grow the balls, find new maximal balls inside the grown solid, then shrink their radii back. | **6 / 7** | **75.1% · failed** | 67.70% |
+| E11 · Persistence | Keep centres with a similar position and radius across three scale-axis levels. | 1 / 7 | 95.5% | 90.41% |
+| E12 · Removal cost | Keep centres whose deletion, together with attached edges and faces, would most harm the reconstructed shape. | 0 / 7 | **99.3%** | 95.47% |
+| E13 · Combined score | Give equal weight to radius, surface coverage, persistence and removal cost. | 0 / 7 | 98.7% | 94.62% |
+
+The original scapula scored **96.26%** overlap with the source bone. E07 left all 2,378 centres intact, even at a 10% cutoff. E08, E09, E11, E12 and E13 each reduced the same sheet to **1,189 centres**. E10 at scale 1.25 produced **22,458 balls** with no sheet connectivity. All overlap values above use the same 216-sample reconstruction grid. The separate E10 measurement on its native 144-sample grid was 77.31%. [Common-grid measurements](../benchmarks/phase2/method-overlap-216.csv) · [Original sweeps and complexity](../benchmarks/phase2/summary.csv)
+
+E08, E09, E11, E12 and E13 use identical edge contractions and size checkpoints. A low-ranked vertex can merge into a higher-ranked neighbor when the simplicial link test passes and surviving triangles keep their orientation. Scores are computed once on the starting complex. Output vertices retain original positions and radii. E07 uses length cutoffs, and E10 has its own scale and spatial resolution. A 50% retention setting halves the number of medial vertices. It has no fixed anatomical meaning. [Contraction algorithm](../tools/phase2_collapse.py) · [Scoring implementation](../tools/phase2_scores.py) · [Original E07 investigation](phase2.md)
+
+A small bump passed when at most 20% of the sampled added material remained distinguishable and the 95th-percentile centre displacement between the smooth and raised outputs stayed within 2% of the specimen diagonal. The eighth small bump, on the scapula, had only 39.04% contrast before simplification, below the 50% needed to judge removal. The ridge had to retain at least 80% of its originally distinguished samples in **each** longitudinal third, with at least 50% contrast overall. [Feature measurements](../benchmarks/phase2/gates.json) · [Frozen protocol](../experiments/phase2/protocol.json)
+
+![Two maps per method show where the femur bump and the long plate ridge still appear in the simplified solids. The original pair is included for comparison.](../benchmarks/phase2/seven-method-features.png)
+
+Each pair shows the same 4,096 points sampled inside an added femur bump or plate ridge. Teal means the simplified solid still distinguishes the raised specimen from its smooth counterpart at that location. Tan means those points no longer register as added material. The footprints are magnified separately. The percentages above the maps cover the whole feature. For the bump, lower is better. For the ridge, higher is better.
+
+On the femur, **E10** left 5.7% of the added bump distinguishable, down from 86.6% before simplification. Its 81.8% overall ridge result hides the loss at both ends, where only 75.1% and 77.3% of the original ridge signal survived. The bent plate was the one informative bump E10 failed to reject. **E08 and E11** each rejected only the synthetic branching-tube bump. E07, E09, E12 and E13 failed all seven informative bumps.
+
+### How much of each shape survived?
+
+Volume overlap is the fraction of the union shared by the reconstructed solid and the reference surface's enclosed volume. The table uses one fixed grid per specimen for all methods, including E10. Bold marks the best of the five methods at the same half-vertex budget. [Full-precision table](../benchmarks/phase2/method-overlap-216.csv)
+
+| Specimen | Original | E07 | E08 | E09 | E10 | E11 | E12 | E13 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Scapula | 96.26% | 96.26% | 80.54% | **95.69%** | 67.70% | 90.41% | 95.47% | 94.62% |
+| Femur | 97.94% | 97.94% | 96.55% | **97.49%** | 67.38% | 96.81% | 97.24% | 97.05% |
+| Pelvis (hip bone) | 97.30% | 97.30% | 88.45% | **96.81%** | 71.61% | 95.32% | 96.61% | 96.10% |
+| Rib | 97.88% | 97.88% | 95.66% | **97.63%** | 66.65% | 96.66% | 97.53% | 97.16% |
+| Bent plate | 97.84% | 97.84% | 96.55% | 97.67% | 74.94% | 96.65% | **97.72%** | 97.36% |
+| Branching tube | 98.42% | 98.42% | 98.37% | 98.36% | 59.93% | 98.32% | **98.55%** | 97.84% |
+| Curved tube | 98.70% | 98.70% | 96.44% | **98.21%** | 64.41% | 97.14% | 97.74% | 97.55% |
+| Ring | 99.29% | 99.29% | 99.17% | **99.25%** | 62.24% | 99.17% | 99.10% | 99.21% |
+
+E09 preserved the most volume on all four anatomical specimens and on two of the four synthetic shapes at half budget. E12 led on the bent plate and branching tube. Both preserved the long ridge and both kept every informative small bump above the rejection threshold.
+
+![Scapula silhouettes colored by the local discrepancy between the reference solid and every simplification output](../benchmarks/phase2/scapula-methods.png)
+
+The maps look straight through the scapular blade. At each pixel, green means the two solids occupy the same depths. Orange and red show increasing disagreement, including both missing bone and excess material. Relative-radius pruning (E08) shows a band of error along the blade margins. Surface coverage (E09) keeps more of those margins.
+
+### What happened on CGAL curves?
+
+The same rules also ran on the Phase 1 CGAL graphs. On the synthetic Y, E07 removed an extra tip using one vertex deletion. All five half-budget methods produced three tips with 96 of the original 192 vertices. On the scapula, equal budgets produced different branch counts. The entries below give **vertices / tips**. E10 produces independent balls, so it has no curve tips. [Original graphs and outputs](../benchmarks/phase2/manifest.json) · [Per-setting measurements](../benchmarks/phase2/summary.csv)
+
+| CGAL input | Original | E07 | E08 | E09 | E10 | E11 | E12 | E13 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Synthetic Y | 192 / 4 | 191 / 3 | 96 / 3 | 96 / 3 | 47,898 balls | 96 / 3 | 96 / 3 | 96 / 3 |
+| Scapula | 373 / 13 | 344 / 9 | 187 / 13 | 187 / 12 | 5,155 balls | 187 / 13 | 187 / 13 | 187 / 13 |
+
+The original CGAL ball-and-edge reconstruction captured less than half of the added material on every small bump and only 19.41% on the ridge. That weak starting contrast prevents its output from establishing that a simplifier removed a feature. At a 10% branch-length cutoff E07 also removed two branches that contributed to the femur's shape. [CGAL branch measurements](phase2.md)
+
+## What changed on the scapula
 
 ![Four aligned views of the same scapula showing the source surface, CGAL graph, original MATTopo sheet, and half-size MATTopo sheet](../benchmarks/phase2/scapula-structures.png)
 
 The brown CGAL branches trace paths inside the bone. The green MATTopo triangles form an internal sheet that extends across the blade. All four panels use the same camera and scale. The last panel shows the sheet after E13 merged half of its vertices.
-
-A subsequent pilot tested one centred click to smooth a bump and one stroke to protect a ridge. [Illustrated guided pilot](guided-pilot.md) · [Open the follow-up in the local atlas](http://127.0.0.1:63371/guided-pilot.html)
-
-**The terminal-branch prototype also failed anatomical review.** Its default scapula selection removed scattered patches from the blade margins and processes. Terminal disappearance and 2.59% volume loss did not establish that a coherent protrusion had been identified. [Archived experiment](http://127.0.0.1:63372/terminal-trial) · [Original measurements](../experiments/editor/removal-results.json)
-
-### A single click on the scapular acromion
-
-Four different points on the original acromion selected exactly the same 19,102 triangles with one closed boundary. The selected region contains all 826 sampled vertices near the matching clavicle and none of the 1,280 within 3 mm of the matching humerus. The inferred boundary had 93.5% vertex-set overlap (intersection over union) with a rough, independently specified planar boundary at the spine. The precise proximal extent awaits anatomical review. [Run the example](http://127.0.0.1:63372/?example=acromion) · [Reference measurements](../experiments/editor/acromion-results.json)
-
-![Actual single-click acromion selection in orange on the source scapula at left, with the MATTopo removal preview at right](../experiments/editor/acromion-selection.png)
-
-The validated preview removes 376 of 2,378 medial centres and 12.40% of represented volume. The sampled coracoid tip, glenoid contact, medial spine and inferior blade retained all their measured occupied voxels. One extra display voxel of support at the attachment prevented a small spurious tunnel in the first cut. This is one guided specimen-level result. Phase 2 acceptance remains failed.
-
-### Adjustable boundaries and raised surface details
-
-A +8% surface-distance offset expands the scapula selection from 19,102 to 26,199 triangles. A point toward the root, outside the neutral patch, now selects that same enlarged patch. Its removal passed both topology grids and retained all occupied samples near the four protected landmarks. The offset was chosen for inspection; the full anatomical boundary has not been established. [Try the wider acromion](http://127.0.0.1:63372/?example=acromion)
-
-![Acromion selection extended toward the scapular spine and the corresponding removal preview](../experiments/editor/acromion-extended.png)
-
-The plate ridge has a long attachment along its base and produced no proposal in the original protrusion search. With a 25% relief fit radius and +0.5% boundary offset, four crest clicks selected the same region. All 91 control vertices above 12% of peak added height were selected. The surface edit reduced volume by 89.4% of the known added volume. Ridge edits export as a source-surface OBJ. On the femur control a smaller radius captured most of the added bump, but the cap failed the fold check. [Inspect the small bump](http://127.0.0.1:63372/?example=bump). Phase 2 remains unqualified across bones. [Try the plate ridge](http://127.0.0.1:63372/?example=ridge) · [Full measurements](../experiments/editor/extent-results.json)
-
-![Orange shows the selected ridge along the curved plate. The right view shows the edited source surface.](../experiments/editor/ridge-selection.png)
-
-## What changed on the scapula
 
 The repaired Phase 1 scapula starts with 2,378 medial vertices, 4,831 sheet triangles and 96.26% volume overlap with the reference bone. All five mesh simplifiers reached 1,189 vertices. Keeping vertices that supported more sampled surface area gave **95.69%** overlap. Keeping the vertices with the largest relative radii gave **80.54%**. The combined score gave **94.62%** with 2,681 sheet triangles. Thin parts of this specimen can carry substantial surface area even when their medial balls are small. [Per-setting measurements](../benchmarks/phase2/summary.csv)
 
 ![Scapula volume overlap as the vertex count falls, alongside a measured cross-section of the independent smooth and ridged plates](../benchmarks/phase2/geometry.png)
 
 The cross-section shows the upper surfaces of two independently extracted plates at the same longitudinal position. The solid lines trace the reference meshes. The dashed lines trace the solids represented by the reduced MATTopo meshes. A separate test sampled the added material along the whole ridge. This is a synthetic long-ridge control. Anatomical retention of the actual scapular spine, acromion and coracoid remains unmeasured.
-
-## Seven simplification experiments
-
-| Experiment | What it does | What happened |
-|---|---|---|
-| E07 · Terminal length | Removes free tip-to-junction or tip-to-sheet paths below a fraction of the input diagonal. | At a 10% cutoff there were no eligible paths on any of the eight thinned MATTopo baselines. The same cutoff removed two shape-contributing CGAL femur branches. |
-| E08 · Relative radius | Ranks each original sphere by its radius divided by the largest radius in its input. | The half-budget scapula lost 15.72 percentage points of volume overlap. Radius on its own heavily penalized the thin blade. |
-| E09 · Surface coverage | Assigns 16,384 seeded, area-weighted source surface samples to their closest sphere boundary and ranks spheres by assigned share. | Highest fine-grid overlap among the five mesh scores on six of eight half-budget MATTopo baselines, including all four anatomical specimens. It retained the controlled ridge and failed to reject the seven informative small bumps. |
-| E10 · Scale axis | Grows all medial radii, recomputes maximal balls of the voxelized grown solid, then shrinks the recovered radii. Produces a ball set at each scale. | At scale 1.25, grid 144, six of seven informative small bumps passed. The outer ridge thirds retained only 75.1% and 77.3% of their original positive probes. Scapula overlap fell to 77.31%. |
-| E11 · Persistence | Ranks original spheres by center-and-radius agreement with scale axes at factors 1.1, 1.25 and 1.5. | Half-budget scapula overlap was 90.41%. The ridge passed. One of seven informative small bumps passed. |
-| E12 · Removal cost | Deletes each original vertex with its incident simplices in turn, retains surviving faces, edges and balls, and scores the signed change in voxel disagreement with the input. | Half-budget scapula overlap was 95.47%. It gave the highest fine-grid overlap among the five mesh scores on the synthetic branch and bent plate. |
-| E13 · Combined | Averages percentile ranks for radius, coverage, persistence and removal cost. | All eight MATTopo baselines reached the half budget with the expected abstract topology. Only the ring passed the complete baseline test. No informative small bump passed. |
-
-E08, E09, E11, E12 and E13 use identical edge contractions and size checkpoints. A low-ranked vertex can merge into a higher-ranked neighbor when the simplicial link test passes and surviving triangles keep their orientation. Scores are computed once on the starting complex. Output vertices retain original positions and radii. E07 uses length cutoffs, and E10 has its own scale and spatial resolution. A 50% retention setting halves the number of medial vertices. It has no fixed anatomical meaning. [Contraction algorithm](../tools/phase2_collapse.py) · [Scoring implementation](../tools/phase2_scores.py) · [Original E07 investigation](phase2.md)
-
-![Scapula silhouettes colored by the local discrepancy between the reference solid and every simplification output](../benchmarks/phase2/scapula-methods.png)
-
-The maps look straight through the scapular blade. At each pixel, green means the two solids occupy the same depths. Orange and red show increasing disagreement, including both missing bone and excess material. Relative-radius pruning (E08) shows a band of error along the blade margins. Surface coverage (E09) keeps more of those margins.
-
-All panels use one 216-sample PCA grid. The mesh scores use their half-vertex outputs, E07 uses the 5% length cutoff, and E10 uses its scale-1.25 ball set extracted at resolution 144. Sampling those fixed balls on this common grid gives a separate display measurement from E10’s native-grid result in the table.
 
 ## Which shapes survived the half-budget cut
 
@@ -112,3 +130,27 @@ There are **57 input complexes** comprising 16 archived baselines, 32 small/larg
 The comparison contains **2,174 resolution-specific measurements**, including the Q-MAT and digital power-cell sensitivity runs, and **238 paired feature measurements** across all seven experiments. The Pareto table lists settings on each baseline’s fine-grid frontier when optimizing vertex count, overlap, surface error and thickness error, after requiring matching abstract and voxel topology. Equal measured outcomes at different settings are retained. The intersection diagnostic is reported separately. [Measurements](../benchmarks/phase2/summary.csv) · [Pareto settings](../benchmarks/phase2/pareto.csv) · [Experiment matrix](../benchmarks/phase2-matrix.csv)
 
 One specimen per anatomical class and one controlled long ridge establish a benchmark result. They leave generalization across patients, semantic identification of bone features, and interactive editing latency unresolved. The evidence supports surface coverage and removal cost as comparison baselines for future sheet simplification. The whole-bone vertex budget alone could not distinguish the features to keep from the bumps to discard.
+
+## Subsequent guided editor experiments
+
+A subsequent pilot tested one centred click to smooth a bump and one stroke to protect a ridge. [Illustrated guided pilot](guided-pilot.md) · [Open the follow-up in the local atlas](http://127.0.0.1:63371/guided-pilot.html)
+
+**The terminal-branch prototype also failed anatomical review.** Its default scapula selection removed scattered patches from the blade margins and processes. Terminal disappearance and 2.59% volume loss did not establish that a coherent protrusion had been identified. [Archived experiment](http://127.0.0.1:63372/terminal-trial) · [Original measurements](../experiments/editor/removal-results.json)
+
+### A single click on the scapular acromion
+
+Four different points on the original acromion selected exactly the same 19,102 triangles with one closed boundary. The selected region contains all 826 sampled vertices near the matching clavicle and none of the 1,280 within 3 mm of the matching humerus. The inferred boundary had 93.5% vertex-set overlap (intersection over union) with a rough, independently specified planar boundary at the spine. The precise proximal extent awaits anatomical review. [Run the example](http://127.0.0.1:63372/?example=acromion) · [Reference measurements](../experiments/editor/acromion-results.json)
+
+![Actual single-click acromion selection in orange on the source scapula at left, with the MATTopo removal preview at right](../experiments/editor/acromion-selection.png)
+
+The validated preview removes 376 of 2,378 medial centres and 12.40% of represented volume. The sampled coracoid tip, glenoid contact, medial spine and inferior blade retained all their measured occupied voxels. One extra display voxel of support at the attachment prevented a small spurious tunnel in the first cut. This is one guided specimen-level result. Phase 2 acceptance remains failed.
+
+### Adjustable boundaries and raised surface details
+
+A +8% surface-distance offset expands the scapula selection from 19,102 to 26,199 triangles. A point toward the root, outside the neutral patch, now selects that same enlarged patch. Its removal passed both topology grids and retained all occupied samples near the four protected landmarks. The offset was chosen for inspection; the full anatomical boundary has not been established. [Try the wider acromion](http://127.0.0.1:63372/?example=acromion)
+
+![Acromion selection extended toward the scapular spine and the corresponding removal preview](../experiments/editor/acromion-extended.png)
+
+The plate ridge has a long attachment along its base and produced no proposal in the original protrusion search. With a 25% relief fit radius and +0.5% boundary offset, four crest clicks selected the same region. All 91 control vertices above 12% of peak added height were selected. The surface edit reduced volume by 89.4% of the known added volume. Ridge edits export as a source-surface OBJ. On the femur control a smaller radius captured most of the added bump, but the cap failed the fold check. [Inspect the small bump](http://127.0.0.1:63372/?example=bump). Phase 2 remains unqualified across bones. [Try the plate ridge](http://127.0.0.1:63372/?example=ridge) · [Full measurements](../experiments/editor/extent-results.json)
+
+![Orange shows the selected ridge along the curved plate. The right view shows the edited source surface.](../experiments/editor/ridge-selection.png)

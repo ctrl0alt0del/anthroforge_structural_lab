@@ -40,6 +40,7 @@ python tools/phase2_tables.py runs/phase2-final benchmarks/phase2 --measure-qmat
 python tools/phase2_gates.py runs/phase2-final benchmarks/phase2/gates.json
 python tools/phase2_figures.py runs/phase2-final benchmarks/phase2
 python experiments/phase2/illustrations.py runs/phase2-final benchmarks/phase2
+python experiments/phase2/method_comparison.py runs/phase2-final benchmarks/phase2
 python tools/phase2_repeat.py runs/phase2-final runs/phase2-inputs-full runs/phase2-final-repeat $homology
 python tools/phase2_archive.py
 python -m pip install markdown-it-py

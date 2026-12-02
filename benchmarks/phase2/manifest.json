@@ -60,6 +60,7 @@
   "upstream_pins": "experiments/phase1/upstream.json",
   "source_sha256_lf": {
     "experiments/phase2/illustrations.py": "1ba8f927db84eb5f2ecf41f32aed6744a1951348f223f6e31de06c32612b1917",
+    "experiments/phase2/method_comparison.py": "4cdcb8f1610ca2a4912c04697e156f0f4c0e304396365a8c4cc46949032fd701",
     "experiments/phase2/protocol.json": "bc9f46b8cf96599104cb73c53f5c87d731c521bc9259636764f424d34fd8406a",
     "experiments/phase2/render_report.py": "519e002af22d1267e991757f02b984a3439ef83603fe00b49b133c505c90eda3",
     "experiments/phase2/run_qmat.sh": "0212338a6b6b8f776a9a23650c19e9ba99dfadcca58ab705c34e8a908cc2c2a3",
