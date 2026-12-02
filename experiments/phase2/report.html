@@ -2,7 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Phase 2 results · AnthroForge Structural Lab</title>
+<title>Phase 3 · Structural simplification · AnthroForge Structural Lab</title>
+<script>
+if (location.pathname.endsWith("/phase3.html") && new URLSearchParams(location.search).has("specimen")) {
+  location.replace("phase2.html" + location.search + location.hash);
+}
+</script>
 <style>
 :root{color-scheme:light;--ink:#182e2a;--muted:#445c57;--rule:#cddbd5;--paper:#fcfcf8;--green:#006657}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 "Inter",Arial,sans-serif}
@@ -25,7 +30,7 @@ dialog button{padding:5px 12px;border:1px solid var(--rule);background:white;col
 @media print{.figure-open::after,dialog{display:none}header{color:var(--ink);background:transparent;padding:0}main{padding:0}h2{break-after:avoid}img,tr{break-inside:avoid}.table-scroll{overflow:visible}}
 </style>
 </head>
-<body><header>AnthroForge Structural Lab</header><main><!-- report --></main>
+<body><header>AnthroForge Structural Lab</header><main><!-- report --><p><a href="phase4-results.html">Phase 4 · Intrinsic coordinates →</a></p></main>
 <dialog aria-label="Enlarged illustration"><div class="viewer-actions">
 <button type="button" id="size" aria-pressed="false">Actual size</button><button type="button" id="close">Close</button>
 </div><div class="figure-view"><img alt=""></div></dialog>

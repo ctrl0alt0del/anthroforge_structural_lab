@@ -48,7 +48,17 @@ function draw() {
     el("compare").hidden=!state.result;el("compare").textContent=originalView?"Show removal":"Show original "+kind;
     el("after").textContent=state.result && !originalView?(state.applied?"Applied "+kind:"Removal preview"):"Original "+kind;
     el("area").textContent=state.patch?percent(state.patch.area)+" of source surface selected":"Selected surface";
+    el("dimensions").textContent=dimensionSummary(state.patch);
     buttons();
+}
+
+function dimensionSummary(patch) {
+    if(!patch) return "";
+    if(!patch.classification) return "Dimensional classification is unavailable for this variant.";
+    const {regions,patches}=patch.classification;
+    const kinds=["compact","curve","sheet"];
+    const labels=regions.map(r=>r.dimension+"D "+kinds[r.dimension]+" (region "+r.id+")");
+    return labels.join(", ")+" · "+patches.length+" CGAL "+(patches.length===1?"patch":"patches")+" touched";
 }
 
 function invalidate() {
@@ -160,7 +170,7 @@ function activate(data,examples,wanted) {
 async function load(wanted=null) {
     invalidate();state.vertex=null;state.key=el("case").value;state.input=null;state.example=null;
     const ticket=revision;setSettings(defaults);view.resetGeometry();buttons();
-    el("area").textContent="Selected surface";el("after").textContent="Original medial solid";el("compare").hidden=true;
+    el("area").textContent="Selected surface";el("dimensions").textContent="";el("after").textContent="Original medial solid";el("compare").hidden=true;
     status("Loading the original surface and medial solid…");
     try {
         const [input,fixtures]=await Promise.all([api("input",{case:state.key}),exampleData]);

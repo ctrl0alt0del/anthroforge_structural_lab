@@ -1,5 +1,9 @@
 # Structural Lab research handoff
 
+Current order: **extraction → dimensional classification (Phase 2) → structural simplification and feature rejection (Phase 3) → intrinsic coordinates (Phase 4)**. Keep the connected dimensions, native candidate boundaries and source correspondence available when examining a feature. Compare original and simplified inputs with the same Phase 4 measurements. [Current roadmap](roadmap.md) · [Scapula boundary experiment](phase4-results.md#can-patch-boundaries-help-simplification)
+
+## Experiment history under the original numbering
+
 Phase 4 ran twice on the settled E17-by-CGAL-patch regions. A single rib path supported 34 measured sections and a local width edit with zero detected intersections. The same policy lost a substantial arm on the branching control. The bent-plate chart passed a bend and thickness edit. The whole scapula failed coverage and physical embedding despite zero UV folds for uniform weights. Use the [Phase 4 atlas](phase4-results.html), [findings](phase4-results.md) and [replay protocol](../experiments/phase4/README.md). Preserve Phase 3 region IDs and existing extraction inputs for comparison.
 
 The Phase 3 atlas displays 0D point, 1D curve and 2D sheet predictions on individual connected regions. Select a region or click the same surface point across methods. Region IDs and dimensions are exported in the [region table](../benchmarks/phase3/regions.csv). The [guide illustration](../benchmarks/phase3/primitive-guides.png) shows the known synthetic generators.

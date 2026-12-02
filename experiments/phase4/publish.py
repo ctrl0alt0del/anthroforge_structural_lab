@@ -19,6 +19,8 @@ def provenance(first,out):
     root = Path(__file__).resolve().parent
     files = [p for p in root.iterdir() if p.suffix in (".py",".html",".js",".md")]
     source_hashes = {p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(files)}
+    shared = root.parent / "phase3/dimensional_regions.py"
+    source_hashes["../phase3/dimensional_regions.py"] = hashlib.sha256(shared.read_bytes()).hexdigest()
     times = [p.stat().st_mtime for p in first.glob("*.npz")]
     artifact = hashlib.sha256((out/"coordinates.zip").read_bytes()).hexdigest()
     write_json(out/"provenance.json",dict(code_sha256=source_hashes,coordinates_sha256=artifact,

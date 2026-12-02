@@ -1,6 +1,6 @@
-# Reproduce the Phase 2 comparison
+# Reproduce the unguided simplification comparison (current Phase 3)
 
-Run from the Structural Lab repository root. The [results](../../docs/phase2-results.md) report the decision, and the [protocol](protocol.json) gives the budgets and tolerances. The [Phase 1 toolchain and pinned dependencies](../phase1/README.md) are prerequisites. The Phase 2 runner uses the lab's existing volume evaluator, homology executable, Python environment and patched MATTopo build. The input-preparation commands below target Windows and the project-local `AFStructuralLab` WSL distribution.
+Run from the Structural Lab repository root. The [results](../../docs/phase2-results.md) report the decision, and the [protocol](protocol.json) gives the budgets and tolerances. The [Phase 1 toolchain and pinned dependencies](../phase1/README.md) are prerequisites. The historical E07–E13 runner uses the lab's existing volume evaluator, homology executable, Python environment and patched MATTopo build. The input-preparation commands below target Windows and the project-local `AFStructuralLab` WSL distribution.
 
 ## Recover the measured runs
 

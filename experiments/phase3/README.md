@@ -1,10 +1,10 @@
-# Reproduce the Phase 3 classification comparison
+# Reproduce the dimensional classification comparison (current Phase 2)
 
 The [protocol](protocol.json) defines E14–E19 and the provisional acceptance checks. The [report](../../docs/phase3-results.md) and [self-contained atlas](../../docs/phase3-results.html) compare their outputs. Use the project Python environment and the Phase 1 dependency versions. Run from the repository root. The upstream SDF package used Ubuntu 22.04 CGAL 5.4, GCC with C++17, GMP and MPFR in the project WSL distribution. CGAL's Surface Mesh Segmentation package is GPL-3.0-or-later or commercial. The helper is a separate research executable. [CGAL package and defaults](https://doc.cgal.org/5.4/Surface_mesh_segmentation/index.html)
 
 ## Run and replay
 
-First recover the archived original medial complexes in the Phase 2 reproduction guide. The eight original benchmark OBJ files are tracked. The analytical sphere and surface of revolution add independent compact and mixed controls with explicitly supplied centre generators. The archives retain the asset transform and original input identities. Commands below require fresh destination directories. The experiment does not write to the source inventory. [Phase 2 recovery](../phase2/README.md) · [Anatomical source licence](../../inventory/ATTRIBUTION.md)
+The classifier reads the archived Phase 1 MATTopo and CGAL originals directly, verifies each against the recorded input digest and stores it under the fresh run’s `originals/` directory. Run this step before simplification. The eight original benchmark OBJ files are tracked. The analytical sphere and surface of revolution add independent compact and mixed controls with explicitly supplied centre generators. The archives retain the asset transform and original input identities. Commands below require fresh destination directories. The experiment does not write to the source inventory. [Phase 1 archives](../phase1/README.md) · [Anatomical source licence](../../inventory/ATTRIBUTION.md)
 
 ~~~powershell
 $env:OPENBLAS_NUM_THREADS='1'

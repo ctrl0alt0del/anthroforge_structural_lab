@@ -4,9 +4,10 @@ Initial inventory: individual rib, femur, scapula and pelvis. For pelvis, confir
 
 1. Validate original mesh: connected components, holes, nonmanifold edges, winding, scale and units. Keep every repair/normalization as a derived asset with an invertible transform where applicable.
 2. Compare raw extraction: CGAL MCF curve and intermediate meso-skeletons, raw MAT, MATTopo. Retain original output and medial correspondence data if available. Test CPU and GPU backends independently; no production dependency selected yet.
-3. Compare structural simplification: branch length, scale persistence/SAT, surface coverage, reconstruction impact, Q-MAT-style error-aware simplification. Record Pareto curves of complexity and fidelity; penalize topology changes. Test small protrusions and intentional removal of large features.
-4. Compare local/multiscale dimension detection, intrinsic curve/surface coordinates and primitive fitting. Do not assume a unique surface axis.
-5. Measure reconstruction separately for the medial complex and fitted SCPs: symmetric sampled distance, p95 and Hausdorff estimates, local thickness, volumetric IoU, topology (Betti numbers, not Euler characteristic alone), parameter count and runtime. Evaluate variants of triangulation, rotation, scale and noise. Provisional surface-error thresholds are now calibrated against baseline diagonal and inward-ray thickness in `benchmarks/phase0-v2/acceptance.json`; structural thresholds must be established after extraction baselines.
+3. Classify the original geometry into compact, sweep and plate regions. Preserve the source-face IDs, E17 dimensions, connected regions, and native CGAL patch boundaries.
+4. Compare structural simplification within this context. Quantify coverage, branch support, removal impact and local thickness. Protect significant connections and openings. Compare Phase 4 coordinates and test edits on matched original and simplified inputs.
+5. Fit intrinsic coordinates and editable primitives to the retained regions and their interfaces.
+6. Measure reconstruction separately for the medial complex and fitted SCPs: symmetric sampled distance, p95 and Hausdorff estimates, local thickness, volumetric IoU, topology (Betti numbers, not Euler characteristic alone), parameter count and runtime. Evaluate variants of triangulation, rotation, scale and noise. Provisional surface-error thresholds are now calibrated against baseline diagonal and inward-ray thickness in `benchmarks/phase0-v2/acceptance.json`; structural thresholds must be established after extraction baselines.
 
 ## Run contract
 

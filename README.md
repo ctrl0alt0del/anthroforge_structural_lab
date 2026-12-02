@@ -1,12 +1,12 @@
 # AnthroForge Structural Lab
 
-[Phase 4 coordinate atlas](docs/phase4-results.html) · [Findings on editable ribs, plates and branch junctions](docs/phase4-results.md)
+The research order is **1. Extract → 2. Classify dimensions → 3. Simplify features → 4. Parameterize**. Phase 2 supplies both the connected 0D/1D/2D regions and the underlying CGAL patches. Phase 3 uses this context to review an edit. The seven earlier simplification experiments are the unguided baseline. Their archive paths and experiment IDs remain stable. [Research roadmap](docs/roadmap.md)
 
-[Phase 3 classification atlas](docs/phase3-results.html) · [Measured outcomes for all six methods](docs/phase3-results.md) · [Run the comparison locally](experiments/phase3/README.md)
+[Phase 2 classification atlas](docs/phase3-results.html) · [Phase 3 simplification comparison](docs/phase2-results.html) · [Phase 4 coordinate atlas](docs/phase4-results.html) · [Scapula boundary experiment](docs/phase4-results.md#can-patch-boundaries-help-simplification)
 
 [Adjust the acromion boundary](http://127.0.0.1:63372/?example=acromion) · [Select the plate ridge](http://127.0.0.1:63372/?example=ridge) · [Prototype setup and controls](experiments/editor/README.md)
 
-A portable C++17/CMake research sandbox for inverse procedural mesh modeling: mixed-dimensional medial complexes, multiscale simplification, axial parameterization and eventually editable SCPs. Phase 0 and the initial Phase 1 extraction comparison are complete. The [Phase 1 decision](docs/phase1-decision.md) compares six experiments across eight specimens and identifies MATTopo as the Phase 2 research candidate.
+A portable C++17/CMake research sandbox for inverse procedural mesh modeling: mixed-dimensional medial complexes, multiscale simplification, axial parameterization and eventually editable SCPs. Phase 0 and the initial Phase 1 extraction comparison are complete. The [Phase 1 decision](docs/phase1-decision.md) compares six experiments across eight specimens and identifies MATTopo as a medial-sheet research candidate.
 
 Open the [illustrated Phase 1 atlas](docs/phase1-report.html) in a browser to compare eight specimens, inspect all 70 CGAL contraction stages and filter the measured run records. The HTML file also works offline. Its [CGAL-guided loft experiment](docs/cgal-guided-loft.md) adds measured cross-sections, editable profile archives and a localized rib edit.
 
@@ -97,13 +97,13 @@ python tools/render_inventory.py --dataset runs/phase0-reproduction --out runs/p
 
 `aflab_intersections` is a C++17 BVH triangle intersection diagnostic, built by CMake. If using a custom build directory, set `AFLAB_INTERSECTIONS` to its executable path. It is not an exact-predicate certificate. The approximate isotropic remesher runs on CPU with stage-level topology/intersection rejection. The experiment runner rejects intentionally damaged inputs unless explicitly permitted. See [Phase 0 protocol](docs/phase0.md) and `benchmarks/phase0-v2/acceptance.json` for measured limits and Phase 1 provisional thresholds. All implementation and validation here ran on Linux; Windows compilation remains untested.
 
-## Phase 2 simplification
+## Phase 3 simplification
 
-The [full Phase 2 results](docs/phase2-results.md) cover E07–E13 on CGAL graphs and MATTopo sheets. The combined rule kept the controlled long ridge and both measured openings at half the original vertex count. It failed small-bump rejection and the fidelity limits on seven of eight baselines. [Illustrated web report](docs/phase2-results.html) · [Measurements](benchmarks/phase2/summary.csv)
+The [unguided E07–E13 results](docs/phase2-results.md) cover E07–E13 on CGAL graphs and MATTopo sheets. The combined rule kept the controlled long ridge and both measured openings at half the original vertex count. It failed small-bump rejection and the fidelity limits on seven of eight baselines. [Illustrated web report](docs/phase2-results.html) · [Measurements](benchmarks/phase2/summary.csv)
 
 ## Phase 1 extraction comparison
 
-The [decision report](docs/phase1-decision.md) gives the measured outcomes, [visual comparisons](benchmarks/phase1-comparison/anatomy.png) and the qualification for Phase 2. The [reproduction guide](experiments/phase1/README.md) covers the upstream executables, measured configurations and evidence archives.
+The [decision report](docs/phase1-decision.md) gives the measured outcomes, [visual comparisons](benchmarks/phase1-comparison/anatomy.png) and the extraction qualification. The [reproduction guide](experiments/phase1/README.md) covers the upstream executables, measured configurations and evidence archives.
 
 ### Historical CPU baseline (v0.4)
 

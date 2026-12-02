@@ -1,14 +1,18 @@
-# Phase 2 results
+# Phase 3 · Structural simplification and feature rejection
 
-[Continue to the Phase 3 classification atlas](http://127.0.0.1:63371/phase3.html) · [Phase 3 results and evidence](phase3-results.md)
+Current Phase 3 follows dimensional classification. E07–E13 below were measured before region guidance was available. They remain the unguided baseline. [Phase 2 classification atlas](http://127.0.0.1:63371/phase2.html) · [Phase 2 results](phase3-results.md) · [Scapula boundary experiment](phase4-results.md#can-patch-boundaries-help-simplification)
 
-**The experiments are complete. The combined simplifier failed the Phase 2 acceptance test.** At half the MATTopo vertex count it retained the long ridge on a controlled plate and kept both measured openings. All seven informative small bumps remained above the rejection threshold. Only the ring passed every baseline shape and topology check. These results leave automatic protrusion rejection open. [Frozen protocol](../experiments/phase2/protocol.json) · [All gate outcomes](../benchmarks/phase2/gates.json)
+**The experiments are complete. The combined simplifier failed the simplification acceptance test.** At half the MATTopo vertex count it retained the long ridge on a controlled plate and kept both measured openings. All seven informative small bumps remained above the rejection threshold. Only the ring passed every baseline shape and topology check. These results leave automatic protrusion rejection open. [Frozen protocol](../experiments/phase2/protocol.json) · [All gate outcomes](../benchmarks/phase2/gates.json)
+
+## What the dimension map adds
+
+The current editor reports the connected regions and native CGAL patches touched by each selection on the original specimens. The extended acromion example selects 26,199 source faces within a single 2D region and spans four of the scapula’s twelve CGAL patches. A whole-feature selection can cross several patch boundaries even when its guide dimension stays the same. On the added-bump and ridge controls the editor explicitly reports unavailable classification. [Inspect the acromion selection](http://127.0.0.1:63372/?example=acromion)
 
 <a id="method-comparison"></a>
 
 ## Method comparison
 
-Phase 2 asked whether we could make the internal bone structure easier to edit, discard a small protrusion, and still preserve a long thin ridge, openings and local thickness. A smaller mesh and a vanished feature were measured separately. The feature tests used known additions to a surface so we could measure exactly what survived. The acromion and scapular spine had no labelled removal boundary in these seven experiments.
+The seven methods tested whether we could make the internal bone structure easier to edit, discard a small protrusion, and still preserve a long thin ridge, openings and local thickness. A smaller mesh and a vanished feature were measured separately. The feature tests used known additions to a surface so we could measure exactly what survived. The acromion and scapular spine had no labelled removal boundary in these seven experiments.
 
 | Method | How it decides what to remove | Small bumps rejected | Ridge kept in weakest third | Scapula volume overlap |
 |---|---|---:|---:|---:|
@@ -145,7 +149,7 @@ Four different points on the original acromion selected exactly the same 19,102 
 
 ![Actual single-click acromion selection in orange on the source scapula at left, with the MATTopo removal preview at right](../experiments/editor/acromion-selection.png)
 
-The validated preview removes 376 of 2,378 medial centres and 12.40% of represented volume. The sampled coracoid tip, glenoid contact, medial spine and inferior blade retained all their measured occupied voxels. One extra display voxel of support at the attachment prevented a small spurious tunnel in the first cut. This is one guided specimen-level result. Phase 2 acceptance remains failed.
+The validated preview removes 376 of 2,378 medial centres and 12.40% of represented volume. The sampled coracoid tip, glenoid contact, medial spine and inferior blade retained all their measured occupied voxels. One extra display voxel of support at the attachment prevented a small spurious tunnel in the first cut. This is one guided specimen-level result. Automatic simplification remains unqualified.
 
 ### Adjustable boundaries and raised surface details
 
@@ -153,6 +157,6 @@ A +8% surface-distance offset expands the scapula selection from 19,102 to 26,19
 
 ![Acromion selection extended toward the scapular spine and the corresponding removal preview](../experiments/editor/acromion-extended.png)
 
-The plate ridge has a long attachment along its base and produced no proposal in the original protrusion search. With a 25% relief fit radius and +0.5% boundary offset, four crest clicks selected the same region. All 91 control vertices above 12% of peak added height were selected. The surface edit reduced volume by 89.4% of the known added volume. Ridge edits export as a source-surface OBJ. On the femur control a smaller radius captured most of the added bump, but the cap failed the fold check. [Inspect the small bump](http://127.0.0.1:63372/?example=bump). Phase 2 remains unqualified across bones. [Try the plate ridge](http://127.0.0.1:63372/?example=ridge) · [Full measurements](../experiments/editor/extent-results.json)
+The plate ridge has a long attachment along its base and produced no proposal in the original protrusion search. With a 25% relief fit radius and +0.5% boundary offset, four crest clicks selected the same region. All 91 control vertices above 12% of peak added height were selected. The surface edit reduced volume by 89.4% of the known added volume. Ridge edits export as a source-surface OBJ. On the femur control a smaller radius captured most of the added bump, but the cap failed the fold check. [Inspect the small bump](http://127.0.0.1:63372/?example=bump). Automatic simplification remains unqualified across bones. [Try the plate ridge](http://127.0.0.1:63372/?example=ridge) · [Full measurements](../experiments/editor/extent-results.json)
 
 ![Orange shows the selected ridge along the curved plate. The right view shows the edited source surface.](../experiments/editor/ridge-selection.png)

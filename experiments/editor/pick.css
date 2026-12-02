@@ -13,3 +13,5 @@
 .selection-controls label:has(:disabled){opacity:.6}@media(max-width:650px){.selection-controls{grid-template-columns:1fr 1fr}.selection-controls label:first-child{grid-column:1/-1;grid-template-columns:auto minmax(120px,1fr)}.selection-controls select{grid-column:2;width:auto}.selection-controls small{font-size:10px}}
 
 #focus{position:absolute;left:8px;bottom:8px;font-size:11px;background:#334e47;color:white;border:0;padding:4px 8px}
+
+#dimensions:empty{display:none}

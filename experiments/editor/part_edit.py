@@ -10,6 +10,7 @@ from scipy.spatial import cKDTree
 from display import encoded, geometry
 from features import connected_region, network, peel
 from model import specimen
+from dimension_review import selection_context
 from pruning import lattice_mask, reference, save_subset, shape, skin, subset, validate
 from medial_volume import surface_from_mask
 from surface_parts import parts, single_boundary
@@ -94,7 +95,8 @@ def picked_data(key, vertex, options=Settings("part")):
     patch = resolve(key,vertex,options)
     surface = specimen(key).surface
     return dict(triangles=encoded(surface.faces[patch.faces],"<u4"),count=int(patch.faces.sum()),
-                method=patch.method,area=float(surface.area_faces[patch.faces].sum()/surface.area))
+                method=patch.method,area=float(surface.area_faces[patch.faces].sum()/surface.area),
+                classification=selection_context(key,source_hash(key),patch.faces))
 
 
 @lru_cache(maxsize=16)

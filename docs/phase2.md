@@ -1,6 +1,6 @@
-# Phase 2 · Structural simplification
+# Structural simplification · E07 baseline
 
-Phase 2 asks which parts of a medial representation can be removed while retaining the shape. **E07 found that length alone can remove a tiny extra CGAL branch, but it also removes short branches that contribute substantially to volume.** Across the eight thinned MATTopo baselines, the rule found zero eligible terminal branches. This gives a starting point for testing rules that can assess sheets. [Experiment matrix](../benchmarks/phase2-matrix.csv)
+The simplification study asks which parts of a medial representation can be removed while retaining the shape. **E07 found that length alone can remove a tiny extra CGAL branch, but it also removes short branches that contribute substantially to volume.** Across the eight thinned MATTopo baselines, the rule found zero eligible terminal branches. This gives a starting point for testing rules that can assess sheets. [Experiment matrix](../benchmarks/phase2-matrix.csv)
 
 ## E07 · Terminal branch length
 

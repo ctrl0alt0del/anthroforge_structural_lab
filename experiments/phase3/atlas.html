@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Phase 3 · Primitive dimensionality</title>
+<title>Phase 2 · Dimensional classification</title>
 <style>
 :root{color-scheme:light;--ink:#1b3530;--paper:#f8f8f2;--line:#ced6ca;--teal:#216e62}
 *{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.55 "Inter",Arial,sans-serif}
@@ -19,7 +19,7 @@ table{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%}td,t
 .inspect{padding:0 14px}.inspect label{display:flex;flex-wrap:wrap;margin:12px 0 4px}.inspect select{font-size:14px}.inspect p{margin:4px 0 12px;min-height:0}
 .guides{display:block;width:min(100%,900px);height:auto}.instructions{margin:12px 0}.legend{margin:8px 0}
 </style></head><body><header>AnthroForge Structural Lab</header><main>
-<h1>Phase 3 · Primitive dimensionality</h1>
+<h1>Phase 2 · Dimensional classification</h1>
 <p class="lead">Which guide describes this part of the bone? A point locates a compact body (0D). A curve runs along a shaft (1D). A sheet spans the length and width of a blade (2D). <a href="#guide-examples">See the three guides</a>.</p>
 <div class="controls"><label>Specimen <select id="specimen"></select></label><label>Camera <select id="camera"><option value="0">Broad view</option><option value="1">Oblique view</option></select></label></div>
 <p class="instructions"><strong>Click a part of the bone</strong> to read both predictions at that point. The outline encloses the selected connected region. Each panel initially selects its largest visible region.</p>
@@ -45,10 +45,11 @@ table{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%}td,t
 <h2>Can opposite walls locate a plate’s middle?</h2>
 <p>On the synthetic bent plate, the 95th-percentile distance to the known generating sheet was <strong>0.32% of the specimen diagonal</strong> for opposing-wall ray midpoints and <strong>1.50%</strong> for equally many samples from the raw MATTopo triangles. In the reverse direction the distances were 1.15% and 1.23%. Valid opposite-wall pairs covered 86.2% of sampled starts. This measures point location and coverage. A connected, editable mid-surface still needs construction and validation.</p>
 <p>Opposing-wall pairs were found at 87.8% of sampled starts in the inferior scapular body and 86.7% in the upper hip-bone wing. Their midpoint-to-raw-sheet distances at the 95th percentile were 0.24% and 0.44% of the specimen diagonal. Neither bone has an independently measured middle surface here.</p>
+<p><a href="phase2-results.html">Phase 3 · Structural simplification and feature rejection →</a></p>
 <details><summary>Methods, acceptance criteria and source data</summary>
 <p>E14 uses incident medial faces, free edges and isolated vertices. E15 uses local volume covariance at 8% of the diagonal. E16 selects the minimum-entropy dimensional score across radii of 4%, 8% and 16%. E17 compares three robust local spans with the medial diameter. E18 uses official CGAL shape-diameter segmentation, then names each patch by its area-weighted E15 scores. Native SDF patches are also viewable. E19 combines connectivity, multiscale PCA, thickness and SDF evidence and regularizes the labels across source-face adjacency.</p>
 <p>The screen requires 80% correctly classified evaluation area, 70% within one connected correct region, full label coverage, at most 5% area in small regions, at least 95% grid agreement, and a 95th-percentile boundary displacement of at most 2.5% of the diagonal. These provisional settings preceded classification. They apply to this sample of four bones, four original synthetic controls and two analytic supplemental controls.</p>
-<p>The original MATTopo centres and the reference solids were reused. Phase 2 automatic simplification remains unqualified. Bone names and anatomical masks entered evaluation only. No bone surface was removed, fitted, or edited in Phase 3.</p>
+<p>The original MATTopo centres and the reference solids were reused. The current handoff gives Phase 3 the connected E17-by-CGAL-patch dimensions and the underlying patch boundaries. Bone names and anatomical masks entered evaluation only. No bone surface was removed, fitted, or edited during classification.</p>
 <p>BodyParts3D, © The Database Center for Life Science, CC BY 4.0. <a href="https://github.com/ctrl0alt0del/anthroforge_structural_lab/blob/main/inventory/ATTRIBUTION.md">Attribution</a> · <a href="https://isprs-archives.copernicus.org/articles/XXXVIII-5-W12/97/">Dimensional PCA</a> · <a href="https://doc.cgal.org/5.4/Surface_mesh_segmentation/index.html">CGAL shape-diameter segmentation</a> · <a href="https://github.com/ctrl0alt0del/anthroforge_structural_lab/tree/main/benchmarks/phase3">Measurements and face labels</a> · <a href="https://github.com/ctrl0alt0del/anthroforge_structural_lab/tree/main/experiments/phase3">Protocol and reproduction</a></p></details>
 </main><script>
 const cases=/*PHASE3_DATA*/;

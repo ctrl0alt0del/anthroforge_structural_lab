@@ -6,7 +6,7 @@ The rib supports a working one-path edit. Its longest CGAL tree path retained 99
 
 ## What was run
 
-All ten Phase 3 specimens contributed their 15 connected regions. Phase 4 froze the settled area-weighted E17 dimension in each native CGAL patch, then joined adjacent faces with equal dimensions. This retained the whole-scapula sheet label, the separate bulb and stem, and the femur's missing compact head. Bone names entered the report and the control comparisons only. The primary experiment compared coordinates on two rigid poses of each input. Two full independent runs and the separate longest-path comparison reproduced. [Verification](../benchmarks/phase4/verification.json) · [Per-region results](../benchmarks/phase4/regions.csv)
+All ten classified specimens contributed their 15 connected regions. Phase 4 froze the settled area-weighted E17 dimension in each native CGAL patch, then joined adjacent faces with equal dimensions. This retained the whole-scapula sheet label, the separate bulb and stem, and the femur's missing compact head. Bone names entered the report and the control comparisons only. The primary experiment compared coordinates on two rigid poses of each input. Two full independent runs and the separate longest-path comparison reproduced. [Verification](../benchmarks/phase4/verification.json) · [Per-region results](../benchmarks/phase4/regions.csv)
 
 | Specimen | Coordinate result | What the edit established |
 |---|---|---|
@@ -19,13 +19,13 @@ All ten Phase 3 specimens contributed their 15 connected regions. Phase 4 froze 
 | Scapula | 560 disk charts, 77.8% candidate facing coverage. The uniform circular map had zero local flips and zero within-chart UV overlaps. The reassembled 3D middle surface had 5,810 intersecting triangle pairs. | An individually unfolded chart can still occupy the same physical space as another part of the sheet. A whole-scapula thickness/bend edit failed. |
 | Hip bone | The dominant sheet retained 69.5% of its candidate facing skin. The middle surface had 710 intersecting pairs. The small 1D region owned no complete graph edge. | Neither region qualified. No artificial segment was added across the opening. |
 | Sphere | A stable centre and three tied principal variances. | The size edit passed. Rotation of individual principal axes is undetermined. |
-| Bulb and stem | The bulb's centre and size edit passed. Its two transverse axes were ambiguous. The stem used the supplied analytic guide; one of its 15 sections crossed the Phase 3 region boundary. | The compact edit is regional. The bulb–stem interface still needs joint treatment. |
+| Bulb and stem | The bulb's centre and size edit passed. Its two transverse axes were ambiguous. The stem used the supplied analytic guide; one of its 15 sections crossed the classified region boundary. | The compact edit is regional. The bulb–stem interface still needs joint treatment. |
 
 Five of the 15 primary region screens passed. The alternate path also passed for the anatomical rib. This count describes coordinates and the particular test edits. The benchmark has one example of each anatomical bone, and does not establish generality across patients or remeshing. The cross-branch test includes contacts between separately built branch meshes, which the earlier Phase 1 loft report excluded. Source correspondence coverage measures the area associated with retained graph nodes and is distinct from volumetric IoU. [Longest-tree-path matrix](../benchmarks/phase4/tree-paths.csv) · [Full results with pose errors and per-path faults](../benchmarks/phase4/results.json)
 
 ## What failed on the scapula
 
-The difficulty already exists before the sheet receives UV coordinates. Phase 3 assigned the whole bone to one sheet. Phase 4 selected a facing skin and paired inward rays with opposing walls. Folding and nearby structures allow individually valid pairs to disagree about the same physical middle. Every sampled midpoint, face centre and edge midpoint on the final middle charts was inside the original solid, yet the assembled triangles crossed. The test establishes that 3D intersections exist. The anatomical identity of each mismatched wall pair has not been independently annotated. [Inspect the scapula charts](http://127.0.0.1:63371/phase4.html?specimen=scapula)
+The difficulty already exists before the sheet receives UV coordinates. The classifier assigned the whole bone to one sheet. Phase 4 selected a facing skin and paired inward rays with opposing walls. Folding and nearby structures allow individually valid pairs to disagree about the same physical middle. Every sampled midpoint, face centre and edge midpoint on the final middle charts was inside the original solid, yet the assembled triangles crossed. The test establishes that 3D intersections exist. The anatomical identity of each mismatched wall pair has not been independently annotated. [Inspect the scapula charts](http://127.0.0.1:63371/phase4.html?specimen=scapula)
 
 | Sheet method | Bent plate | Scapula |
 |---|---|---|
@@ -34,6 +34,17 @@ The difficulty already exists before the sheet receives UV coordinates. Phase 3 
 | Laplace–Beltrami eigenfunctions | No fold or overlap. Physical edit passed. | 196 tiny charts had too few vertices for the required solve. On the other charts, 5,137 triangles flipped. |
 
 The same three solvers also unfolded the known generating sheet for the bent-plate control. In the initial centroid-offset construction the recovered bent plate had 48 exterior sample points. Pairing the three individual corners and retreating within a face when an edge ray had no qualifying hit reduced that to zero on the control. The paired-corner rule was then applied to every specimen and both rigid poses. [Sheet-method matrix](../benchmarks/phase4/sheet-methods.csv) · [Known-sheet calibration](../benchmarks/phase4/verification.json)
+
+## Can patch boundaries help simplification?
+
+Current Phase 2 assigns the scapula one connected 2D region. Its twelve underlying CGAL patches still provide candidate boundaries for current Phase 3. We repeated the Phase 4 opposing-wall step on the identical original mesh and the same 54,169 candidate faces. The sole change was whether the hit face had to belong to the starting face’s CGAL patch.
+
+| Permitted opposite wall | Paired source triangles | Candidate facing area covered | Intersecting middle-sheet triangle pairs |
+|---|---:|---:|---:|
+| Anywhere in the 2D region | 31,847 | 77.8% | 5,810 |
+| Within the same CGAL patch | 28,386 | 71.7% | 5,337 |
+
+The editor’s extended acromion selection crosses four native patches while remaining inside the single 2D region. The boundary restriction lost 6.1 percentage points of facing coverage. Some removed pairs may have been valid. Thousands of crossings persisted. Both cases miss the sheet screen of at least 80% coverage and zero middle-sheet crossings. This comparison held the physical bone fixed and ended before UV fitting. To test actual simplification, isolate an attachment, retain the process separately or suppress it at the chosen abstraction level, and rerun the same Phase 4 solver with a record of retained and removed source area. [Replay the paired check](../experiments/region_guidance/scapula.py)
 
 ## Use the results
 

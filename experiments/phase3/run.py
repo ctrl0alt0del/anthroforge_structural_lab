@@ -1,4 +1,4 @@
-"""Run Phase 3 on archived Phase 1 structures and original Phase 0 surfaces."""
+"""Classify dimensions on archived Phase 1 structures and original Phase 0 surfaces."""
 import argparse
 import csv
 import hashlib
@@ -7,6 +7,7 @@ import platform
 import time
 from importlib.metadata import version
 from pathlib import Path
+from zipfile import ZipFile
 
 import numpy as np
 from scipy.spatial import cKDTree
@@ -15,9 +16,10 @@ from classification import SPEC, classify, connectivity, face_colors, surface_gr
 from metrics import gate, regional_summary, transition_change, zone_results
 from phase0 import load
 from render import load_ma
+from phase2_e07 import archived_source
 
 DATA = Path("benchmarks/phase0-v2/meshes")
-ARCHIVE = Path("runs/phase2-final")
+BASELINES = Path("benchmarks/phase3/manifest.json")
 CASES = ("bent_plate","branch","curved_tube","ring","rib","femur","pelvis","scapula","sphere","bulb_sweep")
 METHODS = ("E14","E15","E16","E17","E18","E19")
 
@@ -26,15 +28,28 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def input_paths(name, controls):
+def archived_medial(name, method, out):
+    archive, member = archived_source(name, method, "baseline")
+    with ZipFile(archive) as package:
+        payload = package.read(member)
+    info = next(row for row in json.loads(BASELINES.read_text())["cases"] if row["specimen"] == name)
+    expected = info["medial_sha256" if method == "mattopo" else "cgal_ma_sha256"]
+    if hashlib.sha256(payload).hexdigest() != expected:
+        raise ValueError(f"Input hash mismatch for {name} {method}")
+    folder = out / "originals"
+    folder.mkdir(exist_ok=True)
+    path = folder / f"{name}-{method}.ma"
+    path.write_bytes(payload)
+    return path
+
+
+def input_paths(name, controls, out):
     if name in ("sphere", "bulb_sweep"):
         return controls / f"{name}.obj", controls / f"{name}.ma"
     surface = DATA / name / "baseline.obj"
-    folder = ARCHIVE / f"{name}-mattopo-baseline"
-    expected = json.loads((folder / "record.json").read_text())["original"]["sha256"]
-    if digest(folder / "original.ma") != expected or digest(surface) != json.loads(surface.with_suffix(".json").read_text())["sha256"]:
+    if digest(surface) != json.loads(surface.with_suffix(".json").read_text())["sha256"]:
         raise ValueError(f"Input hash mismatch for {name}")
-    return surface, folder / "original.ma"
+    return surface, archived_medial(name, "mattopo", out)
 
 
 def read_segments(path, faces):
@@ -49,14 +64,10 @@ def read_segments(path, faces):
     return values[:, 0], values[:, 1].astype(int)
 
 
-def cgal_comparison(name, surface):
-    folder = ARCHIVE / f"{name}-cgal-baseline"
-    if not folder.exists():
+def cgal_comparison(name, surface, out):
+    if name in ("sphere", "bulb_sweep"):
         return {}
-    path = folder / "original.ma"
-    record = json.loads((folder / "record.json").read_text())
-    if digest(path) != record["original"]["sha256"]:
-        raise ValueError(f"CGAL input hash mismatch for {name}")
+    path = archived_medial(name, "cgal", out)
     model = load_ma(path)
     owner = cKDTree(model[0]).query(surface.triangles_center)[1]
     label = connectivity(model).argmax(axis=1)[owner]
@@ -96,7 +107,7 @@ def save_fields(path, both, owner, segments, sdf):
 
 def case(name, args):
     start = time.perf_counter()
-    path, ma = input_paths(name, args.controls)
+    path, ma = input_paths(name, args.controls, args.out)
     surface, model = load(path), load_ma(ma)
     native = args.sdf / f"{name}.txt"
     sdf, segments = read_segments(native, surface.faces)
@@ -106,7 +117,7 @@ def case(name, args):
     save_fields(result, both, owner, segments, sdf)
     info = dict(specimen=name, surface=str(path), surface_sha256=digest(path), medial=str(ma), medial_sha256=digest(ma),
                 sdf_sha256=digest(native), faces=len(owner), centres=len(model[0]), segments=len(set(segments)),
-                grids=[r[2] for r in both], seconds=time.perf_counter()-start, **cgal_comparison(name,surface))
+                grids=[r[2] for r in both], seconds=time.perf_counter()-start, **cgal_comparison(name,surface,args.out))
     return rows, zones, info
 
 

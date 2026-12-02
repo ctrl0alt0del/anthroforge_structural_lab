@@ -1,4 +1,4 @@
-"""Run the local Phase 2 simplification editor from the Structural Lab root."""
+"""Run the local structural simplification editor from the Structural Lab root."""
 import argparse
 import gzip
 import json
@@ -57,7 +57,7 @@ def part_response(route, key, data):
 def operation(route, data):
     key = data["case"]
     if key not in CASES_BY_ID:
-        raise ValueError("Unknown Phase 2 specimen.")
+        raise ValueError("Unknown editor specimen.")
     if route in ("/api/part-input","/api/part-pick","/api/part-preview","/api/part-export"):
         return part_response(route,key,data)
     if route in ("/api/features","/api/prune","/api/prune-export"):

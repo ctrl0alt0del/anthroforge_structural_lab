@@ -1,6 +1,6 @@
-# Phase 3 · Dimensional classification
+# Phase 2 · Dimensional classification
 
-**E17, thickness-to-extent ratios, passed six of the eight original benchmark cases. The combined E19 classifier passed three. Phase 3 did not qualify an automatic method for the full inventory.** All six experiments ran on four bones, four original synthetic controls and two additional analytic controls. Each started from the reference solid and the original medial structure. Phase 2 simplification remains unqualified. [Open the live atlas](http://127.0.0.1:63371/phase3.html) · [Offline atlas](phase3-results.html) · [Run protocol](../experiments/phase3/protocol.json)
+**E17, thickness-to-extent ratios, passed six of the eight original benchmark cases. The combined E19 classifier passed three. The original comparison did not qualify an automatic method for the full inventory.** All six experiments ran on four bones, four original synthetic controls and two additional analytic controls. Each started from the reference solid and the original medial structure. The current handoff uses an area-weighted E17 vote in each native CGAL patch. Phase 3 receives the connected equal-dimension regions together with the underlying patch IDs. The filenames retain the original experiment numbering. [Open the live atlas](http://127.0.0.1:63371/phase2.html) · [Offline atlas](phase3-results.html) · [Run protocol](../experiments/phase3/protocol.json)
 
 ## What dimension did a region receive?
 
@@ -8,7 +8,7 @@ On the scapula, the combined method assigns **2D** to its largest connected regi
 
 ![The known control generators: a point inside a sphere, a curve inside a tube and a triangulated middle sheet inside a plate.](../benchmarks/phase3/primitive-guides.png)
 
-The atlas outlines each selected connected region and writes its predicted dimension on the geometry. Clicking a visible surface point compares the two methods at that same point. The region menus also list predictions hidden in the current camera view. Region IDs match the downloadable table. Geometric fitting of the predicted guides on real bones remains a later phase. [Inspect the scapula](http://127.0.0.1:63371/phase3.html?specimen=scapula) · [Region dimensions](../benchmarks/phase3/regions.csv)
+The atlas outlines each selected connected region and writes its predicted dimension on the geometry. Clicking a visible surface point compares the two methods at that same point. The region menus also list predictions hidden in the current camera view. Region IDs match the downloadable table. Geometric fitting of the predicted guides on real bones remains a later phase. [Inspect the scapula](http://127.0.0.1:63371/phase2.html?specimen=scapula) · [Region dimensions](../benchmarks/phase3/regions.csv)
 
 ![Combined dimensional labels projected onto the actual eight baseline surfaces. Purple marks compact, orange sweep and teal plate.](../benchmarks/phase3/classified.png)
 

@@ -1,9 +1,9 @@
 """Build the self-contained Phase 1 web report from measured records and rendered figures."""
 import argparse
 import base64
-import shutil
 import csv
 import json
+import shutil
 from pathlib import Path
 from zipfile import ZipFile
 from loft_data import loft_data
@@ -52,6 +52,16 @@ def dataset(hosted):
                 stages=stages(), summary=summary, source=SOURCE, media=media(hosted), loft=loft_data(hosted))
 
 
+def publish_reports(hosted):
+    docs = Path("docs")
+    routes = {"phase3-results.html": "phase2.html", "phase2-results.html": "phase3.html", "phase4-results.html": "phase4.html"}
+    for source, target in routes.items():
+        page = (docs / source).read_text(encoding="utf8")
+        for local, public in routes.items():
+            page = page.replace(f'href="{local}"', f'href="{public}"')
+        (hosted / target).write_bytes(page.encode("utf8"))
+
+
 def build(hosted=None):
     data = dataset(hosted)
     if len(data["records"]) != 109 or "pelvis-source-broad" not in data["media"]:
@@ -60,9 +70,11 @@ def build(hosted=None):
     for name in ("style.css", "report.js", "loft.html", "loft.js"):
         page = page.replace("{{"+name+"}}", (HERE/name).read_text(encoding="utf8"))
     content = json.dumps(data, separators=(",", ":")).replace("<", "\\u003c")
-    page = page.replace("{{dataset}}", content)
+    page = page.replace("{{dataset}}", content).replace("{{classification}}", "phase2.html" if hosted else "phase3-results.html")
     target = hosted/"index.html" if hosted else Path("docs/phase1-report.html")
     target.write_bytes(page.encode("utf8"))
+    if hosted:
+        publish_reports(hosted)
     print(f"{target} / {len(data['media'])} figures / {target.stat().st_size:,} bytes")
 
 

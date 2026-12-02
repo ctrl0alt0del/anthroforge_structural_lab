@@ -6,7 +6,9 @@ This roadmap consolidates the original eight-phase research plan into a portable
 
 Recover a low-complexity, editable mathematical construction from an arbitrary solid mesh. Discover intrinsic 0D compact volumes, 1D curved sweeps and 2D curved sheets; retain significant holes, connections, curvature and thickness. Suppress insignificant protrusions while retaining important thin features such as a long ridge. Seek stability under rotation, scale, triangulation, sampling and modest perturbations. Eventually generate AnthroForge Structure Control Primitives (SCPs) and a connected primitive graph rather than only a curve skeleton.
 
-Proposed (not finalized) pipeline: immutable source → validated controlled sampling → mixed-dimensional medial complex → multiscale topology-aware significance filtering → dimensional segmentation → intrinsic parameterization → primitive fitting → connected SCP graph → reconstruction/optimization. Use curves/sheets/compact regions locally rather than forcing a global dimension. Compare candidates rather than prematurely committing to one algorithm.
+Research sequence: immutable source → validated controlled sampling → mixed-dimensional medial complex → dimensional classification → region-guided structural simplification → intrinsic parameterization → primitive fitting → connected SCP graph → reconstruction/optimization. Use curves/sheets/compact regions locally rather than forcing a global dimension. Compare candidates rather than prematurely committing to one algorithm.
+
+Numbered experiment folders, benchmark archives and report filenames retain their historical paths. E14–E19 belong to current Phase 2. E07–E13 are the earlier unguided baseline for current Phase 3. The published Phase 4 results used the original classified geometry.
 
 ## Inventory and evaluation hypotheses
 
@@ -31,25 +33,11 @@ Variants: baseline, isotropic remesh, decimated, subdivided, rotated, rescaled, 
 
 The [decision report](phase1-decision.md) evaluates eight baseline specimens, the 26 historical CPU runs, 32 matched-site controls, and raw and thinned upstream outputs. The [matrix](../benchmarks/phase1-matrix.csv) records E01–E06 for each specimen. Official CGAL graphs and 70 meso-skeleton stages, sampled Voronoi, MATTopo, Q-MAT and MATFP all have measured dispositions.
 
-MATTopo qualifies as the primary Phase 2 research candidate on seven primary cases. The raw scapula was recovered using batched GPU transfers. Upstream thinning failed on that tessellation and passed on a second tetrahedralization of the identical boundary. The surface-error, thickness, reconstruction, localized openings and topology measurements remain separate. Q-MAT+ has no measured release in this comparison. See the [reproduction guide](../experiments/phase1/README.md) for versions, patches, commands, archives and hardware.
+MATTopo qualifies as the primary medial-sheet research candidate on seven primary cases. The raw scapula was recovered using batched GPU transfers. Upstream thinning failed on that tessellation and passed on a second tetrahedralization of the identical boundary. The surface-error, thickness, reconstruction, localized openings and topology measurements remain separate. Q-MAT+ has no measured release in this comparison. See the [reproduction guide](../experiments/phase1/README.md) for versions, patches, commands, archives and hardware.
 
-## Phase 2 — Structural simplification and protrusion rejection (experiments run, acceptance failed)
+## Phase 2 — Dimensional classification
 
-All seven experiments ran. The combined 50% MATTopo result preserved both openings and the controlled ridge, failed seven informative small bumps, and passed the full baseline fidelity test only on the ring. The remaining experiment on the scapula bump had insufficient original contrast. [Phase 2 results](phase2-results.md) · [Phase 2 matrix](../benchmarks/phase2-matrix.csv)
-
-| ID | Experiment |
-|---|---|
-| E07 | Branch length |
-| E08 | Relative medial radius |
-| E09 | Original surface coverage |
-| E10 | Scale Axis Transform (SAT) |
-| E11 | Persistence across abstraction levels |
-| E12 | Reconstruction error after feature removal |
-| E13 | Combined significance score |
-
-Compare each strategy independently before combining them. Investigate Q-MAT/Q-MAT+ and structural MAT-style correspondence-aware simplification. A small-volume feature can be significant if it represents a coherent long ridge. Preserve raw outputs, record Pareto curves of complexity vs geometry and topology, and distinguish user abstraction level from meshing density. Use small and large artificial bumps and independently constructed meaningful feature-removal controls (the measured control removes a long ridge from a synthetic plate). Insignificant perturbations should not change the dominant primitive structure; significant changes should. Preserve the pelvis/ring tunnel. Gate: repeatable topology-aware reduction with robust rejection of small bumps and retention of significant thin structures; establish measured tolerances before declaring success.
-
-## Phase 3 — Dimensional classification (experiments run, acceptance failed)
+Classify the original solid before removing features. E17 gives each face an initial guide dimension. Vote by surface area inside each native CGAL shape-diameter patch, then join adjacent faces of equal dimension. Carry both the connected region IDs and the original patch IDs into Phase 3. Adjacent plate-like features can require separate treatment.
 
 E14–E19 ran on the eight original specimens and two analytic controls. Thickness-to-extent ratios passed six of eight original screens. The combined rule passed three and misclassified the ring and most of the branching tube. The scapular body and upper iliac wing generally received plate labels, with excess fragmentation on both specimens. [Results](phase3-results.md) · [Atlas](phase3-results.html) · [Experiment matrix](../benchmarks/phase3/metrics.csv)
 
@@ -63,6 +51,26 @@ E14–E19 ran on the eight original specimens and two analytic controls. Thickne
 | E19 | Combined classification with spatial regularization |
 
 Identify coherent 0D compact, 1D sweep and 2D plate regions, with stable transitions. Local PCA must be evaluated at multiple scales: a curved tube may appear sheet-like at large scale, a plate compact at tiny scale. Avoid many tiny alternating regions. Compare region extent, continuity, medial connectivity, coverage and local thickness; investigate whether mid-surface extraction better describes plate bodies than raw MAT. Gate: meaningful segmentation on synthetic controls and all bones, especially scapular body and iliac wing, without semantic hardcoding.
+
+## Phase 3 — Structural simplification and feature rejection
+
+Use the Phase 2 dimensions and boundaries when deciding which features to keep, separate or remove. A 0D region has a centre and bulk to preserve. For a 1D region measure the source area supported by each branch and retain significant arms and loops. For a 2D region compare each protrusion with the local sheet, its attachment and thickness. Keep a significant attached feature as a separate part when an edit calls for it. A shared dimension alone cannot decide feature importance.
+
+The seven E07–E13 experiments ran before dimensional guidance was available and serve as the unguided comparison. The combined 50% MATTopo result preserved both openings and the controlled ridge, failed seven informative small bumps, and passed the full baseline fidelity test only on the ring. The remaining experiment on the scapula bump had insufficient original contrast. [Unguided simplification results](phase2-results.md) · [E07–E13 matrix](../benchmarks/phase2-matrix.csv)
+
+| ID | Experiment |
+|---|---|
+| E07 | Branch length |
+| E08 | Relative medial radius |
+| E09 | Original surface coverage |
+| E10 | Scale Axis Transform (SAT) |
+| E11 | Persistence across abstraction levels |
+| E12 | Reconstruction error after feature removal |
+| E13 | Combined significance score |
+
+Compare each strategy independently before combining them. Investigate Q-MAT/Q-MAT+ and structural MAT-style correspondence-aware simplification. A small-volume feature can be significant if it represents a coherent long ridge. Preserve raw outputs, record Pareto curves of complexity vs geometry and topology, and distinguish user abstraction level from meshing density. Use small and large artificial bumps and independently constructed meaningful feature-removal controls (the measured control removes a long ridge from a synthetic plate). Insignificant perturbations should not change the dominant primitive structure; significant changes should. Preserve the pelvis/ring tunnel. Gate: repeatable topology-aware reduction with robust rejection of small bumps and retention of significant thin structures; establish measured tolerances before declaring success.
+
+The next paired test should compare the same Phase 4 solver on the original and simplified inputs. Preserve source correspondence, check retained area, important arms, openings and interfaces, and measure section faults, coverage and intersections before and after the test edit. The [scapula boundary experiment](phase4-results.md#can-patch-boundaries-help-simplification) isolates boundary guidance on the original mesh.
 
 ## Phase 4 — Intrinsic axial parameterization (experiments run, whole-inventory acceptance failed)
 

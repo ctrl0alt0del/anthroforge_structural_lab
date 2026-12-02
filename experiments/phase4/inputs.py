@@ -1,8 +1,5 @@
 """Frozen face labels, source correspondence and principal coordinates."""
-import io
-import json
 import sys
-import zipfile
 from pathlib import Path
 
 import numpy as np
@@ -13,36 +10,13 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "experiments/phase3"), str(ROOT / "tools")]
 from benchmark_cgal_loft import inputs as graph_files
 from inventory import hash_file
-from metrics import regions
-from phase0 import load, mesh
+from dimensional_regions import BASE, manifest, source, voted
+from phase0 import mesh
 from phase1_cgal_results import assignment
 from render import load_ma
 
-BASE = ROOT / "benchmarks/phase3"
 ROT = Rotation.from_rotvec([.41, -.87, .29]).as_matrix()
 SHIFT = np.array([.8, -.2, .46])
-
-
-def voted(labels, patches, area):
-    if not np.isin(labels, [0, 1, 2]).all():
-        raise ValueError("Unresolved Phase 3 evidence")
-    totals = np.bincount(3*patches + labels, weights=area, minlength=3*(patches.max()+1)).reshape(-1, 3)
-    used = totals[patches]
-    if np.any((used == used.max(axis=1, keepdims=True)).sum(axis=1) != 1):
-        raise ValueError("Tied dimension vote")
-    return used.argmax(axis=1)
-
-
-def source(info):
-    path = ROOT / info["surface"].replace(chr(92), "/")
-    if hash_file(path)[0] != info["surface_sha256"]:
-        raise ValueError(f"Changed input {path}")
-    surface = load(path)
-    with zipfile.ZipFile(BASE / "face-labels.zip") as archive:
-        with np.load(io.BytesIO(archive.read(info["specimen"] + ".npz"))) as data:
-            first, check = [voted(data[k], data["segments"], surface.area_faces) for k in ("E17", "E17_check")]
-    ids, areas = regions(surface, first)
-    return surface, first, ids, areas, float(np.average(first == check, weights=surface.area_faces))
 
 
 def graph_data(info, surface):
@@ -86,13 +60,6 @@ def principal(surface, face_ids):
     cov = (np.einsum("i,ijk,ijl->kl", weight, x, x) + (sums.T*weight)@sums)/12
     eig, basis = np.linalg.eigh(cov)
     return center, eig[::-1], basis[:, ::-1]
-
-
-def manifest():
-    info = json.loads((BASE/"manifest.json").read_text())
-    if hash_file(BASE/"face-labels.zip")[0] != info["archive_sha256"]:
-        raise ValueError("Changed face-label archive")
-    return info["cases"]
 
 
 def save_chart(out, tag, **arrays):
