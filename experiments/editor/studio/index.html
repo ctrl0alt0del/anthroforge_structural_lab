@@ -78,7 +78,13 @@
 <div data-pane="simplify">
 <div class="seg" aria-label="Simplification controls">
 <button data-mode="feature">Feature edit</button>
+<button data-mode="sheet" id="sheet-mode" hidden>Medial sheet</button>
 <button data-mode="sweep">Method sweep</button>
+</div>
+<div id="current-sheet-controls" hidden>
+<label>Shape tolerance<select id="sheet-tolerance"><option value="0.025">2.5% of bone diagonal</option><option value="0.05" selected>5% of bone diagonal</option><option value="0.075">7.5% of bone diagonal</option></select></label>
+<button id="save-sheet">Export sheet and controls</button>
+<p><a id="sheet-comparison" href="/studies/current-sheet.html">Compare the measured 5% sheets</a></p>
 </div>
 <div id="feature-controls">
 <label>Selection method<select id="pick-mode">
@@ -116,7 +122,7 @@
 <option value="solid">Represented solid</option>
 </select></label>
 <button id="save-ma">Export this model (.ma)</button>
-<p><a id="sheet-report" href="/studies/phase3-1.html">Phase 3.1 · Compare low-poly sheets</a></p>
+<p><a id="sheet-report" href="/studies/current-sheet.html">Phase 3.1 · Compare low-poly sheets</a></p>
 </div>
 </div>
 <div data-pane="coordinates">

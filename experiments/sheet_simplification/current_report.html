@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Current MATTopo sheet simplifier · Structural Lab</title><style>/*STYLE*/</style></head><body>
+<h1>MATTopo sheet simplification</h1>
+<p>Compare the original extraction, the previous automatic result and the current sheet at a 5% bone-diagonal tolerance. Drag either view to rotate both.</p>
+<div class="controls">
+<label>Specimen<select id="bone"><option value="pelvis">Right hip</option><option value="scapula">Right scapula</option><option value="bent_plate">Bent plate control</option><option value="ring">Ring control</option></select></label>
+<label>Reference<select id="ref"><option value="raw">Original extraction</option><option value="previous">Previous automatic result</option></select></label>
+<label>Display<select id="view"><option value="rims">Rims and junctions</option><option value="solid">Sheet triangles</option><option value="overlay">Footprint difference</option></select></label>
+<label id="focus-label">Hip location<select id="focus"><option value="">Whole hip</option><option value="right">Right step</option><option value="bottom">Bottom notch</option><option value="left">Left spike</option><option value="top">Top flap</option></select></label>
+<button type="button" id="reset">Reset view</button></div>
+<div class="stage"><section class="panel"><h3 id="before"></h3><canvas id="original" aria-label="Reference geometry"></canvas></section>
+<section class="panel"><h3 id="after"></h3><canvas id="candidate" aria-label="Simplified geometry"></canvas></section></div>
+<p id="legend"></p><p id="quality" role="status"></p><p id="coverage"></p><p id="sites"></p>
+<details><summary>What the algorithm preserves</summary>
+<p>A patch can be removed when its faces retract onto their surviving attachment and nearby faces support its geometry and medial radii. The remaining rims and junctions form shared 3D curves. Fitting moves their incident sheet interiors with them. The final triangulation keeps the curve handles fixed.</p>
+<p>Acceptance checks the original sheet against the result in both directions, including radii and triangle-interior samples. Source homology and triangle crossings were independently checked on all four saved results. A separate test checks sightlines through openings wider than the tolerance in three principal-axis projections. The face count is the result of a greedy search.</p></details>
+<p><a id="editor" href="http://127.0.0.1:63372/?phase=simplify&amp;mode=sheet">View in the structural lab editor</a> · <a href="../benchmarks/phase3-1/current-sheet.zip">Download meshes and editable curve bindings</a> · <a href="../benchmarks/phase3-1/current-sheet.json">Measurements</a> · <a href="phase3-1.html">Earlier experiments</a></p>
+<script>const data=/*DATA*/;
+/*VIEWER*/</script></body></html>

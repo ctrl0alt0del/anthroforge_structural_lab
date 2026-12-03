@@ -1,35 +1,10 @@
 """Verify elementary collapses onto the attachment before deleting a selected sheet patch."""
-from itertools import combinations
 import numpy as np
 from common import incidence
 from detail_islands import diameter, nearby_carrier
 from measure import directed_surface
 from patches import manifold_patches
-
-
-def closure(faces):
-    return {part for face in faces for k in (1,2,3) for part in combinations(sorted(map(int,face)),k)}
-
-
-def free_pair(active, protected):
-    for face in sorted(active-protected,key=lambda s:(-len(s),s)):
-        cofaces = [s for s in active if len(s)==len(face)+1 and set(face).issubset(s)]
-        if len(cofaces)==1 and cofaces[0] not in protected:
-            return face,cofaces[0]
-    return None
-
-
-def collapse_certificate(patch, carrier):
-    active = closure(patch)
-    protected = active & closure(carrier)
-    history = []
-    while active != protected:
-        pair = free_pair(active,protected)
-        if pair is None:
-            return None
-        history.append(pair)
-        active.difference_update(pair)
-    return history
+from sheet_pages import closure, collapse_certificate
 
 
 def attached_page(faces, edge):

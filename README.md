@@ -1,5 +1,7 @@
 # AnthroForge Structural Lab
 
+The current MATTopo sheet simplifier produces editable low-poly sheets for the hip and scapula. [Interactive comparison](docs/current-sheet.html) · [Algorithm and reproduction](experiments/sheet_simplification/CURRENT-SHEET.md)
+
 [Open the Structural Lab editor](http://127.0.0.1:63372/) to work through extraction, dimensional classification, feature editing and coordinate checks on one specimen. It serves its own 3D assets, all seven simplification experiments and the earlier interactive tools. [Editor controls and local startup](experiments/editor/README.md#unified-structural-lab-editor)
 
 The research order is **1. Extract → 2. Classify dimensions → 3. Simplify features → 4. Parameterize**. Phase 2 supplies both the connected 0D/1D/2D regions and the underlying CGAL patches. Phase 3 compares all seven simplification methods on four bones using dimensional regions alone and with patch boundaries. The original unguided experiments provide a historical baseline. [Research roadmap](docs/roadmap.md)

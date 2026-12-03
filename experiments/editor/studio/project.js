@@ -4,7 +4,7 @@ import {coordinateState,restoreCoordinates} from "./phase4.js";
 const fields=["field","route","representation","method","arm","setting","pick-mode","reach","scale","coord-input","coord-region","policy","solver"];
 export function savedWorkspace(){
  return {format:"anthroforge-structural-lab",version:1,specimen:S.bone,source:S.data.info.surface_sha256,
-  phase:S.phase,mode:S.mode,controls:Object.fromEntries(fields.map(id=>[id,$(id).value])),
+  phase:S.phase,mode:S.mode,sheetTolerance:$("sheet-tolerance").value,controls:Object.fromEntries(fields.map(id=>[id,$(id).value])),
   boundaries:$("boundaries").checked,skin:$("skin").checked,point:S.point,face:S.face,
   applied:S.applied,tool:S.toolEdit,camera:cameraState(),coordinates:coordinateState()};
 }
@@ -12,7 +12,7 @@ function readProject(file){
  return file.text().then(text=>{
   const p=JSON.parse(text);
   if(p.format!=="anthroforge-structural-lab"||p.version!==1||!Object.hasOwn(names,p.specimen)||!Object.hasOwn(phases,p.phase))throw Error("Unsupported Structural Lab workspace.");
-  if(!p.controls||!["feature","sweep"].includes(p.mode)||typeof p.source!=="string")throw Error("Incomplete Structural Lab workspace.");
+  if(!p.controls||!["feature","sweep","sheet"].includes(p.mode)||typeof p.source!=="string")throw Error("Incomplete Structural Lab workspace.");
   return p;
  });
 }
@@ -22,11 +22,16 @@ export function setControl(id,value){
  if(el.type==="range"&&(!Number.isFinite(+value)||+value<+el.min||+value>+el.max))throw Error("Invalid workspace value for "+id+".");
  el.value=value;
 }
-export function validateSelection(p,data){
+function validateSource(p,data){
+ if(p.mode==="sheet"&&data.info.extractor!=="mattopo")throw Error("This specimen uses the graph route.");
+ if(!["0.025","0.05","0.075"].includes(p.sheetTolerance??"0.05"))throw Error("Invalid saved sheet tolerance.");
  if(p.source!==data.info.surface_sha256)throw Error("The workspace references a different source geometry.");
  for(const [id,max] of [[p.face,data.info.faces],[p.point,data.xyz.length/3]]){
   if(id!==null&&(!Number.isInteger(id)||id<0||id>=max))throw Error("Invalid saved source selection.");
  }
+}
+export function validateSelection(p,data){
+ validateSource(p,data);
  const c=p.controls;
  if(!data.settings.some(r=>r.arm===c.arm&&r.method===c.method&&r.setting===c.setting))throw Error("Unknown saved simplification.");
  if(!data.regions.some(r=>String(r.id)===c["coord-region"]))throw Error("Unknown saved dimensional region.");
