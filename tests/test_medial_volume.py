@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from medial_volume import voxelize
+from medial_volume import surface_from_medial, voxelize
 from phase1_fidelity import opening, thickness_errors, voxel_betti, grid
 
 
@@ -15,6 +15,24 @@ def solid(balls, triangles=(), edges=(), isolated=()):
 
 
 class ReconstructionTests(unittest.TestCase):
+    def test_subvoxel_sphere_preview_in_world_coordinates(self):
+        xyz = np.array([[3.12, 5.03, 2.25]])
+        radius = .72
+        model = xyz, np.empty((0,3),int), np.empty((0,2),int), np.array([0]), np.array([radius])
+        basis = np.array([[0.,1.,0.],[-1.,0.,0.],[0.,0.,1.]])
+        origin = xyz[0] @ basis - [1.01,1.04,1.02]
+        surface = surface_from_medial(model,(32,basis,None,origin,.06,(36,36,36)))
+        error = np.abs(np.linalg.norm(surface.vertices-xyz[0],axis=1)-radius)
+        self.assertTrue(surface.is_watertight)
+        self.assertLess(error.max(),.002)
+
+    def test_preview_and_binary_occupancy_agree_on_mixed_complex(self):
+        balls = np.array([[5,4,8,1],[12,4,7,2],[4,13,9,2],[13,13,13,1],[3,3,3,1]],float)
+        cells = np.array([[0,1,2]]),np.array([[1,3]]),np.array([4])
+        mask = voxelize((19,19,19),balls,*cells)
+        field = voxelize(mask.shape,balls,*cells,continuous=True)
+        np.testing.assert_array_equal(field<=0,mask)
+
     def test_grid_stays_anchored_when_candidate_extends_outside(self):
         from types import SimpleNamespace
         surface = SimpleNamespace(extents=np.ones(3), bounds=np.array([[0,0,0],[1,1,1]]))

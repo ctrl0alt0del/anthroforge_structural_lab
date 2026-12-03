@@ -11,23 +11,24 @@ from sheet_pages import prune
 from sheet_reduce import retessellate, triangulate
 
 
-def proposal(source, scale, spacing):
+def proposal(source, scale, spacing, labels=None):
     ids, removals = prune(source, scale, spacing)
-    triangulated, vertices, faces, moves = triangulate(source, ids, scale)
+    triangulated, vertices, faces, moves = triangulate(source, ids, scale, labels=labels)
     fitted, curves = fit(source, triangulated, scale)
-    result, v, f, finish, curves = retessellate(fitted, curves, scale)
+    carried = labels[vertices] if labels is not None else None
+    result, v, f, finish, curves = retessellate(fitted, curves, scale, carried)
     moves.extend((int(vertices[a]), int(vertices[b])) for a, b in finish)
     lineage = dict(source_vertices=vertices[v].tolist(), source_faces=faces[f].tolist(),
                    patch_retractions=removals, edge_contractions=moves, curves=curves)
     return result, lineage
 
 
-def simplify(source, tolerance, diagonal):
+def simplify(source, tolerance, diagonal, labels=None):
     validate_input(source, diagonal, tolerance)
     attempts = []
     openings = witnesses(source, diagonal, tolerance)
     for factor in np.exp2(-np.arange(9) / 2):
-        result, lineage = proposal(source, tolerance * diagonal * factor, SAMPLE_SPACING * diagonal)
+        result, lineage = proposal(source, tolerance * diagonal * factor, SAMPLE_SPACING * diagonal, labels)
         scores = validation(source, result, diagonal, openings)
         attempts.append(dict(scale=factor * tolerance, faces=len(result[1]), **scores))
         if qualifies(scores, tolerance):

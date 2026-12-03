@@ -1,4 +1,4 @@
-import {$,S,api,note,stats,num,pct,kinds,sweep,sheetReport} from "./state.js";
+import {$,S,api,note,stats,num,kinds} from "./state.js";
 import * as v from "./scene.js";
 const dimensions=[["0D · compact",v.colors[0]],["1D · curve",v.colors[1]],["2D · sheet",v.colors[2]]];
 export function classification(){
@@ -20,16 +20,4 @@ export async function extraction(ticket){
  $("route-note").textContent="The final classification and published sweeps use "+(S.data.info.extractor==="cgal"?"the CGAL graph.":"the MATTopo medial mesh.");
  $("view-state").textContent=method;stats({"Centres":num(p.centres),"Free edges":num(p.links),"Sheet triangles":num(p.triangles)});
  note("Showing the archived extraction in the original bone coordinate system.");
-}
-export async function simplification(ticket){
- $("sheet-report").hidden=S.data.info.extractor!=="mattopo";
- $("sheet-report").href=sheetReport()+"?specimen="+S.bone;
- const params=sweep(),solid=$("representation").value==="solid";
- const p=await api("model",{...params,solid});if(ticket!==S.revision)return;
- const r=S.data.settings.find(r=>r.arm===params.arm&&r.method===params.method&&r.setting===params.setting);
- if(solid)v.body(p);else{v.source(null,null,.12);v.guide(p);}
- v.legend([[solid?"Represented solid":"Reduced medial structure",solid?"#d6c7a5":"#67bbae"]]);
- $("view-state").textContent=params.method+" · "+$("setting").selectedOptions[0].textContent;
- stats({"Centres":num(r.centres),"Sheet triangles":num(r.triangles),"Volume IoU":pct(r.iou),"Medial crossings":num(r.crossings)});
- note("The displayed model and its Phase 4 measurements use the same archived geometry.");
 }

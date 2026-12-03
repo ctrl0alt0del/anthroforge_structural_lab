@@ -17,7 +17,7 @@ function store(value){
 export function resetDraft(){
  clearTimeout(debounce);selectionId++;S.patch=null;S.preview=null;S.showOriginal=false;
 }
-function controls(){
+export function controls(){
  const locked=!!S.applied;
  for(const id of ["pick-mode","reach","scale","acromion"])$(id).disabled=locked;
  $("scale-out").textContent=$("scale").value+"%";$("reach-out").textContent=$("reach").value+"%";
@@ -25,7 +25,9 @@ function controls(){
  $("acromion").hidden=S.bone!=="scapula";$("applied-actions").hidden=!locked;$("clear").disabled=locked||S.point===null;
  $("preview").disabled=locked||!S.patch;$("apply").disabled=locked||!S.preview;
  $("patch-save").disabled=!S.patch;$("native-save").hidden=!S.preview?.native;
- $("compare").hidden=!S.preview;$("compare").textContent=S.showOriginal?"Show edited surface":"Show source selection";
+ $("compare").hidden=!active()||!S.preview;$("compare").textContent=S.showOriginal?"Show edited surface":"Show source selection";
+ if(!active())$("picked").textContent=locked?"Feature removal applied. Undo to return to the original input.":
+  S.preview?"Apply the previewed removal to include it in this sheet.":"Choose Feature surface to pick a point.";
 }
 export function showFeature(){
  controls();v.clear();const p=S.patch,r=S.preview;
@@ -50,7 +52,7 @@ async function preview(){
  const id=selectionId,ticket=S.revision;note("Checking the attachment, mesh topology and proposed removal…");$("preview").disabled=true;
  try{const r=await api("preview",{feature:S.applied??pick()});
   if(ticket!==S.revision||id!==selectionId)return;S.preview=r;S.showOriginal=false;showFeature();
-  note(S.applied?"Applied edit loaded. Coordinates can be calculated on this surface.":"Preview ready. Apply to use this edit in Phase 4.");
+  note(S.applied?"Applied edit loaded.":"Preview ready. Apply to use this removal in subsequent views.");
  }catch(e){if(ticket===S.revision&&id===selectionId){showFeature();note(e.message,true);}}
 }
 export function enterFeature(){
@@ -58,20 +60,28 @@ export function enterFeature(){
  showFeature();note(S.applied?"Applied feature edit. Undo to select another removal.":"Click a feature on the original bone to choose its extent.");
 }
 function alter(){
- if(!active()||S.applied)return;
+ if(S.applied)return;
+ if(!active()){S.mode="feature";resetDraft();signal();return;}
  resetDraft();showFeature();if(S.point!==null)debounce=setTimeout(selectFeature,100);
 }
 function clear(undo){
- if(undo){store(null);resetCoords();if($("coord-input").value==="edit")$("coord-input").value="reduced";}
- S.face=null;S.point=null;resetDraft();showFeature();
+ if(undo){store(null);resetCoords();if($("coord-input").value==="edit")$("coord-input").value=S.data.info.extractor==="mattopo"?"sheet":"reduced";}
+ S.face=null;S.point=null;resetDraft();if(!active()){signal();return;}showFeature();
  note(undo?"Removal undone. Restored the original feature-edit input.":"Selection cleared.");
+}
+function applyFeature(){
+ if(!S.preview)return;
+ store(pick());resetCoords();
+ $("coord-input").value=S.data.info.extractor==="mattopo"&&S.preview.native?"sheet":"edit";
+ if(!active()){signal();return;}
+ showFeature();note(S.preview.native?"Removal applied. The sheet and restored mesh now use the edited support.":"Surface relief applied.");
 }
 export function bindFeature(){
  $("pick-mode").onchange=alter;$("reach").oninput=alter;$("scale").oninput=alter;
- $("acromion").onclick=async()=>{const ref=await (await fetch("/scapula-example.json")).json();if(S.bone!=="scapula"||!active()||S.applied)return;
-  S.point=ref.vertex;S.face=null;$("pick-mode").value="neck";$("reach").value=0;selectFeature();};
- $("preview").onclick=preview;$("compare").onclick=()=>{S.showOriginal=!S.showOriginal;showFeature();};
- $("apply").onclick=()=>{if(!S.preview)return;store(pick());resetCoords();$("coord-input").value="edit";showFeature();note("Removal applied. Select Coordinates to test the edited surface.");};
+ $("acromion").onclick=async()=>{const ref=await (await fetch("/scapula-example.json")).json();if(S.bone!=="scapula"||S.phase!=="simplify"||S.applied)return;
+  S.point=ref.vertex;S.face=null;S.mode="feature";$("pick-mode").value="guided";$("reach").value=0;resetDraft();signal();};
+ $("preview").onclick=()=>{if(!active()){S.mode="feature";signal();}preview();};$("compare").onclick=()=>{S.showOriginal=!S.showOriginal;showFeature();};
+ $("apply").onclick=applyFeature;
  $("clear").onclick=()=>clear(false);$("undo").onclick=()=>clear(true);
  for(const [id,item,file] of [["patch-save","selection","selected-feature.obj"],["edit-save","edit-obj","feature-edit.obj"],["native-save","edit-ma","feature-edit.ma"]]){
   $(id).onclick=()=>download(item,S.applied??pick(),file);

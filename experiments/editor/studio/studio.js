@@ -1,35 +1,36 @@
-import {$,S,api,download,names,note,packed,phases,settings,signal} from "./state.js";
+import {$,S,api,names,note,packed,phases,settings,signal} from "./state.js";
 import * as v from "./scene.js";
-import {classification,extraction,inspect,simplification} from "./layers.js";
+import {classification,extraction,inspect} from "./layers.js";
 import {bindFeature,enterFeature,resetDraft,restore,selectFeature} from "./feature.js";
 import {bindCoords,resetCoords,setupRegions,showCoords} from "./phase4.js";
 import {bindStudies,toolKey} from "./studies.js";
 import {bindProject,finishOpen,setControl,validateSelection} from "./project.js";
-import {currentSheet,saveSheet,sheetControls} from "./sheet.js";
+import {bindSheet,currentSheet,sheetControls} from "./sheet.js";
 const url=new URL(location.href),cache=new Map();
 let boneVersion=0;
 function selection(box,value){
  if([ ...box.options ].some(o=>o.value===value))box.value=value;
 }
 function address(){
- const u=new URL(location.href);for(const [k,val] of Object.entries({specimen:S.bone,phase:S.phase,mode:S.mode,route:$("route").value,method:$("method").value,arm:$("arm").value,setting:$("setting").value}))u.searchParams.set(k,val);
+ const u=new URL(location.href);
+ for(const k of ["method","arm","setting"])u.searchParams.delete(k);
+ for(const [k,val] of Object.entries({specimen:S.bone,phase:S.phase,mode:S.mode,route:$("route").value,resolution:$("sheet-tolerance").value}))u.searchParams.set(k,val);
+ if(S.phase==="coordinates")for(const k of ["method","arm","setting"])u.searchParams.set(k,$(k).value);
  history.replaceState(null,"",u);
 }
 function chrome(){
  sheetControls();
  document.querySelectorAll("[data-pane]").forEach(p=>p.hidden=p.dataset.pane!==S.phase);
  document.querySelectorAll("[data-phase]").forEach(b=>{if(b.dataset.phase===S.phase)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current");});
- document.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===S.mode)));
- $("feature-controls").hidden=S.mode!=="feature";$("sweep-controls").hidden=S.mode!=="sweep";
- $(S.phase==="coordinates"?"coord-holder":"sweep-holder").append($("sweep-fields"));
- $("sweep-fields").hidden=false;$("compare").hidden=true;$("view-title").textContent=phases[S.phase];$("inspector").textContent={extract:"Extraction route",classify:"Surface inspector",simplify:"Simplification",coordinates:"Coordinate editor"}[S.phase];
+ $("compare").hidden=true;$("view-title").textContent=phases[S.phase];$("inspector").textContent={extract:"Extraction route",classify:"Surface inspector",simplify:"Simplification",coordinates:"Coordinate editor"}[S.phase];
  $("build").disabled=false;address();
 }
 async function render(){
  const ticket=++S.revision;chrome();if(!S.data)return;
- v.clear();v.legend([]);v.draw();note("Loading selected model…");
+ if(S.phase!=="simplify"||S.mode==="feature"){v.clear();v.legend([]);v.draw();}
+ note("Loading selected model…");
  try{if(S.phase==="extract")await extraction(ticket);if(S.phase==="classify")classification();
-  if(S.phase==="simplify")await ({sheet:currentSheet,sweep:simplification,feature:enterFeature})[S.mode](ticket);
+  if(S.phase==="simplify")await (S.mode==="feature"?enterFeature():currentSheet(ticket));
   if(S.phase==="coordinates")showCoords();if(ticket===S.revision)v.draw();
  }catch(e){if(ticket===S.revision)note(e.message,true);}
 }
@@ -67,8 +68,8 @@ async function openProject(p){
  $("bone").value=p.specimen;await loadBone(false,true);
  S.phase=p.phase;S.mode=p.mode;S.face=p.face;S.point=p.point;S.applied=p.applied;S.toolEdit=p.tool;
  const c=p.controls;for(const id of ["method","arm"])setControl(id,c[id]);settings(c.setting);
- setControl("sheet-tolerance",p.sheetTolerance??"0.05");
- for(const id of ["field","route","representation","pick-mode","reach","scale","coord-input","coord-region","policy","solver"])setControl(id,c[id]);
+ setControl("sheet-tolerance",String(Number(p.sheetTolerance??.05)*100));
+ for(const id of ["field","route","pick-mode","reach","scale","coord-input","coord-region","policy","solver"])setControl(id,c[id]);
  $("boundaries").checked=p.boundaries;$("skin").checked=p.skin;
  await render();await finishOpen(p);
 }
@@ -77,17 +78,18 @@ function bind(){
  document.addEventListener("lab-tool-edit",()=>{resetCoords();S.phase="coordinates";$("coord-input").value="tool";signal();});
  document.querySelectorAll("[data-phase]").forEach(b=>b.onclick=()=>phase(b.dataset.phase));
  document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{S.mode=b.dataset.mode;signal();});
- for(const id of ["route","skin","field","boundaries","representation","sheet-tolerance"])$(id).onchange=signal;
- $("save-sheet").onclick=saveSheet;
+ for(const id of ["route","skin","field","boundaries"])$(id).onchange=signal;
  for(const id of ["method","arm","setting"])$(id).onchange=()=>{if(id!=="setting")settings(id==="arm"?$("setting").value:null);resetCoords();signal();};
- $("to-feature").onclick=toFeature;$("save-ma").onclick=()=>download("reduction",null,$("method").value+"-"+$("setting").value+".ma");
- bindFeature();bindCoords();bindStudies();bindProject(openProject);
+ $("to-feature").onclick=toFeature;
+ bindFeature();bindSheet();bindCoords();bindStudies();bindProject(openProject);
 }
 function start(){
- $("sweep-holder").append($("sweep-template").content.cloneNode(true));
+ $("coord-holder").append($("sweep-template").content.cloneNode(true));
  selection($("bone"),url.searchParams.get("specimen"));for(const id of ["method","arm","route"])selection($(id),url.searchParams.get(id));
  const phase=url.searchParams.get("phase");if(Object.hasOwn(phases,phase))S.phase=phase;
- if(["sheet","sweep"].includes(url.searchParams.get("mode")))S.mode=url.searchParams.get("mode");
+ const mode=url.searchParams.get("mode");S.mode=["feature","restored"].includes(mode)?mode:"sheet";
+ const level=url.searchParams.get("resolution")??(mode==="sheet"?"5":null);
+ if(level!==null&&Number.isInteger(Number(level)*2)&&+level>=0&&+level<=7.5)$("sheet-tolerance").value=level;
  v.init(clicked);bind();chrome();loadBone(true);
 }
 try{start();}catch(e){note("The 3D workspace could not start. "+e.message,true);}

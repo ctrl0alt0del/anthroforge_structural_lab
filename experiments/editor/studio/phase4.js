@@ -3,10 +3,11 @@ import * as v from "./scene.js";
 import {edits,resetStations,bindStations,stationControls,ringsAt} from "./stations.js";
 let chart=0,vertex=0,displayed=[];
 const region=()=>S.data.regions.find(r=>r.id===+$("coord-region").value);
-const input=()=>({input:$("coord-input").value,region:region().id,policy:$("policy").value,chart,solver:$("solver").value,feature:S.applied,tool:S.toolEdit,...sweep()});
+const input=()=>({input:$("coord-input").value,region:region().id,policy:$("policy").value,chart,solver:$("solver").value,feature:S.applied,tool:S.toolEdit,tolerance:Number($("sheet-tolerance").value)/100,...sweep()});
 export function setupRegions(){
  $("coord-region").replaceChildren(...S.data.regions.map(r=>new Option(`${r.dim}D ${kinds[r.dim]} · region ${r.id} · ${pct(r.area)}`,r.id)));
- $("coord-input").value=S.applied?"edit":S.toolEdit?"tool":"reduced";
+ $("coord-input").querySelector('[value="sheet"]').disabled=S.data.info.extractor!=="mattopo";
+ $("coord-input").value=S.applied?"edit":S.toolEdit?"tool":S.data.info.extractor==="mattopo"?"sheet":"reduced";
 }
 export function resetCoords(){
  chart=0;vertex=0;S.coord=null;displayed=[];resetStations();$("coord-edit").hidden=true;
@@ -17,9 +18,10 @@ function sync(){
  $("coord-input").querySelector('[value="edit"]').disabled=!S.applied;
  $("coord-input").querySelector('[value="tool"]').disabled=!S.toolEdit;
  $("policy-row").hidden=dim!==1;$("solver-row").hidden=dim!==2;
- $("sweep-fields").hidden=src==="original"||(["edit","tool"].includes(src)&&dim!==1);
+ $("sweep-fields").hidden=["original","sheet"].includes(src)||(["edit","tool"].includes(src)&&dim!==1);
  $("benchmark").textContent=["edit","tool"].includes(src)?"Calculated on the applied surface. Curve sections use the selected guide and transferred source ownership.":dim===2&&src==="reduced"?"Opposing-wall charts are built on the selected model’s reconstructed solid.":"Coordinates and test edits use the selected structural input.";
  if(src==="reduced")benchmark(dim);
+ if(src==="sheet")$("benchmark").textContent="Using the restored Phase 3 sheet at "+$("sheet-tolerance").value+"% tolerance.";
 }
 function benchmark(dim){
  const s=sweep(),r=S.data.checks.find(r=>r.arm===s.arm&&r.method===s.method&&r.setting===s.setting&&

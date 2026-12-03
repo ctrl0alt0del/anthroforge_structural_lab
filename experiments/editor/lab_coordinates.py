@@ -10,6 +10,7 @@ from scipy.spatial import cKDTree
 
 from lab_data import reduced, represented, study, triangles
 from lab_feature import changed
+from lab_sheet import current, restored
 from lab_tools import tool_surface
 from assembly import compact_screen, curve_screen
 from charts import disk_parts, parameterize, quality
@@ -26,7 +27,9 @@ from trunks import evaluate, forest_paths
 @lru_cache(maxsize=8)
 def domain(name, arm, method, level, use, feature, dim):
     _,source,_,fields,_ = study(name)
-    if use=="tool":
+    if use=="sheet":
+        surface = restored(name,level,feature)
+    elif use=="tool":
         surface = tool_surface(*feature)
     elif use=="edit":
         surface = changed(*feature)[0]
@@ -39,10 +42,15 @@ def domain(name, arm, method, level, use, feature, dim):
     return surface,labels
 
 
-def routed_graph(name,arm,method,level,use,surface):
+def routed_graph(name,arm,method,level,use,surface,feature=None):
     info,source,original,_,lineage = study(name)
     mapping = original_mapping(info,source,original)
     model = original
+    if use=="sheet":
+        model = current(name,level,feature)[0]
+        if not len(model[2]):
+            raise ValueError("The selected sheet has no free 1D guide for this region.")
+        return model[0],model[2],cKDTree(model[0]).query(surface.vertices)[1]
     if use!="original":
         _,model = reduced(name,arm,method,level)
         mapping = lineage["_".join((arm,method,level,"destination"))][mapping]
@@ -83,7 +91,7 @@ def measure_curve(pair,ids,rid,labels,out,policy):
 
 
 def curve_coordinates(args,surface,ids,rid,policy):
-    graph = routed_graph(*args[:5],surface)
+    graph = routed_graph(*args[:5],surface,args[5])
     labels = owners(surface,ids,graph)
     with TemporaryDirectory() as tmp:
         out = Path(tmp)

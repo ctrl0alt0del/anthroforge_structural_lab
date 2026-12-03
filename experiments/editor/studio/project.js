@@ -1,18 +1,19 @@
 import {$,S,names,phases,saveBlob,note} from "./state.js";
 import {cameraState,restoreCamera} from "./scene.js";
 import {coordinateState,restoreCoordinates} from "./phase4.js";
-const fields=["field","route","representation","method","arm","setting","pick-mode","reach","scale","coord-input","coord-region","policy","solver"];
+const fields=["field","route","method","arm","setting","pick-mode","reach","scale","coord-input","coord-region","policy","solver"];
 export function savedWorkspace(){
- return {format:"anthroforge-structural-lab",version:1,specimen:S.bone,source:S.data.info.surface_sha256,
-  phase:S.phase,mode:S.mode,sheetTolerance:$("sheet-tolerance").value,controls:Object.fromEntries(fields.map(id=>[id,$(id).value])),
+ return {format:"anthroforge-structural-lab",version:2,specimen:S.bone,source:S.data.info.surface_sha256,
+  phase:S.phase,mode:S.mode,sheetTolerance:Number($("sheet-tolerance").value)/100,controls:Object.fromEntries(fields.map(id=>[id,$(id).value])),
   boundaries:$("boundaries").checked,skin:$("skin").checked,point:S.point,face:S.face,
   applied:S.applied,tool:S.toolEdit,camera:cameraState(),coordinates:coordinateState()};
 }
 function readProject(file){
  return file.text().then(text=>{
   const p=JSON.parse(text);
-  if(p.format!=="anthroforge-structural-lab"||p.version!==1||!Object.hasOwn(names,p.specimen)||!Object.hasOwn(phases,p.phase))throw Error("Unsupported Structural Lab workspace.");
-  if(!p.controls||!["feature","sweep","sheet"].includes(p.mode)||typeof p.source!=="string")throw Error("Incomplete Structural Lab workspace.");
+  if(p.format!=="anthroforge-structural-lab"||![1,2].includes(p.version)||!Object.hasOwn(names,p.specimen)||!Object.hasOwn(phases,p.phase))throw Error("Unsupported Structural Lab workspace.");
+  if(p.version===1&&p.mode==="sweep")p.mode=["pelvis","scapula"].includes(p.specimen)?(p.controls?.representation==="solid"?"restored":"sheet"):"feature";
+  if(!p.controls||!["feature","restored","sheet"].includes(p.mode)||typeof p.source!=="string")throw Error("Incomplete Structural Lab workspace.");
   return p;
  });
 }
@@ -23,8 +24,9 @@ export function setControl(id,value){
  el.value=value;
 }
 function validateSource(p,data){
- if(p.mode==="sheet"&&data.info.extractor!=="mattopo")throw Error("This specimen uses the graph route.");
- if(!["0.025","0.05","0.075"].includes(p.sheetTolerance??"0.05"))throw Error("Invalid saved sheet tolerance.");
+ if((p.mode!=="feature"||p.controls["coord-input"]==="sheet")&&data.info.extractor!=="mattopo")throw Error("This specimen uses the graph route.");
+ const level=Number(p.sheetTolerance??.05)*200;
+ if(Math.abs(level-Math.round(level))>1e-8||!Number.isFinite(level)||level<0||level>15)throw Error("Invalid saved sheet tolerance.");
  if(p.source!==data.info.surface_sha256)throw Error("The workspace references a different source geometry.");
  for(const [id,max] of [[p.face,data.info.faces],[p.point,data.xyz.length/3]]){
   if(id!==null&&(!Number.isInteger(id)||id<0||id>=max))throw Error("Invalid saved source selection.");

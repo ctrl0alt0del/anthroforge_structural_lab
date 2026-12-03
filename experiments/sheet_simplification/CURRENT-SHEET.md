@@ -26,7 +26,7 @@ The marked hip paths are held out of the simplifier. For evaluation the scorer f
 
 ## Run
 
-In the Structural Lab editor choose **Simplification → Medial sheet** for the hip or scapula. The measured 5% result loads from the verified archive. Selecting 2.5% or 7.5% computes a new result from the original extraction and caches it for the editor session. **Export sheet and controls** downloads both files.
+The editor runs the same fitting pipeline with the final Phase 2 dimensional regions and CGAL patch labels. During both triangulation passes, a contraction crossing either label is charged at least its full travel distance. The original benchmark above used geometric costs alone. The editor starts at full detail and offers a resolution slider through 7.5% of the bone diagonal. At 5%, the guided hip has 143 faces and the scapula has 194. Restored mesh previews the union of balls interpolated over the selected geometry. Export downloads the selected medial geometry and its source mapping. [Editor workflow](../editor/README.md)
 
 For other tolerances use the lab Python environment with NumPy, SciPy, trimesh, matplotlib, Shapely 2.1.2 and libigl 2.6.3. Build the repository's `aflab_intersections` executable for the native crossing check. The benchmark additionally needs the existing bone inventory and `aflab_homology`.
 

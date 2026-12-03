@@ -54,7 +54,8 @@ def evaluate(key, removed, inset):
     lost = original & ~mask
     if (mask & ~original).any() or label(lost,np.ones((3,3,3)))[1]!=1:
         raise ValueError("Removing this support would change disconnected areas of the solid.")
-    return native,mask,dict(removed=len(removed),fraction=float(lost.sum()/original.sum()),inset=inset,**stats)
+    return native,mask,dict(removed=len(removed),removed_indices=sorted(map(int,removed)),
+                            fraction=float(lost.sum()/original.sum()),inset=inset,**stats)
 
 
 @lru_cache(maxsize=24)

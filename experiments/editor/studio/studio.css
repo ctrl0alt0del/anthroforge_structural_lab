@@ -312,6 +312,13 @@ h2 {
   margin-bottom:14px;
 }
 
+#sheet-level { float:right; font-variant-numeric:tabular-nums; }
+#sheet-ends { display:flex; justify-content:space-between; margin:-9px 0 8px; color:var(--muted); font-size:12px; }
+#sheet-views { margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid var(--line); }
+#selection-options { margin-bottom:10px; }
+#selection-options summary { cursor:pointer; font-weight:600; }
+#selection-options[open] summary { margin-bottom:10px; }
+
 .seg button {
   flex:1;
   font-size:13px;

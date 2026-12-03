@@ -37,6 +37,17 @@ def verify_lineage(source, output, record):
 
 
 class CurrentSheetTests(unittest.TestCase):
+    def test_guided_contraction_charges_travel_across_either_boundary(self):
+        from sheet_reduce import SheetContractions
+        xyz = np.array([[0.,0.,0.],[1.,0.,0.],[0.,2.,0.]])
+        model = xyz,np.array([[0,1,2]]),[],[],np.ones(3)
+        policy = SheetContractions(model,.05,set())
+        cost = policy.cost(0,1)
+        for labels in ([[0,0],[1,0],[0,0]], [[0,0],[0,1],[0,0]]):
+            policy.labels = np.array(labels)
+            self.assertAlmostEqual(policy.cost(0,1),1.)
+            self.assertAlmostEqual(policy.cost(0,2),2*cost)
+
     def test_replay_geometry_bindings_and_lineage(self):
         summary = json.loads((STORE / "current-sheet.json").read_text())["cases"]
         with ZipFile(STORE / "current-sheet.zip") as archive:

@@ -76,18 +76,20 @@
 <button id="to-feature" disabled>Use this point for feature selection →</button>
 </div>
 <div data-pane="simplify">
-<div class="seg" aria-label="Simplification controls">
-<button data-mode="feature">Feature edit</button>
-<button data-mode="sheet" id="sheet-mode" hidden>Medial sheet</button>
-<button data-mode="sweep">Method sweep</button>
+<p class="help" id="guidance-label">Guidance · Dimensions and patch boundaries</p>
+<div id="sheet-views" hidden>
+<div class="seg" role="group" aria-label="Viewport geometry">
+<button data-mode="feature">Feature surface</button><button data-mode="sheet">Medial sheet</button><button data-mode="restored">Restored mesh</button>
 </div>
-<div id="current-sheet-controls" hidden>
-<label>Shape tolerance<select id="sheet-tolerance"><option value="0.025">2.5% of bone diagonal</option><option value="0.05" selected>5% of bone diagonal</option><option value="0.075">7.5% of bone diagonal</option></select></label>
-<button id="save-sheet">Export sheet and controls</button>
-<p><a id="sheet-comparison" href="/studies/current-sheet.html">Compare the measured 5% sheets</a></p>
+<label>Sheet resolution <output id="sheet-level" for="sheet-tolerance"></output>
+<input type="range" id="sheet-tolerance" min="0" max="7.5" step="0.5" value="0" aria-describedby="sheet-ends"></label>
+<div id="sheet-ends"><span>Full detail</span><span>Coarser</span></div>
+<button id="save-sheet">Export medial sheet (.zip)</button>
 </div>
 <div id="feature-controls">
+<details id="selection-options"><summary>Feature selection options</summary>
 <label>Selection method<select id="pick-mode">
+<option value="guided" selected>Dimensions and patch boundaries</option>
 <option value="neck">Connected patches · short attachment</option>
 <option value="patch">Clicked CGAL patch</option>
 <option value="region">Dimensional region</option>
@@ -99,6 +101,7 @@
 <input id="reach" type="range" min="-6" max="16" step=".5" value="0"></label>
 <label id="radius-row">Relief fit radius <output id="scale-out">25%</output>
 <input id="scale" type="range" min="2" max="40" value="25"></label>
+</details>
 <button id="acromion">Use saved acromion point</button><p class="help" id="picked">Click the source surface to select a feature.</p>
 <div class="actions">
 <button id="preview" disabled>Preview removal</button>
@@ -114,20 +117,11 @@
 <button id="native-save">Export edited MA</button>
 </div>
 </div>
-<div id="sweep-controls">
-<div id="sweep-holder">
-</div>
-<label>Display<select id="representation">
-<option value="guide">Medial structure</option>
-<option value="solid">Represented solid</option>
-</select></label>
-<button id="save-ma">Export this model (.ma)</button>
-<p><a id="sheet-report" href="/studies/current-sheet.html">Phase 3.1 · Compare low-poly sheets</a></p>
-</div>
 </div>
 <div data-pane="coordinates">
 <label>Coordinate input<select id="coord-input">
-<option value="reduced">Phase 3 simplification</option>
+<option value="sheet">Current Phase 3 sheet</option>
+<option value="reduced">Archived method sweep</option>
 <option value="original">Original source and guide</option>
 <option value="edit">Applied feature edit</option>
 <option value="tool">Applied tool edit</option>

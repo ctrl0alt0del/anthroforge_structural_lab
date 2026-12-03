@@ -8,7 +8,7 @@ from lab_data import BONES, ROOT, export_reduction, extraction, medial, reduced,
 from lab_feature import changed, criteria, describe, patch_obj
 from lab_tools import bindings, tool_recipe
 from lab_validation import check_displayed
-from lab_sheet import sheet_view, export_sheet
+from lab_sheet import check_resolution, sheet_view, export_sheet
 
 HERE = Path(__file__).resolve().parent
 FILES = ("index.html","studio.css","studio.js","scene.js","layers.js","feature.js","phase4.js","studies.js","state.js","stations.js","project.js","sheet.js")
@@ -55,6 +55,10 @@ def feature_args(data):
     return criteria(data["case"],data["feature"])
 
 
+def sheet_args(data):
+    return data["case"],check_resolution(data["tolerance"]),feature_args(data) if data.get("feature") else None
+
+
 def edit_geometry(data):
     surface,native,stats = changed(*feature_args(data))
     return dict(geometry=triangles(surface.vertices,surface.faces),native=native is not None,
@@ -63,9 +67,13 @@ def edit_geometry(data):
 
 def local_coordinates(data):
     name = data["case"]
-    use = choice(data,"input",("original","reduced","edit","tool"))
-    feature = tool_recipe(name,data["tool"]) if use=="tool" else feature_args(data) if use=="edit" else None
-    args = (*sweep(data),use,feature)
+    use = choice(data,"input",("original","reduced","edit","tool","sheet"))
+    if use=="sheet":
+        _,level,feature = sheet_args(data)
+        args = name,"patches","sheet",level,use,feature
+    else:
+        feature = tool_recipe(name,data["tool"]) if use=="tool" else feature_args(data) if use=="edit" else None
+        args = (*sweep(data),use,feature)
     rid = data["region"]
     if type(rid)!=int or rid not in np.unique(study(name)[3]["region"]):
         raise ValueError("Unknown source region.")
@@ -76,7 +84,7 @@ def local_coordinates(data):
 def download(data):
     item = choice(data,"item",("selection","edit-obj","edit-ma","reduction","sheet"))
     if item=="sheet":
-        return "application/zip",export_sheet(data["case"],data["tolerance"])
+        return "application/zip",export_sheet(*sheet_args(data))
     if item=="reduction":
         return "application/octet-stream",export_reduction(*sweep(data))
     if item=="selection":
@@ -92,7 +100,7 @@ def download(data):
 def studio_api(route,data):
     name = choice(data,"case",BONES)
     handlers = {"source":lambda:dict(source(name),sheet_report=SHEET_REPORT),"bindings":lambda:bindings(name),"extract":lambda:medial(extraction(name,data["route"])),
-                "model":lambda:shape(data),"sheet":lambda:sheet_view(name,data["tolerance"]),"pick":lambda:describe(feature_args(data)),
+                "model":lambda:shape(data),"sheet":lambda:sheet_view(*sheet_args(data),solid=data.get("solid",False)),"pick":lambda:describe(feature_args(data)),
                 "preview":lambda:edit_geometry(data),"coordinates":lambda:local_coordinates(data),
                 "check":lambda:check_displayed(local_coordinates(data),data["controls"])}
     action = route.removeprefix("/api/lab/")

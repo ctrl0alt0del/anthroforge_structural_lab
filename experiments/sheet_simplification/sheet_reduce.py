@@ -32,17 +32,25 @@ def boundary_quadrics(state, faces):
 
 
 class SheetContractions(Vivodtzev):
+    labels = None
+
     def cost(self, u, v):
-        return np.maximum(super().cost(u, v), abs(self.radii[u] - self.radii[v]))
+        cost = np.maximum(super().cost(u, v), abs(self.radii[u] - self.radii[v]))
+        if self.labels is None:
+            return cost
+        crossing = np.any(self.labels[u] != self.labels[v], axis=-1)
+        distance = np.linalg.norm(self.points[u] - self.points[v], axis=-1)
+        return np.maximum(cost, np.where(crossing, distance, 0.))
 
     def permitted(self, u, v):
         return u not in self.locked and pure_after(self, u, v) and strata_ok(self, u, v)
 
 
-def triangulate(model, face_ids, scale, protected=()):
+def triangulate(model, face_ids, scale, protected=(), labels=None):
     local, source, ids = compact(model, model[1][face_ids], face_ids)
     locked = set(np.flatnonzero(np.isin(source, list(protected)))) | set(local[2].ravel()) | set(local[3])
     state = SheetContractions(local, scale, locked)
+    state.labels = labels[source] if labels is not None else None
     boundary_quadrics(state, local[1])
     guarded_passes(state)
     parent = np.arange(len(source))
@@ -65,9 +73,9 @@ def reindex(curve, index, degree):
     return record(parts, degree)
 
 
-def retessellate(model, curves, scale):
+def retessellate(model, curves, scale, labels=None):
     handles = {v for curve in curves for v in curve["controls"]}
-    result, vertices, faces, moves = triangulate(model, np.arange(len(model[1])), scale, handles)
+    result, vertices, faces, moves = triangulate(model, np.arange(len(model[1])), scale, handles, labels)
     index = np.full(len(model[0]), -1, int)
     index[vertices] = np.arange(len(vertices))
     edges, _, n = incidence(result[1])

@@ -1,5 +1,7 @@
 # Structural Lab research handoff
 
+Phase 3 now has one feature and sheet panel with fixed dimensional and patch guidance. At 5% the guided hip has 143 faces and the scapula has 194. Applying the saved acromion cut produces a 174-face sheet. The restored surface, export and Phase 4 sheet input use the same resolution and applied edit. [Editor workflow](../experiments/editor/README.md)
+
 The four marked hip bumps now have a mixed rim–junction relaxation comparison. With the separate 3% travel limit, the right step fell from 2.65% to 0.49% of the hip diagonal and the top carrier path from 2.19% to 0.20%. Removing the nine-face top flap left 464 faces. The left zigzag still measures 1.87%. [Inspect the trials](seam-relax.html) · [Methods and results](../experiments/sheet_simplification/DETAIL-CLEANUP.md#stronger-relaxation-at-the-four-marked-hip-bumps)
 
 The detail study opens with unrestricted footprint change, 8% island diameter and 1.5% curve deviation. The current treatment fits a whole inward notch or outward bulge between its shoulders. A fresh scan detected four excursions on the scapula (previously 11) and five on the hip (previously 10). The meshes have 468 and 473 faces. Select any measured stretch to inspect its profile and compare it with the earlier rounding experiment. [Interactive experiment](detail-cleanup.html) · [Methods, measurements and replay](../experiments/sheet_simplification/DETAIL-CLEANUP.md)

@@ -15,7 +15,7 @@ from medial_volume import surface_from_mask
 from selection_control import Patch, resolve, rim_vertices, settings
 from surface_parts import single_boundary, surface_network
 
-MASKS = ("patch","neck","region")
+MASKS = ("guided","patch","neck","region")
 
 
 def criteria(name, data):
@@ -30,7 +30,7 @@ def criteria(name, data):
 
 
 @lru_cache(maxsize=32)
-def neck_labels(name, start):
+def neck_labels(name, start, guided=False):
     _,surface,_,fields,_ = study(name)
     labels = fields["segments"]
     graph = patch_graph(surface,labels)
@@ -38,7 +38,11 @@ def neck_labels(name, start):
     choices = [m for m in seeded_unions(start,areas,graph) if areas[m].sum()<=surface.area/2 and connected(~m,graph)]
     if not choices:
         raise ValueError("No connected short-attachment candidate includes this patch. Try the native patch.")
-    return min(choices,key=lambda m:graph[np.ix_(m,~m)].sum()**2/areas[m].sum())
+    cost = graph
+    if guided:
+        regions = np.array([fields["region"][np.flatnonzero(labels==i)[0]] for i in range(len(areas))])
+        cost = graph * (1 + (regions[:, None] == regions))
+    return min(choices,key=lambda m:cost[np.ix_(m,~m)].sum()**2/areas[m].sum())
 
 
 def base_mask(name, point, mode):
@@ -47,8 +51,8 @@ def base_mask(name, point, mode):
     incident = surface.vertex_faces[point]
     incident = incident[incident>=0]
     start = np.bincount(labels[incident],weights=surface.area_faces[incident]).argmax()
-    if mode=="neck":
-        return neck_labels(name,start)[labels]
+    if mode in ("neck","guided"):
+        return neck_labels(name,start,mode=="guided")[labels]
     if mode=="region":
         return fields["region"]==fields["region"][np.flatnonzero(labels==start)[0]]
     return labels==start
