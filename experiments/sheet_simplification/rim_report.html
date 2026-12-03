@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rebuilding from rims and junctions · Phase 3.1</title><style>/*STYLE*/</style></head><body>
+<p><a href="sheet-enclosure.html">← Enclosing-boundary comparison</a></p>
+<h1>Rebuilding from rims and junctions</h1>
+<p>Follow the orange open rims and teal sheet junctions from the original MATTopo triangles through cleanup, curve fairing and patch reconstruction.</p>
+<div class="controls">
+<label>Specimen<select id="bone"><option value="scapula">Right scapula</option><option value="pelvis">Right hip bone</option></select></label>
+<label>Cleanup scale<select id="level"><option value="0.01">1% of bone diagonal</option><option value="0.015">1.5% of bone diagonal</option><option value="0.02" selected>2% of bone diagonal</option><option value="0.035">3.5% of bone diagonal</option><option value="0.05">5% of bone diagonal</option></select></label>
+<label>Right panel<select id="method"><option value="trim.ma">Supported side sheets removed</option><option value="angular.ma">Coarse curve network</option><option value="net.ma">Faired curve network</option><option value="fit.ma">Fitted patch interiors</option><option value="sheet.ma" selected>Rebuilt sheet</option><option value="previous">Previous 2% enclosing collapse</option></select></label>
+<label>Left panel<select id="ref"><option value="original">Original MATTopo</option><option value="angular.ma">Before curve fairing</option></select></label>
+<label>Display<select id="view"><option value="rims">Rims and junctions</option><option value="solid">Triangle sheets</option><option value="overlay">Projected footprints</option></select></label>
+<label>Starting view<select id="pose"><option value="0">Broad</option><option value="1">Edge-on A</option><option value="2">Edge-on B</option></select></label>
+<label>Inspect original group<select id="group"><option value="">Whole sheet</option></select></label>
+<label><span>Curve filter</span><span><input id="tiny" type="checkbox"> Groups of ≤6 edges only</span></label>
+<button id="reset">Reset angle</button></div>
+<div class="stage"><section class="panel"><h3 id="left-label"></h3><canvas id="original" aria-label="Reference, drag to rotate"></canvas></section><section class="panel"><h3 id="right-label"></h3><canvas id="candidate" aria-label="Selected stage, drag to rotate"></canvas></section></div>
+<p id="key" class="legend caption"></p><p id="quality" role="status"></p><p id="local"></p>
+<h2>Reconstructed sheets</h2><div class="scroll"><table><thead><tr><th>Scale</th><th>Faces</th><th>3D error</th><th>Radius error</th><th>Broad area missing</th><th>Edge-on A missing</th><th>Junction edges</th><th>Crossings</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="caption">Errors are sampled in both directions at intervals up to 0.25% of bone diagonal. Cleanup scale controls which edits are attempted. The independent 3D and footprint columns show the resulting errors.</p>
+<details><summary>What was removed or reconstructed?</summary>
+<p>A small group is a connected component of the rim and junction lines with at most six edges. Its supporting triangles can still attach it to the main sheet. The group selector records the outcome of inspecting its original neighborhood. Later stages can expose new groups. The curve filter counts each displayed mesh independently.</p>
+<p>Local disk replacement checks the attachment ring, positional and radius error, and crossings. Side faces are peeled only while supported by another sheet and suitably attached. The remaining rim and junction graph is coarsened in 3D. Nearby controls on long curves are faired together with limited travel and checked for triangle flips and crossings. Sharp turns in the fairing readout are turns over 45° on the same 3D paths before and after the edit.</p>
+<p>Each curve retains the IDs of its incident patches. Simplified patch loops constrain triangulation in disk coordinates. Interior samples supply depth and medial radius. When fitting creates a seam conflict or triangle crossing, affected patches recover their source triangulation. Interior simplification holds the accepted native rim and junction edges fixed. Artificial cuts between charts are included in the download.</p></details>
+<p><a href="../benchmarks/phase3-1/rim-network.zip">Download curve controls, meshes and patch assignments</a> · <a href="../benchmarks/phase3-1/rim-network.json">Download measurements</a></p>
+<script>const data=/*DATA*/;
+/*VIEWER*/</script></body></html>

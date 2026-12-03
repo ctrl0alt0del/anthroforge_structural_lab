@@ -6,6 +6,7 @@ const typed = (s,T) => new T(Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer)
 const colors = {old:"#bb572b",added:"#247cac",both:"#afc5b8",rim:"#cb6b33",junction:"#176b74"};
 const saved = new Map();
 let yaw=0,pitch=0,drag=null,frame=0,base=null,current=null,entry=null;
+let focusPoints=null;
 function shape(name,file){
  const key=name+"/"+file;
  if(!saved.has(key)){
@@ -79,7 +80,8 @@ function compare(ctx,a,b){
  ctx.drawImage(ca,0,0);
 }
 function panel(canvas,model,orig,other,right){
- const w=canvas.width,h=canvas.height,ctx=canvas.getContext("2d"),pose=fit(orig,w,h);
+ const w=canvas.width,h=canvas.height,ctx=canvas.getContext("2d");
+ const pose=fit(focusPoints?viewCoordinates(focusPoints):orig,w,h);
  const a=screen(orig,pose,w,h),b=right?screen(other,pose,w,h):a,mode=$("view").value;
  ctx.clearRect(0,0,w,h);
  if(mode==="rims"){lines(ctx,b,model.rim,colors.rim);lines(ctx,b,model.j,colors.junction);}

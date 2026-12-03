@@ -1,5 +1,7 @@
 # Structural Lab research handoff
 
+The Phase 3.1 curve experiment rebuilt the scapula with 853 faces and the hip with 1,064 at the 2% cleanup setting. Four and two small rim/junction groups remain. Both preserved source homology and had zero detected crossings, while the first edge-on view lost about 10% of the original footprint. The viewer can isolate individual original groups and compare the same paths before and after fairing. [Interactive comparison](rim-network.html) · [Method and replay](../experiments/sheet_simplification/RIM-NETWORK.md)
+
 Phase 3.1 also tested enclosing boundaries. At 2%, quadric 3D contraction removed 67.7% of scapula faces and 50.9% of hip faces with full broad-view coverage and zero detected crossings. The rim and junction arcs changed. Read the [edge-on views and full benchmark](sheet-enclosure.html) and [methods and replay](../experiments/sheet_simplification/ENCLOSURE.md).
 
 Phase 3.1 compares four published approaches to simplifying an extracted sheet and a supplemental combination on the routed scapula and hip. The measurements include rim drift, junction correspondence, medial radius, crossings and face count at three tolerances. [Interactive results](phase3-1.html) · [Implementation provenance and replay](../experiments/sheet_simplification/README.md)

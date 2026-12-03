@@ -1,0 +1,3576 @@
+{
+  "bones": {
+    "scapula": {
+      "source_sha256": "220a7e409cd402e77d876ec610e9b78ac8402fa862a4e8be210c0e42747beb95",
+      "source": {
+        "rims": 1738,
+        "junctions": 1438,
+        "curve_components": 12,
+        "small_components": 11,
+        "edges_in_small": 34,
+        "largest_component_edges": 3142,
+        "pages": 297,
+        "top_page_area_fractions": [
+          0.9241842051472119,
+          0.0035022305237200563,
+          0.002621660614413545,
+          0.0022973621769345857,
+          0.0018904638399776046
+        ],
+        "length": 34.471430588304756,
+        "long_paths": 66,
+        "sharp_turns": 106,
+        "long_length": 3.408433942765714,
+        "faces": 4831
+      },
+      "original_faces": 4831,
+      "rows": [
+        {
+          "setting": 0.01,
+          "stage": {
+            "fins_first": 511,
+            "page_faces": 241,
+            "fins_last": 1,
+            "original_islands": [
+              {
+                "vertices": [
+                  138,
+                  139,
+                  151
+                ],
+                "span": 0.030849149524456436,
+                "status": "long in 3D"
+              },
+              {
+                "vertices": [
+                  236,
+                  237,
+                  238
+                ],
+                "span": 0.009460647627104343,
+                "status": "open rim only"
+              },
+              {
+                "vertices": [
+                  918,
+                  919,
+                  921
+                ],
+                "span": 0.028637995826630652,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  1403,
+                  1404,
+                  1422
+                ],
+                "span": 0.02968536496807085,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  1463,
+                  1469,
+                  1489
+                ],
+                "span": 0.0555956651191342,
+                "status": "long in 3D"
+              },
+              {
+                "vertices": [
+                  1471,
+                  1499,
+                  1513
+                ],
+                "span": 0.05357655116794143,
+                "status": "long in 3D"
+              },
+              {
+                "vertices": [
+                  1652,
+                  1653,
+                  1654,
+                  1655
+                ],
+                "span": 0.009922045955328524,
+                "status": "open rim only"
+              },
+              {
+                "vertices": [
+                  1861,
+                  1865,
+                  1866
+                ],
+                "span": 0.0288965231856221,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  1883,
+                  1884,
+                  1885
+                ],
+                "span": 0.0018980264910292979,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  2081,
+                  2085,
+                  2086
+                ],
+                "span": 0.07293591146001314,
+                "status": "long in 3D"
+              },
+              {
+                "vertices": [
+                  2185,
+                  2206,
+                  2207
+                ],
+                "span": 0.011475751377840071,
+                "status": "removed attached page"
+              }
+            ],
+            "coarse_islands": [
+              {
+                "vertices": [
+                  20,
+                  21,
+                  22
+                ],
+                "span": 0.007053123257929373,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  42,
+                  43,
+                  44
+                ],
+                "span": 0.018126959695874093,
+                "status": "outside tolerance"
+              },
+              {
+                "vertices": [
+                  142,
+                  149,
+                  235
+                ],
+                "span": 0.004422908302898693,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  144,
+                  145,
+                  146
+                ],
+                "span": 0.0094606476271041,
+                "status": "open rim only"
+              },
+              {
+                "vertices": [
+                  153,
+                  236,
+                  238
+                ],
+                "span": 0.012238416564651588,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  320,
+                  322,
+                  328
+                ],
+                "span": 0.034491239118592566,
+                "status": "long in 3D"
+              },
+              {
+                "vertices": [
+                  538,
+                  550,
+                  551
+                ],
+                "span": 0.01318036458352849,
+                "status": "open rim only"
+              },
+              {
+                "vertices": [
+                  768,
+                  769,
+                  772
+                ],
+                "span": 0.012976433645459568,
+                "status": "open rim only"
+              },
+              {
+                "vertices": [
+                  1056,
+                  1057,
+                  1058
+                ],
+                "span": 0.009922045955328303,
+                "status": "open rim only"
+              },
+              {
+                "vertices": [
+                  1100,
+                  1106,
+                  1107
+                ],
+                "span": 0.004872728890451998,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  1423,
+                  1440,
+                  1445,
+                  1446,
+                  1447
+                ],
+                "span": 0.018345877251489694,
+                "status": "removed attached page"
+              }
+            ],
+            "fair": {
+              "paths": 105,
+              "before_turns": 226,
+              "after_turns": 199,
+              "before_length": 10.17283438954965,
+              "after_length": 9.328490412269916,
+              "moved": 229,
+              "max_travel": 0.004500000000000027
+            },
+            "charts": 308,
+            "restored_charts": 114,
+            "curve_controls": 678,
+            "before_validation": 567,
+            "restored_source_faces": 2276,
+            "topology_fallback": false,
+            "paired": {
+              "old_edges": 191.0,
+              "new_edges": 191.0,
+              "old_turns": 40.0,
+              "new_turns": 40.0,
+              "old_length": 3.7248822185419597,
+              "new_length": 3.7248822185419597,
+              "paths": 50
+            },
+            "patch_fill_faces": 2797
+          },
+          "trim": {
+            "rims": 1069,
+            "junctions": 550,
+            "curve_components": 16,
+            "small_components": 12,
+            "edges_in_small": 43,
+            "largest_component_edges": 1527,
+            "pages": 35,
+            "top_page_area_fractions": [
+              0.9740163547208751,
+              0.004302756847540116,
+              0.004271318614996207,
+              0.0036967132762879924,
+              0.0031925690518117425
+            ],
+            "length": 16.15794958740843,
+            "long_paths": 105,
+            "sharp_turns": 310,
+            "long_length": 6.722452847607831,
+            "faces": 4073
+          },
+          "network": {
+            "rims": 493,
+            "junctions": 253,
+            "curve_components": 10,
+            "small_components": 7,
+            "edges_in_small": 21,
+            "largest_component_edges": 703,
+            "pages": 52,
+            "top_page_area_fractions": [
+              0.9686338798889439,
+              0.004383369602534477,
+              0.0032663243279487703,
+              0.0028205355899217415,
+              0.0019548151157795187
+            ],
+            "length": 12.363023572217921,
+            "long_paths": 76,
+            "sharp_turns": 84,
+            "long_length": 5.545093422599447,
+            "faces": 2744
+          },
+          "final": {
+            "rims": 492,
+            "junctions": 253,
+            "curve_components": 10,
+            "small_components": 7,
+            "edges_in_small": 21,
+            "largest_component_edges": 702,
+            "pages": 46,
+            "top_page_area_fractions": [
+              0.9763895603569539,
+              0.0032853636230641982,
+              0.0027804773128081253,
+              0.0021005178246185866,
+              0.001966209667620854
+            ],
+            "length": 12.362517590623272,
+            "long_paths": 76,
+            "sharp_turns": 84,
+            "long_length": 5.544587441004795,
+            "faces": 1473
+          },
+          "centres": 834,
+          "triangles": 1473,
+          "crossings": 0,
+          "abstract_betti": [
+            1,
+            0,
+            0
+          ],
+          "source_distance": 0.01647101236662134,
+          "extra_distance": 0.0081734906159164,
+          "radius": 0.012862945037376547,
+          "samples": 397447,
+          "views": [
+            {
+              "missing": 0.017087404295365333,
+              "added": 0.005179267303586882,
+              "openings": 1,
+              "largest_filled": 0.03461179949416041
+            },
+            {
+              "missing": 0.06899076306671137,
+              "added": 0.017687043140755566,
+              "openings": 1,
+              "largest_filled": 0.0
+            },
+            {
+              "missing": 0.029263570353299375,
+              "added": 0.008280352192720844,
+              "openings": 0,
+              "largest_filled": null
+            }
+          ],
+          "junction_edges": 253,
+          "free_edges": 0,
+          "isolated": 0,
+          "matched_arcs": null,
+          "sha256": "449a3c065eb45c13c0ea5500f432b95ace4e4594408167b73bc08b5e1e4aebd6"
+        },
+        {
+          "setting": 0.015,
+          "stage": {
+            "fins_first": 514,
+            "page_faces": 286,
+            "fins_last": 0,
+            "original_islands": [
+              {
+                "vertices": [
+                  138,
+                  139,
+                  151
+                ],
+                "span": 0.030849149524456436,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  236,
+                  237,
+                  238
+                ],
+                "span": 0.009460647627104343,
+                "status": "open rim only"
+              },
+              {
+                "vertices": [
+                  918,
+                  919,
+                  921
+                ],
+                "span": 0.028637995826630652,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  1403,
+                  1404,
+                  1422
+                ],
+                "span": 0.02968536496807085,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  1463,
+                  1469,
+                  1489
+                ],
+                "span": 0.0555956651191342,
+                "status": "long in 3D"
+              },
+              {
+                "vertices": [
+                  1471,
+                  1499,
+                  1513
+                ],
+                "span": 0.05357655116794143,
+                "status": "long in 3D"
+              },
+              {
+                "vertices": [
+                  1652,
+                  1653,
+                  1654,
+                  1655
+                ],
+                "span": 0.009922045955328524,
+                "status": "open rim only"
+              },
+              {
+                "vertices": [
+                  1861,
+                  1865,
+                  1866
+                ],
+                "span": 0.0288965231856221,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  1883,
+                  1884,
+                  1885
+                ],
+                "span": 0.0018980264910292979,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  2081,
+                  2085,
+                  2086
+                ],
+                "span": 0.07293591146001314,
+                "status": "long in 3D"
+              },
+              {
+                "vertices": [
+                  2185,
+                  2206,
+                  2207
+                ],
+                "span": 0.011475751377840071,
+                "status": "removed attached page"
+              }
+            ],
+            "coarse_islands": [
+              {
+                "vertices": [
+                  16,
+                  17,
+                  18
+                ],
+                "span": 0.007053123257929373,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  87,
+                  91,
+                  92
+                ],
+                "span": 0.016004078989087237,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  95,
+                  100,
+                  107,
+                  109,
+                  369
+                ],
+                "span": 0.049516533206018204,
+                "status": "long in 3D"
+              },
+              {
+                "vertices": [
+                  126,
+                  133,
+                  208
+                ],
+                "span": 0.004422908302898693,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  128,
+                  129,
+                  130
+                ],
+                "span": 0.0094606476271041,
+                "status": "open rim only"
+              },
+              {
+                "vertices": [
+                  137,
+                  209,
+                  211
+                ],
+                "span": 0.012238416564651588,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  273,
+                  325,
+                  326
+                ],
+                "span": 0.017312512129317954,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  290,
+                  327,
+                  328
+                ],
+                "span": 0.017376170954211265,
+                "status": "open rim only"
+              },
+              {
+                "vertices": [
+                  307,
+                  320,
+                  321
+                ],
+                "span": 0.013250340279782615,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  431,
+                  433,
+                  460,
+                  461
+                ],
+                "span": 0.022383140053123418,
+                "status": "replaced"
+              },
+              {
+                "vertices": [
+                  484,
+                  496,
+                  497
+                ],
+                "span": 0.01318036458352849,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  690,
+                  691,
+                  694
+                ],
+                "span": 0.012976433645459568,
+                "status": "open rim only"
+              },
+              {
+                "vertices": [
+                  898,
+                  1334,
+                  1339,
+                  1340,
+                  1341
+                ],
+                "span": 0.014962403745519347,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  961,
+                  962,
+                  963
+                ],
+                "span": 0.009922045955328303,
+                "status": "open rim only"
+              },
+              {
+                "vertices": [
+                  1002,
+                  1007,
+                  1008
+                ],
+                "span": 0.004872728890451998,
+                "status": "removed attached page"
+              }
+            ],
+            "fair": {
+              "paths": 83,
+              "before_turns": 180,
+              "after_turns": 162,
+              "before_length": 8.894305538451295,
+              "after_length": 8.119690288657521,
+              "moved": 170,
+              "max_travel": 0.006750000000000023
+            },
+            "charts": 224,
+            "restored_charts": 95,
+            "curve_controls": 510,
+            "before_validation": 389,
+            "restored_source_faces": 2195,
+            "topology_fallback": false,
+            "paired": {
+              "old_edges": 179.0,
+              "new_edges": 177.0,
+              "old_turns": 42.0,
+              "new_turns": 43.0,
+              "old_length": 3.8496211955521478,
+              "new_length": 3.8491937686156152,
+              "paths": 48
+            },
+            "patch_fill_faces": 2457
+          },
+          "trim": {
+            "rims": 1032,
+            "junctions": 525,
+            "curve_components": 19,
+            "small_components": 16,
+            "edges_in_small": 62,
+            "largest_component_edges": 1458,
+            "pages": 24,
+            "top_page_area_fractions": [
+              0.980842518705147,
+              0.004334461432070288,
+              0.0043027915489506005,
+              0.003723952268102946,
+              0.003216093289633697
+            ],
+            "length": 15.3463145465951,
+            "long_paths": 105,
+            "sharp_turns": 314,
+            "long_length": 6.762567005043764,
+            "faces": 4025
+          },
+          "network": {
+            "rims": 380,
+            "junctions": 170,
+            "curve_components": 7,
+            "small_components": 6,
+            "edges_in_small": 20,
+            "largest_component_edges": 530,
+            "pages": 30,
+            "top_page_area_fractions": [
+              0.9813306853564701,
+              0.0036847176560796838,
+              0.003292557062903833,
+              0.0019213821641322938,
+              0.00176362966855235
+            ],
+            "length": 9.966847541247514,
+            "long_paths": 77,
+            "sharp_turns": 74,
+            "long_length": 5.672455197229409,
+            "faces": 2524
+          },
+          "final": {
+            "rims": 374,
+            "junctions": 169,
+            "curve_components": 7,
+            "small_components": 6,
+            "edges_in_small": 20,
+            "largest_component_edges": 523,
+            "pages": 29,
+            "top_page_area_fractions": [
+              0.9842006612538886,
+              0.002909552046391548,
+              0.001981977464699084,
+              0.00193695108265926,
+              0.001777920321986115
+            ],
+            "length": 9.961948414471726,
+            "long_paths": 77,
+            "sharp_turns": 75,
+            "long_length": 5.671946844352423,
+            "faces": 1039
+          },
+          "centres": 605,
+          "triangles": 1039,
+          "crossings": 0,
+          "abstract_betti": [
+            1,
+            0,
+            0
+          ],
+          "source_distance": 0.01929088804306189,
+          "extra_distance": 0.008478480433599079,
+          "radius": 0.014697593567856548,
+          "samples": 391938,
+          "views": [
+            {
+              "missing": 0.020850618353696525,
+              "added": 0.0054318878972937626,
+              "openings": 1,
+              "largest_filled": 0.039100740607537744
+            },
+            {
+              "missing": 0.09155560219777564,
+              "added": 0.018082198165442497,
+              "openings": 1,
+              "largest_filled": 0.0
+            },
+            {
+              "missing": 0.038497399598268214,
+              "added": 0.007516863498091133,
+              "openings": 0,
+              "largest_filled": null
+            }
+          ],
+          "junction_edges": 169,
+          "free_edges": 0,
+          "isolated": 0,
+          "matched_arcs": null,
+          "sha256": "8607374b65d1f2fabb5c643bb5b46ddf7d3a633777f07c1946293c7e880e8f09"
+        },
+        {
+          "setting": 0.02,
+          "stage": {
+            "fins_first": 512,
+            "page_faces": 342,
+            "fins_last": 0,
+            "original_islands": [
+              {
+                "vertices": [
+                  138,
+                  139,
+                  151
+                ],
+                "span": 0.030849149524456436,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  236,
+                  237,
+                  238
+                ],
+                "span": 0.009460647627104343,
+                "status": "open rim only"
+              },
+              {
+                "vertices": [
+                  918,
+                  919,
+                  921
+                ],
+                "span": 0.028637995826630652,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  1403,
+                  1404,
+                  1422
+                ],
+                "span": 0.02968536496807085,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  1463,
+                  1469,
+                  1489
+                ],
+                "span": 0.0555956651191342,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  1471,
+                  1499,
+                  1513
+                ],
+                "span": 0.05357655116794143,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  1652,
+                  1653,
+                  1654,
+                  1655
+                ],
+                "span": 0.009922045955328524,
+                "status": "open rim only"
+              },
+              {
+                "vertices": [
+                  1861,
+                  1865,
+                  1866
+                ],
+                "span": 0.0288965231856221,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  1883,
+                  1884,
+                  1885
+                ],
+                "span": 0.0018980264910292979,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  2081,
+                  2085,
+                  2086
+                ],
+                "span": 0.07293591146001314,
+                "status": "long in 3D"
+              },
+              {
+                "vertices": [
+                  2185,
+                  2206,
+                  2207
+                ],
+                "span": 0.011475751377840071,
+                "status": "removed attached page"
+              }
+            ],
+            "coarse_islands": [
+              {
+                "vertices": [
+                  16,
+                  17,
+                  18
+                ],
+                "span": 0.007053123257929373,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  85,
+                  89,
+                  90
+                ],
+                "span": 0.016004078989087237,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  124,
+                  131,
+                  203
+                ],
+                "span": 0.004422908302898693,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  126,
+                  127,
+                  128
+                ],
+                "span": 0.0094606476271041,
+                "status": "open rim only"
+              },
+              {
+                "vertices": [
+                  135,
+                  204,
+                  206
+                ],
+                "span": 0.012238416564651588,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  267,
+                  319,
+                  320
+                ],
+                "span": 0.017312512129317954,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  284,
+                  321,
+                  322
+                ],
+                "span": 0.017376170954211265,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  301,
+                  314,
+                  315
+                ],
+                "span": 0.013250340279782615,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  441,
+                  684,
+                  686
+                ],
+                "span": 0.014013491433433299,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  442,
+                  633,
+                  634
+                ],
+                "span": 0.009066817543636217,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  471,
+                  483,
+                  484
+                ],
+                "span": 0.01318036458352849,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  667,
+                  668,
+                  671
+                ],
+                "span": 0.012976433645459568,
+                "status": "open rim only"
+              },
+              {
+                "vertices": [
+                  683,
+                  685,
+                  1325
+                ],
+                "span": 0.022709814074552793,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  876,
+                  1297,
+                  1302,
+                  1303,
+                  1304
+                ],
+                "span": 0.014962403745519347,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  904,
+                  905,
+                  906
+                ],
+                "span": 0.02335883575045632,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  934,
+                  935,
+                  936
+                ],
+                "span": 0.009922045955328303,
+                "status": "open rim only"
+              },
+              {
+                "vertices": [
+                  973,
+                  978,
+                  979
+                ],
+                "span": 0.004872728890451998,
+                "status": "removed attached page"
+              }
+            ],
+            "fair": {
+              "paths": 68,
+              "before_turns": 143,
+              "after_turns": 123,
+              "before_length": 7.597781095940747,
+              "after_length": 6.947042670818714,
+              "moved": 127,
+              "max_travel": 0.009000000000000029
+            },
+            "charts": 182,
+            "restored_charts": 89,
+            "curve_controls": 446,
+            "before_validation": 320,
+            "restored_source_faces": 2195,
+            "topology_fallback": false,
+            "paired": {
+              "old_edges": 160.0,
+              "new_edges": 159.0,
+              "old_turns": 41.0,
+              "new_turns": 42.0,
+              "old_length": 3.607416407971307,
+              "new_length": 3.607138005636328,
+              "paths": 39
+            },
+            "patch_fill_faces": 2367
+          },
+          "trim": {
+            "rims": 1015,
+            "junctions": 493,
+            "curve_components": 21,
+            "small_components": 18,
+            "edges_in_small": 67,
+            "largest_component_edges": 1410,
+            "pages": 23,
+            "top_page_area_fractions": [
+              0.99653739164143,
+              0.002308489733538563,
+              0.00022604942374944916,
+              0.00013057135334424382,
+              0.00012957341322550285
+            ],
+            "length": 14.43519638358543,
+            "long_paths": 93,
+            "sharp_turns": 296,
+            "long_length": 6.091819261055894,
+            "faces": 3969
+          },
+          "network": {
+            "rims": 327,
+            "junctions": 129,
+            "curve_components": 5,
+            "small_components": 4,
+            "edges_in_small": 12,
+            "largest_component_edges": 444,
+            "pages": 26,
+            "top_page_area_fractions": [
+              0.9832637034855766,
+              0.004243203524907604,
+              0.0037316799537015877,
+              0.0017180145738064437,
+              0.001613928314969528
+            ],
+            "length": 8.601938309715251,
+            "long_paths": 67,
+            "sharp_turns": 59,
+            "long_length": 5.247131492260942,
+            "faces": 2443
+          },
+          "final": {
+            "rims": 323,
+            "junctions": 129,
+            "curve_components": 5,
+            "small_components": 4,
+            "edges_in_small": 12,
+            "largest_component_edges": 440,
+            "pages": 26,
+            "top_page_area_fractions": [
+              0.9859055748917238,
+              0.0037612174688833057,
+              0.0021337054902411884,
+              0.0016331140335787992,
+              0.0012993191290575578
+            ],
+            "length": 8.601087737796101,
+            "long_paths": 67,
+            "sharp_turns": 60,
+            "long_length": 5.246853089925962,
+            "faces": 853
+          },
+          "centres": 510,
+          "triangles": 853,
+          "crossings": 0,
+          "abstract_betti": [
+            1,
+            0,
+            0
+          ],
+          "source_distance": 0.020245077045365774,
+          "extra_distance": 0.012018400462503827,
+          "radius": 0.014785040302882673,
+          "samples": 388024,
+          "views": [
+            {
+              "missing": 0.023648642793334156,
+              "added": 0.0051461564769836945,
+              "openings": 1,
+              "largest_filled": 0.05457054378145773
+            },
+            {
+              "missing": 0.1004130486177355,
+              "added": 0.021387303166106392,
+              "openings": 1,
+              "largest_filled": 0.0
+            },
+            {
+              "missing": 0.040326714489667174,
+              "added": 0.009861965108410057,
+              "openings": 0,
+              "largest_filled": null
+            }
+          ],
+          "junction_edges": 129,
+          "free_edges": 0,
+          "isolated": 0,
+          "matched_arcs": null,
+          "sha256": "52053fc89c173c0ba2dd4f60859df1c058c855c7f9930ad4d2e901ba65f76b64"
+        },
+        {
+          "setting": 0.035,
+          "stage": {
+            "fins_first": 511,
+            "page_faces": 346,
+            "fins_last": 0,
+            "original_islands": [
+              {
+                "vertices": [
+                  138,
+                  139,
+                  151
+                ],
+                "span": 0.030849149524456436,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  236,
+                  237,
+                  238
+                ],
+                "span": 0.009460647627104343,
+                "status": "open rim only"
+              },
+              {
+                "vertices": [
+                  918,
+                  919,
+                  921
+                ],
+                "span": 0.028637995826630652,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  1403,
+                  1404,
+                  1422
+                ],
+                "span": 0.02968536496807085,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  1463,
+                  1469,
+                  1489
+                ],
+                "span": 0.0555956651191342,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  1471,
+                  1499,
+                  1513
+                ],
+                "span": 0.05357655116794143,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  1652,
+                  1653,
+                  1654,
+                  1655
+                ],
+                "span": 0.009922045955328524,
+                "status": "open rim only"
+              },
+              {
+                "vertices": [
+                  1861,
+                  1865,
+                  1866
+                ],
+                "span": 0.0288965231856221,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  1883,
+                  1884,
+                  1885
+                ],
+                "span": 0.0018980264910292979,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  2081,
+                  2085,
+                  2086
+                ],
+                "span": 0.07293591146001314,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  2185,
+                  2206,
+                  2207
+                ],
+                "span": 0.011475751377840071,
+                "status": "removed attached page"
+              }
+            ],
+            "coarse_islands": [
+              {
+                "vertices": [
+                  15,
+                  16,
+                  17
+                ],
+                "span": 0.007053123257929373,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  83,
+                  87,
+                  88
+                ],
+                "span": 0.016004078989087237,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  119,
+                  126,
+                  199
+                ],
+                "span": 0.004422908302898693,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  121,
+                  122,
+                  123
+                ],
+                "span": 0.0094606476271041,
+                "status": "open rim only"
+              },
+              {
+                "vertices": [
+                  130,
+                  200,
+                  202
+                ],
+                "span": 0.012238416564651588,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  261,
+                  311,
+                  312
+                ],
+                "span": 0.017312512129317954,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  278,
+                  313,
+                  314
+                ],
+                "span": 0.017376170954211265,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  295,
+                  306,
+                  307
+                ],
+                "span": 0.013250340279782615,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  431,
+                  670,
+                  672
+                ],
+                "span": 0.014013491433433299,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  432,
+                  619,
+                  620
+                ],
+                "span": 0.009066817543636217,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  460,
+                  471,
+                  472
+                ],
+                "span": 0.01318036458352849,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  653,
+                  654,
+                  657
+                ],
+                "span": 0.012976433645459568,
+                "status": "open rim only"
+              },
+              {
+                "vertices": [
+                  669,
+                  671,
+                  1304
+                ],
+                "span": 0.022709814074552793,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  860,
+                  1277,
+                  1282,
+                  1283,
+                  1284
+                ],
+                "span": 0.014962403745519347,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  916,
+                  917,
+                  918
+                ],
+                "span": 0.009922045955328303,
+                "status": "open rim only"
+              },
+              {
+                "vertices": [
+                  954,
+                  959,
+                  960
+                ],
+                "span": 0.004872728890451998,
+                "status": "removed attached page"
+              }
+            ],
+            "fair": {
+              "paths": 60,
+              "before_turns": 131,
+              "after_turns": 126,
+              "before_length": 7.180679765959402,
+              "after_length": 6.46344588111559,
+              "moved": 93,
+              "max_travel": 0.015750000000000017
+            },
+            "charts": 173,
+            "restored_charts": 96,
+            "curve_controls": 423,
+            "before_validation": 259,
+            "restored_source_faces": 2252,
+            "topology_fallback": false,
+            "paired": {
+              "old_edges": 140.0,
+              "new_edges": 140.0,
+              "old_turns": 35.0,
+              "new_turns": 35.0,
+              "old_length": 3.3685161765018408,
+              "new_length": 3.3685161765018408,
+              "paths": 31
+            },
+            "patch_fill_faces": 2381
+          },
+          "trim": {
+            "rims": 1013,
+            "junctions": 491,
+            "curve_components": 21,
+            "small_components": 18,
+            "edges_in_small": 67,
+            "largest_component_edges": 1406,
+            "pages": 23,
+            "top_page_area_fractions": [
+              0.998381826940206,
+              0.00046191834117595735,
+              0.00022646780597968815,
+              0.00013081302055626925,
+              0.00012981323340600042
+            ],
+            "length": 14.340809330799445,
+            "long_paths": 93,
+            "sharp_turns": 295,
+            "long_length": 6.070992466244473,
+            "faces": 3965
+          },
+          "network": {
+            "rims": 312,
+            "junctions": 121,
+            "curve_components": 5,
+            "small_components": 4,
+            "edges_in_small": 12,
+            "largest_component_edges": 421,
+            "pages": 22,
+            "top_page_area_fractions": [
+              0.9921871265042728,
+              0.004735245974588156,
+              0.0010409385387031866,
+              0.0007104905017962097,
+              0.000623527138296809
+            ],
+            "length": 8.153460651982352,
+            "long_paths": 54,
+            "sharp_turns": 52,
+            "long_length": 4.871472164893714,
+            "faces": 2410
+          },
+          "final": {
+            "rims": 311,
+            "junctions": 121,
+            "curve_components": 5,
+            "small_components": 4,
+            "edges_in_small": 12,
+            "largest_component_edges": 420,
+            "pages": 21,
+            "top_page_area_fractions": [
+              0.9953142591936285,
+              0.0021299918339491475,
+              0.0008578169003633319,
+              0.0007220958128285797,
+              0.0004792388271204894
+            ],
+            "length": 8.152441021662833,
+            "long_paths": 54,
+            "sharp_turns": 52,
+            "long_length": 4.871472164893714,
+            "faces": 717
+          },
+          "centres": 441,
+          "triangles": 717,
+          "crossings": 0,
+          "abstract_betti": [
+            1,
+            0,
+            0
+          ],
+          "source_distance": 0.025581810588596578,
+          "extra_distance": 0.022106303974924555,
+          "radius": 0.021525924007532907,
+          "samples": 395937,
+          "views": [
+            {
+              "missing": 0.025732737554287052,
+              "added": 0.005448096842428275,
+              "openings": 1,
+              "largest_filled": 0.06735479454128386
+            },
+            {
+              "missing": 0.11228951111825666,
+              "added": 0.028203007307395646,
+              "openings": 1,
+              "largest_filled": 0.0006178315489939957
+            },
+            {
+              "missing": 0.03972614677811354,
+              "added": 0.01852635905854854,
+              "openings": 0,
+              "largest_filled": null
+            }
+          ],
+          "junction_edges": 121,
+          "free_edges": 0,
+          "isolated": 0,
+          "matched_arcs": null,
+          "sha256": "98e67d02cc986c346c9510f22332bfb94397004b55bc61e918975dc7482bf763"
+        },
+        {
+          "setting": 0.05,
+          "stage": {
+            "fins_first": 511,
+            "page_faces": 346,
+            "fins_last": 0,
+            "original_islands": [
+              {
+                "vertices": [
+                  138,
+                  139,
+                  151
+                ],
+                "span": 0.030849149524456436,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  236,
+                  237,
+                  238
+                ],
+                "span": 0.009460647627104343,
+                "status": "open rim only"
+              },
+              {
+                "vertices": [
+                  918,
+                  919,
+                  921
+                ],
+                "span": 0.028637995826630652,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  1403,
+                  1404,
+                  1422
+                ],
+                "span": 0.02968536496807085,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  1463,
+                  1469,
+                  1489
+                ],
+                "span": 0.0555956651191342,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  1471,
+                  1499,
+                  1513
+                ],
+                "span": 0.05357655116794143,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  1652,
+                  1653,
+                  1654,
+                  1655
+                ],
+                "span": 0.009922045955328524,
+                "status": "open rim only"
+              },
+              {
+                "vertices": [
+                  1861,
+                  1865,
+                  1866
+                ],
+                "span": 0.0288965231856221,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  1883,
+                  1884,
+                  1885
+                ],
+                "span": 0.0018980264910292979,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  2081,
+                  2085,
+                  2086
+                ],
+                "span": 0.07293591146001314,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  2185,
+                  2206,
+                  2207
+                ],
+                "span": 0.011475751377840071,
+                "status": "removed attached page"
+              }
+            ],
+            "coarse_islands": [
+              {
+                "vertices": [
+                  15,
+                  16,
+                  17
+                ],
+                "span": 0.007053123257929373,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  80,
+                  84,
+                  85
+                ],
+                "span": 0.016004078989087237,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  117,
+                  124,
+                  197
+                ],
+                "span": 0.004422908302898693,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  119,
+                  120,
+                  121
+                ],
+                "span": 0.0094606476271041,
+                "status": "open rim only"
+              },
+              {
+                "vertices": [
+                  128,
+                  198,
+                  200
+                ],
+                "span": 0.012238416564651588,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  259,
+                  309,
+                  310
+                ],
+                "span": 0.017312512129317954,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  276,
+                  311,
+                  312
+                ],
+                "span": 0.017376170954211265,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  293,
+                  304,
+                  305
+                ],
+                "span": 0.013250340279782615,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  429,
+                  665,
+                  667
+                ],
+                "span": 0.014013491433433299,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  430,
+                  615,
+                  616
+                ],
+                "span": 0.009066817543636217,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  457,
+                  468,
+                  469
+                ],
+                "span": 0.01318036458352849,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  649,
+                  650,
+                  653
+                ],
+                "span": 0.012976433645459568,
+                "status": "open rim only"
+              },
+              {
+                "vertices": [
+                  664,
+                  666,
+                  1298
+                ],
+                "span": 0.022709814074552793,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  854,
+                  1271,
+                  1276,
+                  1277,
+                  1278
+                ],
+                "span": 0.014962403745519347,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  910,
+                  911,
+                  912
+                ],
+                "span": 0.009922045955328303,
+                "status": "open rim only"
+              },
+              {
+                "vertices": [
+                  948,
+                  953,
+                  954
+                ],
+                "span": 0.004872728890451998,
+                "status": "removed attached page"
+              }
+            ],
+            "fair": {
+              "paths": 61,
+              "before_turns": 127,
+              "after_turns": 124,
+              "before_length": 7.243989207400737,
+              "after_length": 6.612478149205888,
+              "moved": 69,
+              "max_travel": 0.022500000000000013
+            },
+            "charts": 173,
+            "restored_charts": 93,
+            "curve_controls": 417,
+            "before_validation": 240,
+            "restored_source_faces": 2250,
+            "topology_fallback": false,
+            "paired": {
+              "old_edges": 140.0,
+              "new_edges": 140.0,
+              "old_turns": 37.0,
+              "new_turns": 37.0,
+              "old_length": 3.4778670100364772,
+              "new_length": 3.4778670100364772,
+              "paths": 32
+            },
+            "patch_fill_faces": 2371
+          },
+          "trim": {
+            "rims": 1013,
+            "junctions": 491,
+            "curve_components": 21,
+            "small_components": 18,
+            "edges_in_small": 67,
+            "largest_component_edges": 1406,
+            "pages": 23,
+            "top_page_area_fractions": [
+              0.998381826940206,
+              0.00046191834117595735,
+              0.00022646780597968815,
+              0.00013081302055626925,
+              0.00012981323340600042
+            ],
+            "length": 14.340809330799445,
+            "long_paths": 93,
+            "sharp_turns": 295,
+            "long_length": 6.070992466244473,
+            "faces": 3965
+          },
+          "network": {
+            "rims": 307,
+            "junctions": 120,
+            "curve_components": 5,
+            "small_components": 4,
+            "edges_in_small": 12,
+            "largest_component_edges": 415,
+            "pages": 26,
+            "top_page_area_fractions": [
+              0.9281491081261972,
+              0.06262524671490106,
+              0.004692878387479195,
+              0.0009587667837781292,
+              0.0007334966530463808
+            ],
+            "length": 8.24508231964851,
+            "long_paths": 60,
+            "sharp_turns": 58,
+            "long_length": 5.244251729977967,
+            "faces": 2402
+          },
+          "final": {
+            "rims": 306,
+            "junctions": 120,
+            "curve_components": 5,
+            "small_components": 4,
+            "edges_in_small": 12,
+            "largest_component_edges": 414,
+            "pages": 26,
+            "top_page_area_fractions": [
+              0.9335391416790872,
+              0.05961322625731052,
+              0.0021065575952522553,
+              0.0009724072153795744,
+              0.0007439321532066403
+            ],
+            "length": 8.244062689328993,
+            "long_paths": 60,
+            "sharp_turns": 58,
+            "long_length": 5.244251729977967,
+            "faces": 641
+          },
+          "centres": 401,
+          "triangles": 641,
+          "crossings": 0,
+          "abstract_betti": [
+            1,
+            0,
+            0
+          ],
+          "source_distance": 0.0283185455453386,
+          "extra_distance": 0.017936908879547065,
+          "radius": 0.02449090707620337,
+          "samples": 391459,
+          "views": [
+            {
+              "missing": 0.021404606293239443,
+              "added": 0.0057706706113457825,
+              "openings": 1,
+              "largest_filled": 0.06735479454128386
+            },
+            {
+              "missing": 0.10338492613862084,
+              "added": 0.026702322915921933,
+              "openings": 1,
+              "largest_filled": 0.0
+            },
+            {
+              "missing": 0.03279400991046732,
+              "added": 0.013353306883459554,
+              "openings": 0,
+              "largest_filled": null
+            }
+          ],
+          "junction_edges": 120,
+          "free_edges": 0,
+          "isolated": 0,
+          "matched_arcs": null,
+          "sha256": "74a019563277bd4a403897189ff91b0665b7c5f44a3be2efd1fbeda92664e55b"
+        }
+      ]
+    },
+    "pelvis": {
+      "source_sha256": "876d9089c7f808d87efc2b44caa33a8eb4acfb989de30beec13b32217d42a986",
+      "source": {
+        "rims": 1743,
+        "junctions": 1722,
+        "curve_components": 13,
+        "small_components": 12,
+        "edges_in_small": 40,
+        "largest_component_edges": 3425,
+        "pages": 325,
+        "top_page_area_fractions": [
+          0.8786255674443307,
+          0.005886035873100343,
+          0.005850923928679289,
+          0.004361378295262644,
+          0.004313552009676071
+        ],
+        "length": 44.75871072772905,
+        "long_paths": 124,
+        "sharp_turns": 122,
+        "long_length": 6.388774040837724,
+        "faces": 4871
+      },
+      "original_faces": 4871,
+      "rows": [
+        {
+          "setting": 0.01,
+          "stage": {
+            "fins_first": 580,
+            "page_faces": 170,
+            "fins_last": 0,
+            "original_islands": [
+              {
+                "vertices": [
+                  142,
+                  146,
+                  157,
+                  158
+                ],
+                "span": 0.029423100892244734,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  261,
+                  265,
+                  266
+                ],
+                "span": 0.0435794225951841,
+                "status": "long in 3D"
+              },
+              {
+                "vertices": [
+                  415,
+                  416,
+                  421,
+                  423
+                ],
+                "span": 0.06714583205962531,
+                "status": "long in 3D"
+              },
+              {
+                "vertices": [
+                  464,
+                  498,
+                  505
+                ],
+                "span": 0.034650463574638024,
+                "status": "long in 3D"
+              },
+              {
+                "vertices": [
+                  594,
+                  596,
+                  597
+                ],
+                "span": 0.04536645827551063,
+                "status": "long in 3D"
+              },
+              {
+                "vertices": [
+                  606,
+                  607,
+                  608
+                ],
+                "span": 0.03527525603610062,
+                "status": "long in 3D"
+              },
+              {
+                "vertices": [
+                  708,
+                  728,
+                  733
+                ],
+                "span": 0.02070945418204535,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  749,
+                  1647,
+                  1670
+                ],
+                "span": 0.01293626865963905,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  760,
+                  761,
+                  766
+                ],
+                "span": 0.009196964148030718,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  763,
+                  764,
+                  771
+                ],
+                "span": 0.024747093086796314,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  926,
+                  949,
+                  955
+                ],
+                "span": 0.01915986944950621,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  956,
+                  958,
+                  990
+                ],
+                "span": 0.06035071831239943,
+                "status": "long in 3D"
+              }
+            ],
+            "coarse_islands": [
+              {
+                "vertices": [
+                  30,
+                  65,
+                  87,
+                  101
+                ],
+                "span": 0.03994174240554209,
+                "status": "long in 3D"
+              },
+              {
+                "vertices": [
+                  293,
+                  294,
+                  295
+                ],
+                "span": 0.007106948037828672,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  685,
+                  686,
+                  687
+                ],
+                "span": 0.03137524558087409,
+                "status": "long in 3D"
+              },
+              {
+                "vertices": [
+                  725,
+                  726,
+                  759,
+                  1292
+                ],
+                "span": 0.02464031064633248,
+                "status": "non-disk attachment"
+              },
+              {
+                "vertices": [
+                  727,
+                  799,
+                  1296
+                ],
+                "span": 0.02813002761502674,
+                "status": "non-disk attachment"
+              },
+              {
+                "vertices": [
+                  785,
+                  786,
+                  1302
+                ],
+                "span": 0.018433917288323373,
+                "status": "open rim only"
+              },
+              {
+                "vertices": [
+                  807,
+                  808,
+                  810
+                ],
+                "span": 0.01587824036726613,
+                "status": "open rim only"
+              },
+              {
+                "vertices": [
+                  949,
+                  950,
+                  951
+                ],
+                "span": 0.0140509627263329,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  1295,
+                  1299,
+                  1316
+                ],
+                "span": 0.02679915245339941,
+                "status": "outside tolerance"
+              }
+            ],
+            "fair": {
+              "paths": 150,
+              "before_turns": 335,
+              "after_turns": 281,
+              "before_length": 15.535957723470021,
+              "after_length": 14.253102936912725,
+              "moved": 323,
+              "max_travel": 0.004500000000000027
+            },
+            "charts": 424,
+            "restored_charts": 143,
+            "curve_controls": 775,
+            "before_validation": 706,
+            "restored_source_faces": 1810,
+            "topology_fallback": false,
+            "paired": {
+              "old_edges": 253.0,
+              "new_edges": 242.0,
+              "old_turns": 70.0,
+              "new_turns": 71.0,
+              "old_length": 5.622283727659406,
+              "new_length": 5.621177070487044,
+              "paths": 82
+            },
+            "patch_fill_faces": 2747
+          },
+          "trim": {
+            "rims": 1031,
+            "junctions": 805,
+            "curve_components": 10,
+            "small_components": 9,
+            "edges_in_small": 37,
+            "largest_component_edges": 1799,
+            "pages": 37,
+            "top_page_area_fractions": [
+              0.9409674077961832,
+              0.008542562911328638,
+              0.008160729115456372,
+              0.006309265240369555,
+              0.004070226156734953
+            ],
+            "length": 22.140887217171446,
+            "long_paths": 153,
+            "sharp_turns": 304,
+            "long_length": 9.667305011474008,
+            "faces": 4115
+          },
+          "network": {
+            "rims": 577,
+            "junctions": 400,
+            "curve_components": 8,
+            "small_components": 7,
+            "edges_in_small": 23,
+            "largest_component_edges": 954,
+            "pages": 59,
+            "top_page_area_fractions": [
+              0.9223869790425739,
+              0.009075009491125033,
+              0.0063651890297849335,
+              0.006205619405219737,
+              0.004302955494534952
+            ],
+            "length": 17.789356935381182,
+            "long_paths": 125,
+            "sharp_turns": 110,
+            "long_length": 8.247277634013678,
+            "faces": 2637
+          },
+          "final": {
+            "rims": 563,
+            "junctions": 398,
+            "curve_components": 8,
+            "small_components": 7,
+            "edges_in_small": 23,
+            "largest_component_edges": 938,
+            "pages": 57,
+            "top_page_area_fractions": [
+              0.9325615552605593,
+              0.007235571617793258,
+              0.006387528489216651,
+              0.004451153210154915,
+              0.0035552594251250787
+            ],
+            "length": 17.786158913300802,
+            "long_paths": 125,
+            "sharp_turns": 111,
+            "long_length": 8.246170976841318,
+            "faces": 1869
+          },
+          "centres": 975,
+          "triangles": 1869,
+          "crossings": 0,
+          "abstract_betti": [
+            1,
+            1,
+            0
+          ],
+          "source_distance": 0.016328073053640865,
+          "extra_distance": 0.010636782211420755,
+          "radius": 0.012561260672215207,
+          "samples": 462305,
+          "views": [
+            {
+              "missing": 0.021288835003792795,
+              "added": 0.00858201857607593,
+              "openings": 1,
+              "largest_filled": 0.0642555845890036
+            },
+            {
+              "missing": 0.0695328022301153,
+              "added": 0.015293918519426936,
+              "openings": 3,
+              "largest_filled": 0.05031492807886723
+            },
+            {
+              "missing": 0.04407052058955165,
+              "added": 0.015239977104158264,
+              "openings": 1,
+              "largest_filled": 0.04941596413471683
+            }
+          ],
+          "junction_edges": 398,
+          "free_edges": 0,
+          "isolated": 0,
+          "matched_arcs": null,
+          "sha256": "5c085cac7245634554c1f05e174ebbcdda2901aef0318ac562690ef460e472bb"
+        },
+        {
+          "setting": 0.015,
+          "stage": {
+            "fins_first": 582,
+            "page_faces": 220,
+            "fins_last": 0,
+            "original_islands": [
+              {
+                "vertices": [
+                  142,
+                  146,
+                  157,
+                  158
+                ],
+                "span": 0.029423100892244734,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  261,
+                  265,
+                  266
+                ],
+                "span": 0.0435794225951841,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  415,
+                  416,
+                  421,
+                  423
+                ],
+                "span": 0.06714583205962531,
+                "status": "long in 3D"
+              },
+              {
+                "vertices": [
+                  464,
+                  498,
+                  505
+                ],
+                "span": 0.034650463574638024,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  594,
+                  596,
+                  597
+                ],
+                "span": 0.04536645827551063,
+                "status": "long in 3D"
+              },
+              {
+                "vertices": [
+                  606,
+                  607,
+                  608
+                ],
+                "span": 0.03527525603610062,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  708,
+                  728,
+                  733
+                ],
+                "span": 0.02070945418204535,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  749,
+                  1647,
+                  1670
+                ],
+                "span": 0.01293626865963905,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  760,
+                  761,
+                  766
+                ],
+                "span": 0.009196964148030718,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  763,
+                  764,
+                  771
+                ],
+                "span": 0.024747093086796314,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  926,
+                  949,
+                  955
+                ],
+                "span": 0.01915986944950621,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  956,
+                  958,
+                  990
+                ],
+                "span": 0.06035071831239943,
+                "status": "long in 3D"
+              }
+            ],
+            "coarse_islands": [
+              {
+                "vertices": [
+                  72,
+                  75,
+                  83
+                ],
+                "span": 0.03508533357269833,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  85,
+                  86,
+                  894
+                ],
+                "span": 0.035384602828992785,
+                "status": "other curves in neighborhood"
+              },
+              {
+                "vertices": [
+                  260,
+                  261,
+                  262
+                ],
+                "span": 0.007106948037828672,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  406,
+                  407,
+                  408
+                ],
+                "span": 0.013054175131900539,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  703,
+                  704,
+                  1160
+                ],
+                "span": 0.018433917288323373,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  723,
+                  724,
+                  726
+                ],
+                "span": 0.01587824036726613,
+                "status": "open rim only"
+              },
+              {
+                "vertices": [
+                  850,
+                  851,
+                  852
+                ],
+                "span": 0.0140509627263329,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  864,
+                  868,
+                  869
+                ],
+                "span": 0.010425025105444158,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  1155,
+                  1157,
+                  1175
+                ],
+                "span": 0.02679915245339941,
+                "status": "replaced"
+              }
+            ],
+            "fair": {
+              "paths": 123,
+              "before_turns": 257,
+              "after_turns": 217,
+              "before_length": 13.122321797709787,
+              "after_length": 11.935498623793436,
+              "moved": 212,
+              "max_travel": 0.006750000000000023
+            },
+            "charts": 325,
+            "restored_charts": 129,
+            "curve_controls": 594,
+            "before_validation": 515,
+            "restored_source_faces": 1779,
+            "topology_fallback": false,
+            "paired": {
+              "old_edges": 186.0,
+              "new_edges": 182.0,
+              "old_turns": 57.0,
+              "new_turns": 58.0,
+              "old_length": 4.6183188343170025,
+              "new_length": 4.616924908684696,
+              "paths": 63
+            },
+            "patch_fill_faces": 2318
+          },
+          "trim": {
+            "rims": 990,
+            "junctions": 770,
+            "curve_components": 11,
+            "small_components": 10,
+            "edges_in_small": 37,
+            "largest_component_edges": 1723,
+            "pages": 23,
+            "top_page_area_fractions": [
+              0.9556713887108964,
+              0.008682729568392668,
+              0.006412787874788802,
+              0.006327688808180027,
+              0.004137010563218813
+            ],
+            "length": 20.841679630281888,
+            "long_paths": 146,
+            "sharp_turns": 296,
+            "long_length": 9.30388523050768,
+            "faces": 4060
+          },
+          "network": {
+            "rims": 442,
+            "junctions": 286,
+            "curve_components": 3,
+            "small_components": 2,
+            "edges_in_small": 6,
+            "largest_component_edges": 722,
+            "pages": 49,
+            "top_page_area_fractions": [
+              0.9067475149408004,
+              0.010790904091345754,
+              0.010070995530512843,
+              0.008786819921145002,
+              0.008292375025469312
+            ],
+            "length": 14.993038160203366,
+            "long_paths": 120,
+            "sharp_turns": 92,
+            "long_length": 8.123143987124312,
+            "faces": 2328
+          },
+          "final": {
+            "rims": 433,
+            "junctions": 285,
+            "curve_components": 3,
+            "small_components": 2,
+            "edges_in_small": 6,
+            "largest_component_edges": 712,
+            "pages": 50,
+            "top_page_area_fractions": [
+              0.9157713551195977,
+              0.010629502641697654,
+              0.008664101703359314,
+              0.008022038463668503,
+              0.008000445532752752
+            ],
+            "length": 14.98814526302307,
+            "long_paths": 120,
+            "sharp_turns": 93,
+            "long_length": 8.12156912678268,
+            "faces": 1320
+          },
+          "centres": 703,
+          "triangles": 1320,
+          "crossings": 0,
+          "abstract_betti": [
+            1,
+            1,
+            0
+          ],
+          "source_distance": 0.02830359682909162,
+          "extra_distance": 0.012773309476634588,
+          "radius": 0.026375839142872372,
+          "samples": 450256,
+          "views": [
+            {
+              "missing": 0.0262111769264773,
+              "added": 0.01371081940807302,
+              "openings": 1,
+              "largest_filled": 0.13873096233302892
+            },
+            {
+              "missing": 0.09029956676450727,
+              "added": 0.020909857273112963,
+              "openings": 3,
+              "largest_filled": 0.08955467228278396
+            },
+            {
+              "missing": 0.07134543556909234,
+              "added": 0.0267524782635556,
+              "openings": 1,
+              "largest_filled": 0.10002734776365702
+            }
+          ],
+          "junction_edges": 285,
+          "free_edges": 0,
+          "isolated": 0,
+          "matched_arcs": null,
+          "sha256": "077626c6c9dacbcaa4bec8a8d7be7811bf67be8e5c81d32a1efb0d1eb931fccc"
+        },
+        {
+          "setting": 0.02,
+          "stage": {
+            "fins_first": 581,
+            "page_faces": 277,
+            "fins_last": 0,
+            "original_islands": [
+              {
+                "vertices": [
+                  142,
+                  146,
+                  157,
+                  158
+                ],
+                "span": 0.029423100892244734,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  261,
+                  265,
+                  266
+                ],
+                "span": 0.0435794225951841,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  415,
+                  416,
+                  421,
+                  423
+                ],
+                "span": 0.06714583205962531,
+                "status": "long in 3D"
+              },
+              {
+                "vertices": [
+                  464,
+                  498,
+                  505
+                ],
+                "span": 0.034650463574638024,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  594,
+                  596,
+                  597
+                ],
+                "span": 0.04536645827551063,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  606,
+                  607,
+                  608
+                ],
+                "span": 0.03527525603610062,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  708,
+                  728,
+                  733
+                ],
+                "span": 0.02070945418204535,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  749,
+                  1647,
+                  1670
+                ],
+                "span": 0.01293626865963905,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  760,
+                  761,
+                  766
+                ],
+                "span": 0.009196964148030718,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  763,
+                  764,
+                  771
+                ],
+                "span": 0.024747093086796314,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  926,
+                  949,
+                  955
+                ],
+                "span": 0.01915986944950621,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  956,
+                  958,
+                  990
+                ],
+                "span": 0.06035071831239943,
+                "status": "long in 3D"
+              }
+            ],
+            "coarse_islands": [
+              {
+                "vertices": [
+                  73,
+                  74,
+                  849
+                ],
+                "span": 0.035384602828992785,
+                "status": "other curves in neighborhood"
+              },
+              {
+                "vertices": [
+                  241,
+                  242,
+                  243
+                ],
+                "span": 0.007106948037828672,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  383,
+                  384,
+                  385
+                ],
+                "span": 0.013054175131900539,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  668,
+                  669,
+                  1106
+                ],
+                "span": 0.017889359581545656,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  684,
+                  685,
+                  687
+                ],
+                "span": 0.01587824036726613,
+                "status": "open rim only"
+              },
+              {
+                "vertices": [
+                  806,
+                  807,
+                  808
+                ],
+                "span": 0.0140509627263329,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  820,
+                  825,
+                  826
+                ],
+                "span": 0.010425025105444158,
+                "status": "removed attached page"
+              }
+            ],
+            "fair": {
+              "paths": 104,
+              "before_turns": 215,
+              "after_turns": 183,
+              "before_length": 11.473552878684108,
+              "after_length": 10.5326390197934,
+              "moved": 127,
+              "max_travel": 0.009000000000000025
+            },
+            "charts": 282,
+            "restored_charts": 135,
+            "curve_controls": 514,
+            "before_validation": 435,
+            "restored_source_faces": 1769,
+            "topology_fallback": false,
+            "paired": {
+              "old_edges": 152.0,
+              "new_edges": 145.0,
+              "old_turns": 46.0,
+              "new_turns": 46.0,
+              "old_length": 4.1122167193543,
+              "new_length": 4.111881475642117,
+              "paths": 47
+            },
+            "patch_fill_faces": 2118
+          },
+          "trim": {
+            "rims": 980,
+            "junctions": 736,
+            "curve_components": 10,
+            "small_components": 9,
+            "edges_in_small": 31,
+            "largest_component_edges": 1685,
+            "pages": 21,
+            "top_page_area_fractions": [
+              0.9697051007663237,
+              0.008810232523966477,
+              0.006506957502100462,
+              0.0064206087843970945,
+              0.0036017695974614695
+            ],
+            "length": 20.058908333047548,
+            "long_paths": 141,
+            "sharp_turns": 291,
+            "long_length": 9.038400382407753,
+            "faces": 4003
+          },
+          "network": {
+            "rims": 385,
+            "junctions": 240,
+            "curve_components": 3,
+            "small_components": 2,
+            "edges_in_small": 6,
+            "largest_component_edges": 619,
+            "pages": 42,
+            "top_page_area_fractions": [
+              0.9367378816210077,
+              0.011607471255605016,
+              0.009142521302695517,
+              0.007485260172441158,
+              0.004953337411543008
+            ],
+            "length": 13.212977654192908,
+            "long_paths": 97,
+            "sharp_turns": 70,
+            "long_length": 7.1193718409350355,
+            "faces": 2213
+          },
+          "final": {
+            "rims": 376,
+            "junctions": 240,
+            "curve_components": 3,
+            "small_components": 2,
+            "edges_in_small": 6,
+            "largest_component_edges": 610,
+            "pages": 41,
+            "top_page_area_fractions": [
+              0.9605563287635991,
+              0.0074684339502460945,
+              0.004850308594391199,
+              0.004324224311904828,
+              0.0030004028585156124
+            ],
+            "length": 13.211053311165216,
+            "long_paths": 97,
+            "sharp_turns": 70,
+            "long_length": 7.119036597222855,
+            "faces": 1064
+          },
+          "centres": 575,
+          "triangles": 1064,
+          "crossings": 0,
+          "abstract_betti": [
+            1,
+            1,
+            0
+          ],
+          "source_distance": 0.028132667385154235,
+          "extra_distance": 0.015648055247894935,
+          "radius": 0.026450429812049696,
+          "samples": 440828,
+          "views": [
+            {
+              "missing": 0.03495114444726458,
+              "added": 0.016736552250085558,
+              "openings": 1,
+              "largest_filled": 0.1903480512898622
+            },
+            {
+              "missing": 0.0990900977327247,
+              "added": 0.02163168988030986,
+              "openings": 3,
+              "largest_filled": 0.10827667879407953
+            },
+            {
+              "missing": 0.07862420661595165,
+              "added": 0.03757105094451822,
+              "openings": 1,
+              "largest_filled": 0.15825657632865697
+            }
+          ],
+          "junction_edges": 240,
+          "free_edges": 0,
+          "isolated": 0,
+          "matched_arcs": null,
+          "sha256": "3938a2c8ed638556e875ac748ff6e11eed36a92c5285554199b7050bf624f03b"
+        },
+        {
+          "setting": 0.035,
+          "stage": {
+            "fins_first": 579,
+            "page_faces": 379,
+            "fins_last": 0,
+            "original_islands": [
+              {
+                "vertices": [
+                  142,
+                  146,
+                  157,
+                  158
+                ],
+                "span": 0.029423100892244734,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  261,
+                  265,
+                  266
+                ],
+                "span": 0.0435794225951841,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  415,
+                  416,
+                  421,
+                  423
+                ],
+                "span": 0.06714583205962531,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  464,
+                  498,
+                  505
+                ],
+                "span": 0.034650463574638024,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  594,
+                  596,
+                  597
+                ],
+                "span": 0.04536645827551063,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  606,
+                  607,
+                  608
+                ],
+                "span": 0.03527525603610062,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  708,
+                  728,
+                  733
+                ],
+                "span": 0.02070945418204535,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  749,
+                  1647,
+                  1670
+                ],
+                "span": 0.01293626865963905,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  760,
+                  761,
+                  766
+                ],
+                "span": 0.009196964148030718,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  763,
+                  764,
+                  771
+                ],
+                "span": 0.024747093086796314,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  926,
+                  949,
+                  955
+                ],
+                "span": 0.01915986944950621,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  956,
+                  958,
+                  990
+                ],
+                "span": 0.06035071831239943,
+                "status": "removed attached page"
+              }
+            ],
+            "coarse_islands": [
+              {
+                "vertices": [
+                  57,
+                  425,
+                  426
+                ],
+                "span": 0.022492578745531303,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  88,
+                  89,
+                  98
+                ],
+                "span": 0.018320939768461386,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  235,
+                  236,
+                  237
+                ],
+                "span": 0.007106948037828672,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  374,
+                  375,
+                  376
+                ],
+                "span": 0.013054175131900539,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  598,
+                  625,
+                  1013
+                ],
+                "span": 0.01771297519073726,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  611,
+                  621,
+                  623,
+                  629
+                ],
+                "span": 0.05209534697820776,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  642,
+                  643,
+                  1061
+                ],
+                "span": 0.017889359581545656,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  658,
+                  659,
+                  661
+                ],
+                "span": 0.01587824036726613,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  769,
+                  770,
+                  771
+                ],
+                "span": 0.0140509627263329,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  783,
+                  788,
+                  789
+                ],
+                "span": 0.010425025105444158,
+                "status": "removed attached page"
+              }
+            ],
+            "fair": {
+              "paths": 79,
+              "before_turns": 167,
+              "after_turns": 155,
+              "before_length": 9.208634085439893,
+              "after_length": 8.524073124260843,
+              "moved": 71,
+              "max_travel": 0.015750000000000017
+            },
+            "charts": 234,
+            "restored_charts": 112,
+            "curve_controls": 420,
+            "before_validation": 316,
+            "restored_source_faces": 1635,
+            "topology_fallback": false,
+            "paired": {
+              "old_edges": 125.0,
+              "new_edges": 115.0,
+              "old_turns": 41.0,
+              "new_turns": 40.0,
+              "old_length": 3.6214763074471663,
+              "new_length": 3.604654539644715,
+              "paths": 38
+            },
+            "patch_fill_faces": 1882
+          },
+          "trim": {
+            "rims": 944,
+            "junctions": 692,
+            "curve_components": 13,
+            "small_components": 9,
+            "edges_in_small": 29,
+            "largest_component_edges": 1559,
+            "pages": 19,
+            "top_page_area_fractions": [
+              0.9985463731655,
+              0.0001997639372801351,
+              0.00018897268094463266,
+              0.00018052269220956068,
+              0.00016903908081573725
+            ],
+            "length": 18.65633190646982,
+            "long_paths": 126,
+            "sharp_turns": 274,
+            "long_length": 8.206581905656623,
+            "faces": 3901
+          },
+          "network": {
+            "rims": 334,
+            "junctions": 187,
+            "curve_components": 3,
+            "small_components": 0,
+            "edges_in_small": 0,
+            "largest_component_edges": 501,
+            "pages": 37,
+            "top_page_area_fractions": [
+              0.9793039535339053,
+              0.00418277925306735,
+              0.0034072354654450378,
+              0.0030520373534330173,
+              0.0019899299581290887
+            ],
+            "length": 11.186019659454368,
+            "long_paths": 78,
+            "sharp_turns": 60,
+            "long_length": 6.185657015267898,
+            "faces": 2084
+          },
+          "final": {
+            "rims": 322,
+            "junctions": 187,
+            "curve_components": 3,
+            "small_components": 0,
+            "edges_in_small": 0,
+            "largest_component_edges": 490,
+            "pages": 35,
+            "top_page_area_fractions": [
+              0.9815879647707345,
+              0.004218890692247485,
+              0.003408397776825672,
+              0.00303154673657972,
+              0.0017573253231492937
+            ],
+            "length": 11.167548962438692,
+            "long_paths": 78,
+            "sharp_turns": 59,
+            "long_length": 6.168835247465446,
+            "faces": 782
+          },
+          "centres": 439,
+          "triangles": 782,
+          "crossings": 0,
+          "abstract_betti": [
+            1,
+            1,
+            0
+          ],
+          "source_distance": 0.03441397831018061,
+          "extra_distance": 0.02141648702941937,
+          "radius": 0.03071704291661212,
+          "samples": 445623,
+          "views": [
+            {
+              "missing": 0.030926832340731996,
+              "added": 0.02773452666456686,
+              "openings": 1,
+              "largest_filled": 0.3324381785737536
+            },
+            {
+              "missing": 0.10360400118243414,
+              "added": 0.037681290925654115,
+              "openings": 3,
+              "largest_filled": 0.24003541263558537
+            },
+            {
+              "missing": 0.0954368712251937,
+              "added": 0.062062647087045834,
+              "openings": 1,
+              "largest_filled": 0.28586891919394775
+            }
+          ],
+          "junction_edges": 187,
+          "free_edges": 0,
+          "isolated": 0,
+          "matched_arcs": null,
+          "sha256": "04e1f9a62804549d9eae30f30534e068687f2538a8fcf69859bc5bab9d233c98"
+        },
+        {
+          "setting": 0.05,
+          "stage": {
+            "fins_first": 579,
+            "page_faces": 379,
+            "fins_last": 0,
+            "original_islands": [
+              {
+                "vertices": [
+                  142,
+                  146,
+                  157,
+                  158
+                ],
+                "span": 0.029423100892244734,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  261,
+                  265,
+                  266
+                ],
+                "span": 0.0435794225951841,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  415,
+                  416,
+                  421,
+                  423
+                ],
+                "span": 0.06714583205962531,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  464,
+                  498,
+                  505
+                ],
+                "span": 0.034650463574638024,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  594,
+                  596,
+                  597
+                ],
+                "span": 0.04536645827551063,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  606,
+                  607,
+                  608
+                ],
+                "span": 0.03527525603610062,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  708,
+                  728,
+                  733
+                ],
+                "span": 0.02070945418204535,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  749,
+                  1647,
+                  1670
+                ],
+                "span": 0.01293626865963905,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  760,
+                  761,
+                  766
+                ],
+                "span": 0.009196964148030718,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  763,
+                  764,
+                  771
+                ],
+                "span": 0.024747093086796314,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  926,
+                  949,
+                  955
+                ],
+                "span": 0.01915986944950621,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  956,
+                  958,
+                  990
+                ],
+                "span": 0.06035071831239943,
+                "status": "removed attached page"
+              }
+            ],
+            "coarse_islands": [
+              {
+                "vertices": [
+                  56,
+                  419,
+                  420
+                ],
+                "span": 0.022492578745531303,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  88,
+                  89,
+                  98
+                ],
+                "span": 0.018320939768461386,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  234,
+                  235,
+                  236
+                ],
+                "span": 0.007106948037828672,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  369,
+                  370,
+                  371
+                ],
+                "span": 0.013054175131900539,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  587,
+                  614,
+                  1000
+                ],
+                "span": 0.01771297519073726,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  600,
+                  610,
+                  612,
+                  618
+                ],
+                "span": 0.05209534697820776,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  631,
+                  632,
+                  1047
+                ],
+                "span": 0.017889359581545656,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  647,
+                  648,
+                  650
+                ],
+                "span": 0.01587824036726613,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  756,
+                  757,
+                  758
+                ],
+                "span": 0.0140509627263329,
+                "status": "removed attached page"
+              },
+              {
+                "vertices": [
+                  770,
+                  775,
+                  776
+                ],
+                "span": 0.010425025105444158,
+                "status": "removed attached page"
+              }
+            ],
+            "fair": {
+              "paths": 78,
+              "before_turns": 159,
+              "after_turns": 149,
+              "before_length": 9.11207715408041,
+              "after_length": 8.356574414058967,
+              "moved": 60,
+              "max_travel": 0.022500000000000023
+            },
+            "charts": 221,
+            "restored_charts": 107,
+            "curve_controls": 416,
+            "before_validation": 290,
+            "restored_source_faces": 1784,
+            "topology_fallback": false,
+            "paired": {
+              "old_edges": 129.0,
+              "new_edges": 127.0,
+              "old_turns": 45.0,
+              "new_turns": 45.0,
+              "old_length": 3.8076106575296835,
+              "new_length": 3.804823725582148,
+              "paths": 40
+            },
+            "patch_fill_faces": 1962
+          },
+          "trim": {
+            "rims": 944,
+            "junctions": 692,
+            "curve_components": 13,
+            "small_components": 9,
+            "edges_in_small": 29,
+            "largest_component_edges": 1559,
+            "pages": 19,
+            "top_page_area_fractions": [
+              0.9985463731655,
+              0.0001997639372801351,
+              0.00018897268094463266,
+              0.00018052269220956068,
+              0.00016903908081573725
+            ],
+            "length": 18.65633190646982,
+            "long_paths": 126,
+            "sharp_turns": 274,
+            "long_length": 8.206581905656623,
+            "faces": 3901
+          },
+          "network": {
+            "rims": 323,
+            "junctions": 176,
+            "curve_components": 3,
+            "small_components": 0,
+            "edges_in_small": 0,
+            "largest_component_edges": 479,
+            "pages": 38,
+            "top_page_area_fractions": [
+              0.97454430644707,
+              0.01161831381036391,
+              0.0028805179842350103,
+              0.0023962563454474235,
+              0.0018270980182451837
+            ],
+            "length": 10.700685584258617,
+            "long_paths": 77,
+            "sharp_turns": 57,
+            "long_length": 6.241164939787693,
+            "faces": 2054
+          },
+          "final": {
+            "rims": 319,
+            "junctions": 176,
+            "curve_components": 3,
+            "small_components": 0,
+            "edges_in_small": 0,
+            "largest_component_edges": 476,
+            "pages": 38,
+            "top_page_area_fractions": [
+              0.9720806999819572,
+              0.011341176512695799,
+              0.00399309847830627,
+              0.002896891104386602,
+              0.0023408916150941443
+            ],
+            "length": 10.696249723097859,
+            "long_paths": 77,
+            "sharp_turns": 57,
+            "long_length": 6.238378007840158,
+            "faces": 714
+          },
+          "centres": 410,
+          "triangles": 714,
+          "crossings": 0,
+          "abstract_betti": [
+            1,
+            1,
+            0
+          ],
+          "source_distance": 0.03517496058371874,
+          "extra_distance": 0.03445825065870509,
+          "radius": 0.029516609130908332,
+          "samples": 440817,
+          "views": [
+            {
+              "missing": 0.039050455539754864,
+              "added": 0.04116914607050351,
+              "openings": 1,
+              "largest_filled": 0.44921344746542247
+            },
+            {
+              "missing": 0.10335661639007039,
+              "added": 0.06559382556234679,
+              "openings": 3,
+              "largest_filled": 0.3303863566011784
+            },
+            {
+              "missing": 0.08770496978856211,
+              "added": 0.08750253138824574,
+              "openings": 1,
+              "largest_filled": 0.38510156187390615
+            }
+          ],
+          "junction_edges": 176,
+          "free_edges": 0,
+          "isolated": 0,
+          "matched_arcs": null,
+          "sha256": "ebcad24e2000ce80f9263065651dc6332cf309af226a1ab94b6aa5111aac6898"
+        }
+      ]
+    }
+  },
+  "replayed_candidates": 10
+}

@@ -1,5 +1,7 @@
 # Phase 3.1 · Simplifying the extracted medial sheet
 
+The [curve-based reconstruction experiment](RIM-NETWORK.md) traces the actual rim and junction edges, simplifies them in 3D and fits the incident sheet patches. The viewer includes both earlier meshes and all five cleanup scales. [Compare the stages](../../docs/rim-network.html)
+
 The follow-up allows the rim to enclose the original footprint. At the 2% setting the quadric 3D collapse kept 1,561 scapula faces and 2,390 hip faces. The comparison includes edge-on coverage, opening loss, a single-sheet outline and the earlier strict results. [Enclosure experiment](ENCLOSURE.md) · [Interactive views](../../docs/sheet-enclosure.html)
 
 The target is the fewest triangles observed at a fixed tolerance for the **same** MATTopo sheet, including its open rims, the curves along which sheets join, and the medial radius. The model being simplified is the extracted structure. The Phase 2 patches live on the bone surface and are separate from the sheet's native junctions. [Interactive comparison](../../docs/phase3-1.html) · [All measurements](../../benchmarks/phase3-1/matrix.csv) · [Full-precision medial meshes](../../benchmarks/phase3-1/geometry.zip) · [Hashes and native process exits](../../benchmarks/phase3-1/manifest.json)

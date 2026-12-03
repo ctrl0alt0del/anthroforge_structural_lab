@@ -1,5 +1,7 @@
 # Phase 3 · Simplification with candidate boundaries
 
+The rim and junction experiment reconstructs low-poly patches from the native curves on the original MATTopo sheet. At the 2% cleanup setting, the scapula used 853 faces and the hip used 1,064. Both lost about 10% of their projected area in one edge-on view. [Inspect the shapes](rim-network.html) · [See the measured tradeoffs](../experiments/sheet_simplification/RIM-NETWORK.md)
+
 **Phase 3.1** tests how far the original MATTopo sheets themselves can be reduced under geometric tolerances. The first seven methods and their E11 control remain available below. [Interactive comparison](phase3-1.html) · [Phase 3.1 findings and reproduction](../experiments/sheet_simplification/README.md)
 
 **The scapula’s candidate patches isolated most of the saved acromion selection.** Starting from the clicked patch, a short-attachment rule joined patches 5 and 10. They covered **84.24%** of the reference, with **97.92% precision** and **82.76% intersection over union (IoU)**. The single clicked patch covered 14.65% of the reference. The final 2D dimensional region covered the entire scapula. [Open the interactive comparison](http://127.0.0.1:63371/phase3.html) · [Offline atlas](structural-simplification.html)
