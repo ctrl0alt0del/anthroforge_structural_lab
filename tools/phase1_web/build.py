@@ -55,7 +55,8 @@ def dataset(hosted):
 def publish_reports(hosted):
     docs = Path("docs")
     routes = {"phase3-results.html": "phase2.html", "phase2-results.html": "phase3-unguided.html",
-              "structural-simplification.html": "phase3.html", "phase4-results.html": "phase4.html"}
+              "structural-simplification.html": "phase3.html", "phase4-results.html": "phase4.html",
+              "phase4-transfer.html": "phase4-transfer.html"}
     for source, target in routes.items():
         page = (docs / source).read_text(encoding="utf8")
         for local, public in routes.items():

@@ -1,5 +1,24 @@
 # Phase 4 · Intrinsic coordinates and local edits
 
+## Does the final Phase 3 improve Phase 4?
+
+**Yes on the rib. The femur, hip bone and scapula still fail as whole editable bones.** The paired experiment used all 224 Phase 3 outputs, the final region masks, and the existing Phase 4 criteria. The rib change removes the branch overlap that the ordinary loft builder previously encountered. Final Phase 2 classification separately adds a passing compact region on the femur. [Interactive four-bone comparison](phase4-transfer.html) · [Live comparison](http://127.0.0.1:63371/phase4-transfer.html) · [Protocol](../experiments/phase4_transfer/README.md)
+
+| Bone | Matched original | With Phase 3 simplification |
+|---|---|---|
+| Rib | All three path lofts were individually crossing-free. Their assembly had 848 crossing pairs before the edit and 636 after it. | E07, E08, E11 and E13 passed at the patch-guided comparison settings. E07 at a 5% cutoff retained 99.65% of assigned area, with 34 valid sections and zero crossings before and after widening. These four methods also passed with dimensional regions alone. The original longest-path alternative already passed. |
+| Femur | The newly classified compact head passed a size edit with zero crossings on the unsimplified input. The shaft had valid sections, but its original longest-path loft had 94 crossing pairs before the edit and 90 after it. | Every shaft setting failed. On the patch-guided longest path, E12 at 50% gave 55/55 crossings and E11 at 25% gave 36/36. These collisions occur within one loft. The head and shaft have no qualified joint edit. |
+| Hip bone | The original source skin paired 69.48% of the candidate facing area, with 710 middle-sheet crossings. The original medial model reconstructed on the common grid paired 43.95%, with 6,527 crossings. | Across the 28 patch-guided reconstructed solids, the best facing coverage was 47.68%. The lowest crossing count was 6,366 at a different setting. The small 1D region had no supported path. |
+| Scapula | The original skin paired 77.83% with 5,810 middle-sheet crossings. The matched reconstructed original paired 56.99% with 4,412 crossings. | The best patch-guided coverage was 58.53%. Even the lowest crossing count was 4,301. On the original skin, treating the two-patch acromion as a separate part left 4,872 crossings in the remaining blade and 784 in the candidate. |
+
+![Measured loft sections before and after branch pruning on the rib and guide contraction on the femur](../benchmarks/phase4-transfer/lofts.png)
+
+Phase 3 can remove a branch or contract its centres. This removes the rib’s cross-path collisions. On the femur, even a single sequence of individually valid contours builds intersecting triangles near the flared end. For the two sheets, Phase 4 finds the middle from opposing **surface** walls. With identical source faces and dimensions its original-skin measurements reproduce. Re-running the wall pairing on the actual Phase 3 solids tests whether the geometric changes help. All 112 simplified sheet cases failed the necessary physical criteria of at least 80% facing coverage and zero middle crossings. The reconstructed and source skins have different triangulations. Compare a reduced model with its reconstructed original when attributing changes to simplification. Four scapula E10 outputs at growth 1.5 also had nonmanifold edges. [Guide sweeps](../benchmarks/phase4-transfer/guides.csv) · [Sheet sweeps and acromion split](../benchmarks/phase4-transfer/sheets.csv) · [Per-path collision diagnosis](../benchmarks/phase4-transfer/loft-collisions.csv)
+
+The two patch IDs give a selectable acromion region. Keeping the original skin and pairing each side independently still leaves only 77.61% facing coverage on the blade and 72.36% on the candidate. No cutter, cap or replacement attachment was introduced. The original and E09 represented sheets, all guide sweeps, and the femoral compact frame were independently replayed. Each bone is represented by one specimen. [Verification](../benchmarks/phase4-transfer/verification.json)
+
+## Historical ten-specimen benchmark
+
 The rib supports a working one-path edit. Its longest CGAL tree path retained 99.65% of its assigned source area in the correspondence test. All 34 sections were valid, and the assembled loft had zero detected intersecting triangle pairs before and after a local width increase. A synthetic bent plate supported a middle sheet, thickness and a local bend. The whole scapula still failed as an editable sheet. [Live coordinate atlas](http://127.0.0.1:63371/phase4.html) · [Offline atlas](phase4-results.html) · [Protocol and replay](../experiments/phase4/README.md)
 
 ![Measured rib path and cross-sections, bent-plate middle sheet and scapular middle charts in their source silhouettes.](../benchmarks/phase4/guides.png)

@@ -1,0 +1,12 @@
+{
+  "phase2_sha256": "c9e18feefcf1eca5b064dfaa261ba31da2a23c2a10514559c965a30ebd8a877a",
+  "phase3_manifest_sha256": "4d7fac07404c1e3c0a7d4394a9f7a7c8e95bbe4151567b875da54c28903d8e88",
+  "files": {
+    "femur-compact.csv": "a8e939775573cb50219ca86f850c78f2eb47b054badad8e3ddba242e5e6d0aed",
+    "guides.csv": "a82c50d614091e8dfcc4cf4b7681ff857cc38d9ba7dfcd9e18b08f12b2377f15",
+    "loft-collisions.csv": "8658d59fc14d46c68ea8e4c56b94c24f46692b35f8208c154f78783ddaba81e8",
+    "lofts.png": "265d7f7ba4bfe26513714a8c4f00309f00e3acb434fddf095fd53e86a0c3104b",
+    "sheets.csv": "d9264e9209d28c8f82952a172afa095be674eccda88983c2a91cbfea776a992e"
+  },
+  "repeat": "All guide sweeps, compact screen, both original skins against history, and original + all E09 solid sheets."
+}

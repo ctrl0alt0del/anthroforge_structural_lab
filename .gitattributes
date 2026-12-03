@@ -24,3 +24,6 @@ benchmarks/phase0-v2/meshes/**/bump_*.obj text eol=lf
 experiments/simplification/*.py text eol=lf
 benchmarks/structural-simplification/*.csv text eol=lf
 benchmarks/structural-simplification/*.json text eol=lf
+experiments/phase4_transfer/*.py text eol=lf
+benchmarks/phase4-transfer/*.csv text eol=lf
+benchmarks/phase4-transfer/*.json text eol=lf
