@@ -1,0 +1,1305 @@
+{
+  "levels": [
+    0.005,
+    0.01,
+    0.02
+  ],
+  "view_order": [
+    "broad",
+    "edge-on A",
+    "edge-on B"
+  ],
+  "replay": {
+    "new_geometries_and_measurements_identical": 24
+  },
+  "bones": {
+    "scapula": {
+      "source_sha256": "220a7e409cd402e77d876ec610e9b78ac8402fa862a4e8be210c0e42747beb95",
+      "original_faces": 4831,
+      "junction_arcs": 1197,
+      "face_floor": 1319,
+      "rows": [
+        {
+          "kind": "Enclosing",
+          "level": 0.005,
+          "file": "Enclosing-0.ma",
+          "centres": 615,
+          "triangles": 916,
+          "crossings": 0,
+          "abstract_betti": [
+            1,
+            1,
+            0
+          ],
+          "source_distance": 0.08066651712239521,
+          "extra_distance": 0.06116766629572213,
+          "radius": 0.027738240370730645,
+          "samples": 431720,
+          "views": [
+            {
+              "missing": 4.552937339896264e-12,
+              "added": 0.003218865949384435,
+              "openings": 1,
+              "largest_filled": 0.04207941039359769
+            },
+            {
+              "missing": 0.17996413885197896,
+              "added": 0.24009490009929152,
+              "openings": 1,
+              "largest_filled": 0.0
+            },
+            {
+              "missing": 0.17231331812832903,
+              "added": 0.13037829631864387,
+              "openings": 0,
+              "largest_filled": null
+            }
+          ],
+          "junction_edges": 0,
+          "free_edges": 0,
+          "isolated": 0,
+          "matched_arcs": null,
+          "sha256": "acfa91d4a9850ca2136ddb24ee5998c54d514998cd5066e0631c62dc6d3ae7c5"
+        },
+        {
+          "kind": "Enclosing",
+          "level": 0.01,
+          "file": "Enclosing-1.ma",
+          "centres": 258,
+          "triangles": 324,
+          "crossings": 0,
+          "abstract_betti": [
+            1,
+            1,
+            0
+          ],
+          "source_distance": 0.09285522355357224,
+          "extra_distance": 0.06251244377642357,
+          "radius": 0.019976551785121227,
+          "samples": 356236,
+          "views": [
+            {
+              "missing": 2.433014667967354e-12,
+              "added": 0.01093550609183265,
+              "openings": 1,
+              "largest_filled": 0.04207941039359769
+            },
+            {
+              "missing": 0.2213669111382094,
+              "added": 0.2452450501079593,
+              "openings": 1,
+              "largest_filled": 0.00026542833090779174
+            },
+            {
+              "missing": 0.21214482576660693,
+              "added": 0.1012570869270397,
+              "openings": 0,
+              "largest_filled": null
+            }
+          ],
+          "junction_edges": 0,
+          "free_edges": 0,
+          "isolated": 0,
+          "matched_arcs": null,
+          "sha256": "fed554e693cf93dba96e35ee386dc0c11734752ac78fc8638e4b9c5256cc2d07"
+        },
+        {
+          "kind": "Enclosing",
+          "level": 0.02,
+          "file": "Enclosing-2.ma",
+          "centres": 108,
+          "triangles": 121,
+          "crossings": 0,
+          "abstract_betti": [
+            1,
+            1,
+            0
+          ],
+          "source_distance": 0.14665494287474215,
+          "extra_distance": 0.06117246543133294,
+          "radius": 0.024378627073217928,
+          "samples": 342158,
+          "views": [
+            {
+              "missing": 1.0401510189850541e-12,
+              "added": 0.02835794457347893,
+              "openings": 1,
+              "largest_filled": 0.04207941039359769
+            },
+            {
+              "missing": 0.3100702981209654,
+              "added": 0.21427425820943055,
+              "openings": 1,
+              "largest_filled": 1.0000000000000009
+            },
+            {
+              "missing": 0.31823655781273963,
+              "added": 0.11401606403494915,
+              "openings": 0,
+              "largest_filled": null
+            }
+          ],
+          "junction_edges": 0,
+          "free_edges": 0,
+          "isolated": 0,
+          "matched_arcs": null,
+          "sha256": "068e650c1a86ae6ee4e23d60cd9b254b4604fc98ba0b74c3d8abf951498b9d87"
+        },
+        {
+          "kind": "Collapse",
+          "level": 0.005,
+          "file": "Collapse-0.ma",
+          "centres": 1763,
+          "triangles": 3616,
+          "crossings": 0,
+          "abstract_betti": [
+            1,
+            0,
+            0
+          ],
+          "source_distance": 0.004626190959017014,
+          "extra_distance": 0.003799158703293036,
+          "radius": 0.005166034678450969,
+          "samples": 430847,
+          "views": [
+            {
+              "missing": 0.0,
+              "added": 0.0023869016590466717,
+              "openings": 1,
+              "largest_filled": 0.039429965441039654
+            },
+            {
+              "missing": 0.0058764667259238405,
+              "added": 0.006559401656185723,
+              "openings": 1,
+              "largest_filled": 0.9756787769886354
+            },
+            {
+              "missing": 0.0014312598085707267,
+              "added": 0.004049408315306389,
+              "openings": 0,
+              "largest_filled": null
+            }
+          ],
+          "junction_edges": 1094,
+          "free_edges": 0,
+          "isolated": 0,
+          "matched_arcs": null,
+          "sha256": "32957450d34eab01ac63de0bdabc3798cb0597695b29beb765a9ddd519eff0dd"
+        },
+        {
+          "kind": "Collapse",
+          "level": 0.01,
+          "file": "Collapse-1.ma",
+          "centres": 1316,
+          "triangles": 2729,
+          "crossings": 0,
+          "abstract_betti": [
+            1,
+            0,
+            0
+          ],
+          "source_distance": 0.008353780181150754,
+          "extra_distance": 0.005464452420859122,
+          "radius": 0.006579310865911287,
+          "samples": 421209,
+          "views": [
+            {
+              "missing": 0.0,
+              "added": 0.0069329731367576645,
+              "openings": 1,
+              "largest_filled": 0.10221439469266819
+            },
+            {
+              "missing": 0.01053324726158018,
+              "added": 0.020078451978806613,
+              "openings": 1,
+              "largest_filled": 0.9756787769886354
+            },
+            {
+              "missing": 0.003995570627730511,
+              "added": 0.009637893359937076,
+              "openings": 0,
+              "largest_filled": null
+            }
+          ],
+          "junction_edges": 840,
+          "free_edges": 0,
+          "isolated": 0,
+          "matched_arcs": null,
+          "sha256": "df0be5a384ec9b87a73f63799adc759e403753ad02b1233f088e384e476bd700"
+        },
+        {
+          "kind": "Collapse",
+          "level": 0.02,
+          "file": "Collapse-2.ma",
+          "centres": 1020,
+          "triangles": 2188,
+          "crossings": 0,
+          "abstract_betti": [
+            1,
+            0,
+            0
+          ],
+          "source_distance": 0.010648900069327278,
+          "extra_distance": 0.010756140546617544,
+          "radius": 0.012214814766416001,
+          "samples": 417726,
+          "views": [
+            {
+              "missing": 0.0,
+              "added": 0.01474361951672466,
+              "openings": 1,
+              "largest_filled": 0.36642621071111237
+            },
+            {
+              "missing": 0.023919306015582814,
+              "added": 0.03467678215672764,
+              "openings": 1,
+              "largest_filled": 0.8314493740151113
+            },
+            {
+              "missing": 0.005876105636983925,
+              "added": 0.01936275358747657,
+              "openings": 0,
+              "largest_filled": null
+            }
+          ],
+          "junction_edges": 740,
+          "free_edges": 0,
+          "isolated": 0,
+          "matched_arcs": null,
+          "sha256": "068905d80fdd80b6e5aa91efd675825d9d6518a5a4074c8666692cbbec76f9c3"
+        },
+        {
+          "kind": "Quadric",
+          "level": 0.005,
+          "file": "Quadric-0.ma",
+          "centres": 1237,
+          "triangles": 2523,
+          "crossings": 0,
+          "abstract_betti": [
+            1,
+            0,
+            0
+          ],
+          "source_distance": 0.010633608238312013,
+          "extra_distance": 0.00800109643585468,
+          "radius": 0.007080295905142198,
+          "samples": 419323,
+          "views": [
+            {
+              "missing": 0.0,
+              "added": 0.006782984166483995,
+              "openings": 1,
+              "largest_filled": 0.04679443914169127
+            },
+            {
+              "missing": 0.010053205301159527,
+              "added": 0.016843242963406415,
+              "openings": 1,
+              "largest_filled": 1.0000000000000009
+            },
+            {
+              "missing": 0.004332952245920377,
+              "added": 0.009276170998502776,
+              "openings": 0,
+              "largest_filled": null
+            }
+          ],
+          "junction_edges": 897,
+          "free_edges": 0,
+          "isolated": 0,
+          "matched_arcs": null,
+          "sha256": "c3d4bd3cddc3a2a360cd1308b42e9e5af1bd5c03ba7c7f6c90ab33e609cf8352"
+        },
+        {
+          "kind": "Quadric",
+          "level": 0.01,
+          "file": "Quadric-1.ma",
+          "centres": 979,
+          "triangles": 1995,
+          "crossings": 0,
+          "abstract_betti": [
+            1,
+            0,
+            0
+          ],
+          "source_distance": 0.010835507184908803,
+          "extra_distance": 0.011884290100639015,
+          "radius": 0.012182204959299902,
+          "samples": 423633,
+          "views": [
+            {
+              "missing": 0.0,
+              "added": 0.011283197078215425,
+              "openings": 1,
+              "largest_filled": 0.11125062383773085
+            },
+            {
+              "missing": 0.014575953959959514,
+              "added": 0.026008486859207612,
+              "openings": 1,
+              "largest_filled": 1.0000000000000009
+            },
+            {
+              "missing": 0.006243483381323005,
+              "added": 0.01327821849644927,
+              "openings": 0,
+              "largest_filled": null
+            }
+          ],
+          "junction_edges": 708,
+          "free_edges": 0,
+          "isolated": 0,
+          "matched_arcs": null,
+          "sha256": "41cdf6e84ef15c651160bd58f0f84661d44831f708a7971d4cb2a068b69f34eb"
+        },
+        {
+          "kind": "Quadric",
+          "level": 0.02,
+          "file": "Quadric-2.ma",
+          "centres": 751,
+          "triangles": 1561,
+          "crossings": 0,
+          "abstract_betti": [
+            1,
+            0,
+            0
+          ],
+          "source_distance": 0.01586202150281672,
+          "extra_distance": 0.011884290100639015,
+          "radius": 0.012473657710675289,
+          "samples": 431193,
+          "views": [
+            {
+              "missing": 0.0,
+              "added": 0.01716095728296442,
+              "openings": 1,
+              "largest_filled": 0.18047656833099113
+            },
+            {
+              "missing": 0.02713246343979403,
+              "added": 0.0398692024256291,
+              "openings": 1,
+              "largest_filled": 0.6118293524369738
+            },
+            {
+              "missing": 0.012782700160050097,
+              "added": 0.01734128611949645,
+              "openings": 0,
+              "largest_filled": null
+            }
+          ],
+          "junction_edges": 564,
+          "free_edges": 0,
+          "isolated": 0,
+          "matched_arcs": null,
+          "sha256": "eb2be2961e8631ca62e57323cbfac17e2d0c7dade41a12189c47987074bd6b43"
+        },
+        {
+          "kind": "SourceCover",
+          "level": 0.005,
+          "file": "SourceCover-0.ma",
+          "centres": 2127,
+          "triangles": 3294,
+          "crossings": 0,
+          "abstract_betti": [
+            1,
+            195,
+            0
+          ],
+          "source_distance": 0.004989631797624735,
+          "extra_distance": 9.691625425477684e-16,
+          "radius": 0.0043325646346890085,
+          "samples": 408951,
+          "views": [
+            {
+              "missing": 1.1137891692807632e-15,
+              "added": 1.0509586905426125e-15,
+              "openings": 1,
+              "largest_filled": 2.131382150637509e-14
+            },
+            {
+              "missing": 0.04020606128252128,
+              "added": 0.0,
+              "openings": 1,
+              "largest_filled": 2.4928697536275907e-16
+            },
+            {
+              "missing": 0.030884981588820828,
+              "added": 0.0,
+              "openings": 0,
+              "largest_filled": null
+            }
+          ],
+          "junction_edges": 466,
+          "free_edges": 0,
+          "isolated": 0,
+          "matched_arcs": null,
+          "sha256": "b487a685476bdc07c2901d3b1fa91323b8632111de6304510c12533d3c673a9f"
+        },
+        {
+          "kind": "SourceCover",
+          "level": 0.01,
+          "file": "SourceCover-1.ma",
+          "centres": 1901,
+          "triangles": 2659,
+          "crossings": 0,
+          "abstract_betti": [
+            1,
+            114,
+            0
+          ],
+          "source_distance": 0.00994262953583638,
+          "extra_distance": 9.691625425477684e-16,
+          "radius": 0.008887997284409532,
+          "samples": 381417,
+          "views": [
+            {
+              "missing": 0.0,
+              "added": 0.0,
+              "openings": 1,
+              "largest_filled": 2.131382150637509e-14
+            },
+            {
+              "missing": 0.1120725382534588,
+              "added": 0.0,
+              "openings": 1,
+              "largest_filled": 2.4928697536275907e-16
+            },
+            {
+              "missing": 0.10556988194423701,
+              "added": 0.0,
+              "openings": 0,
+              "largest_filled": null
+            }
+          ],
+          "junction_edges": 131,
+          "free_edges": 0,
+          "isolated": 0,
+          "matched_arcs": null,
+          "sha256": "8d69ff03139727dc3ad8a5ee137311cf7502adac83b05f4f247888cfc7b0d633"
+        },
+        {
+          "kind": "SourceCover",
+          "level": 0.02,
+          "file": "SourceCover-2.ma",
+          "centres": 1697,
+          "triangles": 2416,
+          "crossings": 0,
+          "abstract_betti": [
+            1,
+            65,
+            0
+          ],
+          "source_distance": 0.019121006210934443,
+          "extra_distance": 9.691625425477684e-16,
+          "radius": 0.017224336577058325,
+          "samples": 364806,
+          "views": [
+            {
+              "missing": 1.1153954763240034e-15,
+              "added": 1.050008461099654e-15,
+              "openings": 1,
+              "largest_filled": 2.131382150637509e-14
+            },
+            {
+              "missing": 0.17956533869798916,
+              "added": 0.0,
+              "openings": 1,
+              "largest_filled": 0.0
+            },
+            {
+              "missing": 0.19977096006589393,
+              "added": 0.0,
+              "openings": 0,
+              "largest_filled": null
+            }
+          ],
+          "junction_edges": 46,
+          "free_edges": 0,
+          "isolated": 0,
+          "matched_arcs": null,
+          "sha256": "b01b0e1d1bfc464e165ae58d545090d298df595d2e903d8db2bcf2df33b2de20"
+        },
+        {
+          "kind": "Combined",
+          "level": 0.005,
+          "file": "Combined-0.ma",
+          "centres": 2013,
+          "triangles": 4277,
+          "crossings": 0,
+          "abstract_betti": [
+            1,
+            0,
+            0
+          ],
+          "source_distance": 0.004912398571009428,
+          "extra_distance": 0.002765102057785318,
+          "radius": 0.0043325646346890085,
+          "samples": 438460,
+          "views": [
+            {
+              "missing": 0.0009798887326316252,
+              "added": 0.0008853478446444696,
+              "openings": 1,
+              "largest_filled": 0.010906795168200775
+            },
+            {
+              "missing": 0.0037880218700462147,
+              "added": 0.0012721460285927638,
+              "openings": 1,
+              "largest_filled": 1.0389113213018908e-13
+            },
+            {
+              "missing": 0.0017777278172696196,
+              "added": 0.0012633473652316329,
+              "openings": 0,
+              "largest_filled": null
+            }
+          ],
+          "junction_edges": 1419,
+          "free_edges": 0,
+          "isolated": 0,
+          "matched_arcs": 0.004912398571009428,
+          "sha256": "dee12aaf9274955e24c36bc574d8c133f20411029ae3dde6f603e11d4febb713"
+        },
+        {
+          "kind": "Combined",
+          "level": 0.01,
+          "file": "Combined-1.ma",
+          "centres": 1765,
+          "triangles": 3884,
+          "crossings": 0,
+          "abstract_betti": [
+            1,
+            0,
+            0
+          ],
+          "source_distance": 0.006840528234631416,
+          "extra_distance": 0.005004445755927107,
+          "radius": 0.005992513995955288,
+          "samples": 433649,
+          "views": [
+            {
+              "missing": 0.0030468650259017098,
+              "added": 0.001764783846375711,
+              "openings": 1,
+              "largest_filled": 0.013452674234738787
+            },
+            {
+              "missing": 0.011765737024482612,
+              "added": 0.005117107883887374,
+              "openings": 1,
+              "largest_filled": 1.0389113213018908e-13
+            },
+            {
+              "missing": 0.005061515553602005,
+              "added": 0.002768074895290947,
+              "openings": 0,
+              "largest_filled": null
+            }
+          ],
+          "junction_edges": 1403,
+          "free_edges": 0,
+          "isolated": 0,
+          "matched_arcs": 0.009140511963946624,
+          "sha256": "547895ba2cfca42b7f5725e99291d129523b22a9c08b75bc8ae134b112ac97af"
+        },
+        {
+          "kind": "Combined",
+          "level": 0.02,
+          "file": "Combined-2.ma",
+          "centres": 1582,
+          "triangles": 3583,
+          "crossings": 0,
+          "abstract_betti": [
+            1,
+            0,
+            0
+          ],
+          "source_distance": 0.012067302059767538,
+          "extra_distance": 0.008168988610688523,
+          "radius": 0.01094816352134793,
+          "samples": 432536,
+          "views": [
+            {
+              "missing": 0.004827904304240289,
+              "added": 0.0031098103309661227,
+              "openings": 1,
+              "largest_filled": 0.020495021010116115
+            },
+            {
+              "missing": 0.019665154095611544,
+              "added": 0.007130610717464691,
+              "openings": 1,
+              "largest_filled": 1.0396410236528034e-13
+            },
+            {
+              "missing": 0.009354338546480889,
+              "added": 0.0043134405405989935,
+              "openings": 0,
+              "largest_filled": null
+            }
+          ],
+          "junction_edges": 1397,
+          "free_edges": 0,
+          "isolated": 0,
+          "matched_arcs": 0.014486908243243984,
+          "sha256": "87d2649cccddeca4f16d5cf99fb148b0656fe88823a55292fcb1978068976e60"
+        }
+      ],
+      "betti": [
+        1,
+        0,
+        0
+      ],
+      "original_junctions": 1438
+    },
+    "pelvis": {
+      "source_sha256": "876d9089c7f808d87efc2b44caa33a8eb4acfb989de30beec13b32217d42a986",
+      "original_faces": 4871,
+      "junction_arcs": 1465,
+      "face_floor": 1631,
+      "rows": [
+        {
+          "kind": "Enclosing",
+          "level": 0.005,
+          "file": "Enclosing-0.ma",
+          "centres": 677,
+          "triangles": 977,
+          "crossings": 0,
+          "abstract_betti": [
+            1,
+            1,
+            0
+          ],
+          "source_distance": 0.08053703816578511,
+          "extra_distance": 0.025928454349048877,
+          "radius": 0.03995334043625023,
+          "samples": 375136,
+          "views": [
+            {
+              "missing": 1.0756284077994925e-11,
+              "added": 0.0038690267402007083,
+              "openings": 1,
+              "largest_filled": 0.016425939475573005
+            },
+            {
+              "missing": 0.3590395800038946,
+              "added": 0.012316891718101717,
+              "openings": 3,
+              "largest_filled": 0.013115847248880114
+            },
+            {
+              "missing": 0.257156661647974,
+              "added": 0.011151638456211591,
+              "openings": 1,
+              "largest_filled": 0.042080801312708575
+            }
+          ],
+          "junction_edges": 0,
+          "free_edges": 0,
+          "isolated": 0,
+          "matched_arcs": null,
+          "sha256": "7a40b7ff1c47940266308e0bb233fc1edd8a168070d00559facfb1b6fd2844df"
+        },
+        {
+          "kind": "Enclosing",
+          "level": 0.01,
+          "file": "Enclosing-1.ma",
+          "centres": 439,
+          "triangles": 501,
+          "crossings": 0,
+          "abstract_betti": [
+            1,
+            1,
+            0
+          ],
+          "source_distance": 0.07353117141135153,
+          "extra_distance": 0.03641771519311509,
+          "radius": 0.030346896691599436,
+          "samples": 387257,
+          "views": [
+            {
+              "missing": 1.0756284077994925e-11,
+              "added": 0.0038690267402007083,
+              "openings": 1,
+              "largest_filled": 0.016425939475573005
+            },
+            {
+              "missing": 0.37637857681463827,
+              "added": 0.011629567566001808,
+              "openings": 3,
+              "largest_filled": 0.013115847248880114
+            },
+            {
+              "missing": 0.2474757582368387,
+              "added": 0.011663274056302223,
+              "openings": 1,
+              "largest_filled": 0.04326619716041957
+            }
+          ],
+          "junction_edges": 0,
+          "free_edges": 0,
+          "isolated": 0,
+          "matched_arcs": null,
+          "sha256": "f156f77da4b600c807d8aa9dd6ef5b20e7e3cae52694532979d0b917d8333be5"
+        },
+        {
+          "kind": "Enclosing",
+          "level": 0.02,
+          "file": "Enclosing-2.ma",
+          "centres": 174,
+          "triangles": 184,
+          "crossings": 0,
+          "abstract_betti": [
+            1,
+            1,
+            0
+          ],
+          "source_distance": 0.09769947615322709,
+          "extra_distance": 0.03875195241803134,
+          "radius": 0.03973089693345554,
+          "samples": 387104,
+          "views": [
+            {
+              "missing": 4.938810424470513e-12,
+              "added": 0.021035527768505615,
+              "openings": 1,
+              "largest_filled": 0.016425939475573005
+            },
+            {
+              "missing": 0.41713492499108895,
+              "added": 0.04336299097475817,
+              "openings": 3,
+              "largest_filled": 0.07323179753012968
+            },
+            {
+              "missing": 0.23732240276087943,
+              "added": 0.020251653711348797,
+              "openings": 1,
+              "largest_filled": 0.04195067479401492
+            }
+          ],
+          "junction_edges": 0,
+          "free_edges": 0,
+          "isolated": 0,
+          "matched_arcs": null,
+          "sha256": "353165d19094f212cbf3a1cc051485770b3fd29cbeb4a1e647893314b550c030"
+        },
+        {
+          "kind": "Collapse",
+          "level": 0.005,
+          "file": "Collapse-0.ma",
+          "centres": 1754,
+          "triangles": 3910,
+          "crossings": 0,
+          "abstract_betti": [
+            1,
+            1,
+            0
+          ],
+          "source_distance": 0.004061482704264034,
+          "extra_distance": 0.003462232372402503,
+          "radius": 0.004112772951033939,
+          "samples": 505614,
+          "views": [
+            {
+              "missing": 0.0,
+              "added": 0.0014040384672183352,
+              "openings": 1,
+              "largest_filled": 0.0030946652323852147
+            },
+            {
+              "missing": 0.0020111826011215746,
+              "added": 0.003272519689273853,
+              "openings": 3,
+              "largest_filled": 0.00044592974123202337
+            },
+            {
+              "missing": 0.0024204331652315325,
+              "added": 0.0027125512121477786,
+              "openings": 1,
+              "largest_filled": 0.004274429594899781
+            }
+          ],
+          "junction_edges": 1393,
+          "free_edges": 0,
+          "isolated": 0,
+          "matched_arcs": null,
+          "sha256": "753fc473f5c77d0c358ed4ab9da95647ea1e24f044950c299f6a7889fb7d87f9"
+        },
+        {
+          "kind": "Collapse",
+          "level": 0.01,
+          "file": "Collapse-1.ma",
+          "centres": 1351,
+          "triangles": 3018,
+          "crossings": 0,
+          "abstract_betti": [
+            1,
+            1,
+            0
+          ],
+          "source_distance": 0.008286964504598001,
+          "extra_distance": 0.008524155212427964,
+          "radius": 0.008002177817542493,
+          "samples": 494355,
+          "views": [
+            {
+              "missing": 0.0,
+              "added": 0.006378380113471827,
+              "openings": 1,
+              "largest_filled": 0.013781918887610788
+            },
+            {
+              "missing": 0.010247277959929232,
+              "added": 0.014197514680822143,
+              "openings": 3,
+              "largest_filled": 0.014281281787880074
+            },
+            {
+              "missing": 0.006990294804672487,
+              "added": 0.009429558879256507,
+              "openings": 1,
+              "largest_filled": 0.0080518540080636
+            }
+          ],
+          "junction_edges": 1107,
+          "free_edges": 0,
+          "isolated": 0,
+          "matched_arcs": null,
+          "sha256": "3e0e08690d3435b360f2b173546d22107cab36339656d921376e73035c12f1dd"
+        },
+        {
+          "kind": "Collapse",
+          "level": 0.02,
+          "file": "Collapse-2.ma",
+          "centres": 1081,
+          "triangles": 2444,
+          "crossings": 0,
+          "abstract_betti": [
+            1,
+            1,
+            0
+          ],
+          "source_distance": 0.017132062741365563,
+          "extra_distance": 0.012022256683989303,
+          "radius": 0.016022139844409252,
+          "samples": 486330,
+          "views": [
+            {
+              "missing": 0.0,
+              "added": 0.01781750891420553,
+              "openings": 1,
+              "largest_filled": 0.07545586179476431
+            },
+            {
+              "missing": 0.018842439303328892,
+              "added": 0.026044764594018742,
+              "openings": 3,
+              "largest_filled": 0.058622760137331316
+            },
+            {
+              "missing": 0.016620275806234805,
+              "added": 0.02565794437403547,
+              "openings": 1,
+              "largest_filled": 0.03922085259734666
+            }
+          ],
+          "junction_edges": 925,
+          "free_edges": 0,
+          "isolated": 0,
+          "matched_arcs": null,
+          "sha256": "47d6e1a1dd0a03b6e07d3caa9e625efab575c6fa8ba0b32683bd7096ae96fe8b"
+        },
+        {
+          "kind": "Quadric",
+          "level": 0.005,
+          "file": "Quadric-0.ma",
+          "centres": 1333,
+          "triangles": 2979,
+          "crossings": 0,
+          "abstract_betti": [
+            1,
+            1,
+            0
+          ],
+          "source_distance": 0.0072468081923917575,
+          "extra_distance": 0.009485245581276213,
+          "radius": 0.006452531841534067,
+          "samples": 491891,
+          "views": [
+            {
+              "missing": 0.0,
+              "added": 0.007683769751843006,
+              "openings": 1,
+              "largest_filled": 0.027667541186083774
+            },
+            {
+              "missing": 0.007777149706689771,
+              "added": 0.012334812255212407,
+              "openings": 3,
+              "largest_filled": 0.04397945414352265
+            },
+            {
+              "missing": 0.004051668067343746,
+              "added": 0.010109698538771413,
+              "openings": 1,
+              "largest_filled": 0.02177225044531195
+            }
+          ],
+          "junction_edges": 1156,
+          "free_edges": 0,
+          "isolated": 0,
+          "matched_arcs": null,
+          "sha256": "620b759592a48a1d8235c3f3ecd633b579766430d2e417c9c8c29971d52e461a"
+        },
+        {
+          "kind": "Quadric",
+          "level": 0.01,
+          "file": "Quadric-1.ma",
+          "centres": 1095,
+          "triangles": 2465,
+          "crossings": 0,
+          "abstract_betti": [
+            1,
+            1,
+            0
+          ],
+          "source_distance": 0.011859714768298934,
+          "extra_distance": 0.011515937738378086,
+          "radius": 0.010598918273340882,
+          "samples": 494491,
+          "views": [
+            {
+              "missing": 0.0,
+              "added": 0.013324972541624644,
+              "openings": 1,
+              "largest_filled": 0.03763407142818408
+            },
+            {
+              "missing": 0.0143025676033302,
+              "added": 0.01857243176479816,
+              "openings": 3,
+              "largest_filled": 0.02771558516864682
+            },
+            {
+              "missing": 0.009011868599259246,
+              "added": 0.01958727077321514,
+              "openings": 1,
+              "largest_filled": 0.025077095541035106
+            }
+          ],
+          "junction_edges": 959,
+          "free_edges": 0,
+          "isolated": 0,
+          "matched_arcs": null,
+          "sha256": "8a7a08986458095a9a16c0834961572ba005ea0b58c12036783d758bc41fa740"
+        },
+        {
+          "kind": "Quadric",
+          "level": 0.02,
+          "file": "Quadric-2.ma",
+          "centres": 1030,
+          "triangles": 2390,
+          "crossings": 0,
+          "abstract_betti": [
+            1,
+            1,
+            0
+          ],
+          "source_distance": 0.01751714078068621,
+          "extra_distance": 0.013014828136955552,
+          "radius": 0.01771518512599368,
+          "samples": 519821,
+          "views": [
+            {
+              "missing": 0.0,
+              "added": 0.025702593978293154,
+              "openings": 1,
+              "largest_filled": 0.08052160843380991
+            },
+            {
+              "missing": 0.025140205885059913,
+              "added": 0.029035097567708116,
+              "openings": 3,
+              "largest_filled": 0.036904639884055776
+            },
+            {
+              "missing": 0.019354988119866492,
+              "added": 0.022581762811850575,
+              "openings": 1,
+              "largest_filled": 0.04030278136823271
+            }
+          ],
+          "junction_edges": 941,
+          "free_edges": 0,
+          "isolated": 0,
+          "matched_arcs": null,
+          "sha256": "eef1d47817de848a6b16f6796fbff4ab2cef0d4f6b55d6ba0e21bc802a573a13"
+        },
+        {
+          "kind": "SourceCover",
+          "level": 0.005,
+          "file": "SourceCover-0.ma",
+          "centres": 2018,
+          "triangles": 3338,
+          "crossings": 0,
+          "abstract_betti": [
+            1,
+            242,
+            0
+          ],
+          "source_distance": 0.0049914801132804115,
+          "extra_distance": 3.600002212501986e-15,
+          "radius": 0.004545415371473289,
+          "samples": 474215,
+          "views": [
+            {
+              "missing": 0.0,
+              "added": 0.0,
+              "openings": 1,
+              "largest_filled": 3.727390852666703e-15
+            },
+            {
+              "missing": 0.03309947015246606,
+              "added": 0.0,
+              "openings": 3,
+              "largest_filled": 1.314482703982493e-15
+            },
+            {
+              "missing": 0.022026986704448557,
+              "added": 2.238765901729316e-15,
+              "openings": 1,
+              "largest_filled": 1.9516344642806083e-15
+            }
+          ],
+          "junction_edges": 554,
+          "free_edges": 0,
+          "isolated": 0,
+          "matched_arcs": null,
+          "sha256": "ff636067637defdac22e1b442075f5a1c67aab8a171b101b14d83438e4061044"
+        },
+        {
+          "kind": "SourceCover",
+          "level": 0.01,
+          "file": "SourceCover-1.ma",
+          "centres": 1859,
+          "triangles": 2780,
+          "crossings": 0,
+          "abstract_betti": [
+            1,
+            183,
+            0
+          ],
+          "source_distance": 0.009972815629874721,
+          "extra_distance": 3.600002212501986e-15,
+          "radius": 0.009096660381133189,
+          "samples": 444765,
+          "views": [
+            {
+              "missing": 0.0,
+              "added": 6.644116633540234e-17,
+              "openings": 1,
+              "largest_filled": 3.728958327753249e-15
+            },
+            {
+              "missing": 0.09858106278262135,
+              "added": 0.0,
+              "openings": 3,
+              "largest_filled": 9.260822119589941e-16
+            },
+            {
+              "missing": 0.0821980849344107,
+              "added": 0.0,
+              "openings": 1,
+              "largest_filled": 1.8471190446195723e-15
+            }
+          ],
+          "junction_edges": 212,
+          "free_edges": 0,
+          "isolated": 0,
+          "matched_arcs": null,
+          "sha256": "9fa5b66037640bf05631fd0e944e49e1363b34eda0eb7e062d49bf7df0e2f6f1"
+        },
+        {
+          "kind": "SourceCover",
+          "level": 0.02,
+          "file": "SourceCover-2.ma",
+          "centres": 1719,
+          "triangles": 2527,
+          "crossings": 0,
+          "abstract_betti": [
+            1,
+            123,
+            0
+          ],
+          "source_distance": 0.01933532959084115,
+          "extra_distance": 3.600002212501986e-15,
+          "radius": 0.016788846665614733,
+          "samples": 422935,
+          "views": [
+            {
+              "missing": 0.0,
+              "added": 6.644116633540234e-17,
+              "openings": 1,
+              "largest_filled": 3.728181546321518e-15
+            },
+            {
+              "missing": 0.21765764037714877,
+              "added": 0.0,
+              "openings": 3,
+              "largest_filled": 9.22014880289344e-16
+            },
+            {
+              "missing": 0.16363375560023108,
+              "added": 0.0,
+              "openings": 1,
+              "largest_filled": 1.5969357322387319e-15
+            }
+          ],
+          "junction_edges": 56,
+          "free_edges": 0,
+          "isolated": 0,
+          "matched_arcs": null,
+          "sha256": "bc51a966bf67ccdb60da7e5ded67fed979444f25731c6000691a79d9d62e2360"
+        },
+        {
+          "kind": "Combined",
+          "level": 0.005,
+          "file": "Combined-0.ma",
+          "centres": 1976,
+          "triangles": 4545,
+          "crossings": 0,
+          "abstract_betti": [
+            1,
+            1,
+            0
+          ],
+          "source_distance": 0.004586682350432094,
+          "extra_distance": 0.0030824050301213476,
+          "radius": 0.004353082643264133,
+          "samples": 516104,
+          "views": [
+            {
+              "missing": 0.0007936048702778287,
+              "added": 0.00037268700544978897,
+              "openings": 1,
+              "largest_filled": 0.0005861423794555394
+            },
+            {
+              "missing": 0.001632791745563029,
+              "added": 0.0014322534353488695,
+              "openings": 3,
+              "largest_filled": 0.0015165810430513061
+            },
+            {
+              "missing": 0.0015256389308855734,
+              "added": 0.0007367406745683624,
+              "openings": 1,
+              "largest_filled": 0.0002667645563439853
+            }
+          ],
+          "junction_edges": 1712,
+          "free_edges": 0,
+          "isolated": 0,
+          "matched_arcs": 0.004928876133149009,
+          "sha256": "4dcca9cec4e49105b8aa9d44fe2221025e9ee5533a2164192e896f68d89e17a5"
+        },
+        {
+          "kind": "Combined",
+          "level": 0.01,
+          "file": "Combined-1.ma",
+          "centres": 1794,
+          "triangles": 4248,
+          "crossings": 0,
+          "abstract_betti": [
+            1,
+            1,
+            0
+          ],
+          "source_distance": 0.008799490929601122,
+          "extra_distance": 0.006588007145557446,
+          "radius": 0.00799736629812372,
+          "samples": 512961,
+          "views": [
+            {
+              "missing": 0.002551699973297224,
+              "added": 0.0013441399445802478,
+              "openings": 1,
+              "largest_filled": 0.0005861423794520413
+            },
+            {
+              "missing": 0.0067669801586597465,
+              "added": 0.0036737007908819305,
+              "openings": 3,
+              "largest_filled": 0.0020837190493465723
+            },
+            {
+              "missing": 0.005975697275878482,
+              "added": 0.0026063646943517106,
+              "openings": 1,
+              "largest_filled": 0.00026676455634396516
+            }
+          ],
+          "junction_edges": 1691,
+          "free_edges": 0,
+          "isolated": 0,
+          "matched_arcs": 0.009367325564193956,
+          "sha256": "9cbb2aaf26591aa24cbf4bb97174de16ed2504e4a3f733ea9ca3c3421b84e117"
+        },
+        {
+          "kind": "Combined",
+          "level": 0.02,
+          "file": "Combined-2.ma",
+          "centres": 1643,
+          "triangles": 3996,
+          "crossings": 0,
+          "abstract_betti": [
+            1,
+            1,
+            0
+          ],
+          "source_distance": 0.016452445089551994,
+          "extra_distance": 0.007924396684594394,
+          "radius": 0.015101383755032415,
+          "samples": 512498,
+          "views": [
+            {
+              "missing": 0.008103049590743934,
+              "added": 0.001996820696321273,
+              "openings": 1,
+              "largest_filled": 0.005141559225626926
+            },
+            {
+              "missing": 0.023759680268433985,
+              "added": 0.006648931911305014,
+              "openings": 3,
+              "largest_filled": 0.002083719049346074
+            },
+            {
+              "missing": 0.013185622108840557,
+              "added": 0.003974046209289649,
+              "openings": 1,
+              "largest_filled": 0.0029837381561112902
+            }
+          ],
+          "junction_edges": 1676,
+          "free_edges": 0,
+          "isolated": 0,
+          "matched_arcs": 0.019977298413205315,
+          "sha256": "a756f5d1dfda0fafd4291aa1559ea33c970bf62d2b3c58261ec642c57f020e36"
+        }
+      ],
+      "betti": [
+        1,
+        1,
+        0
+      ],
+      "original_junctions": 1722
+    }
+  }
+}

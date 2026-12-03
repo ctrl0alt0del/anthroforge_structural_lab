@@ -1,5 +1,7 @@
 # Structural Lab research handoff
 
+Phase 3.1 also tested enclosing boundaries. At 2%, quadric 3D contraction removed 67.7% of scapula faces and 50.9% of hip faces with full broad-view coverage and zero detected crossings. The rim and junction arcs changed. Read the [edge-on views and full benchmark](sheet-enclosure.html) and [methods and replay](../experiments/sheet_simplification/ENCLOSURE.md).
+
 Phase 3.1 compares four published approaches to simplifying an extracted sheet and a supplemental combination on the routed scapula and hip. The measurements include rim drift, junction correspondence, medial radius, crossings and face count at three tolerances. [Interactive results](phase3-1.html) · [Implementation provenance and replay](../experiments/sheet_simplification/README.md)
 
 The [unified editor](http://127.0.0.1:63372/) carries one of the four bones through Phases 1–4. The selected reduced model, or the actual surface produced by a guarded edit, can be passed into live coordinate checks. The atlas deep-links to the matching phase and specimen. See the [controls, tested outcomes and launch command](../experiments/editor/README.md#unified-structural-lab-editor).

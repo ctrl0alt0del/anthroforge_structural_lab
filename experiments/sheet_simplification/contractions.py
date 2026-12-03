@@ -129,10 +129,15 @@ class Combined(Gueziec):
 
 
 def reduce_guarded(model,method,tol,path):
+    factory = {"Vivodtzev":Vivodtzev,"Gueziec":Gueziec,"Combined":Combined}[method]
+    return checked_reduction(factory,model,tol,path)
+
+
+def checked_reduction(factory,model,tol,path):
     locks = set()
     attempts = 0
     while True:
-        state = {"Vivodtzev":Vivodtzev,"Gueziec":Gueziec,"Combined":Combined}[method](model,tol,locks)
+        state = factory(model,tol,locks)
         state.reduce_to_tolerance()
         state.save(path)
         points,faces,*_ = load_ma(path)

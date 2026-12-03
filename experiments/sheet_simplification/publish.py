@@ -1,28 +1,14 @@
 """Publish the experiment matrix, lossless models and a self-contained comparison."""
 import argparse
-import base64
 import hashlib
 import json
 from pathlib import Path
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
-import numpy as np
-from common import BONES, COMPARISONS, LEVELS, ROOT, case, incidence, load_ma
+from common import BONES, COMPARISONS, LEVELS, ROOT, case, load_ma
 from archive import write_rows
 from atlas_images import camera_settings
 
-HERE = Path(__file__).parent
-
-
-def encoded(a, dtype):
-    return base64.b64encode(np.ascontiguousarray(a,dtype=dtype).tobytes()).decode()
-
-
-def display(model):
-    v,f,_,_,_ = model
-    if len(v)>65535:
-        raise ValueError("The atlas index type cannot hold this mesh")
-    e,_,n = incidence(f)
-    return dict(v=encoded(v,"<f4"),f=encoded(f,"<u2"),rim=encoded(e[n==1],"<u2"),j=encoded(e[n>2],"<u2"))
+from sheet_report import display, render_page
 
 
 def append_row(path,row,archive):
@@ -71,8 +57,7 @@ def publish(work,out,page):
     write_rows(out,"matrix.csv",[csv_row(r) for r in rows])
     (out/"manifest.json").write_text(json.dumps(manifest,indent=2,allow_nan=False)+"\n",encoding="utf8")
     payload = json.dumps(dict(bones=bones,**manifest),separators=(",",":"),allow_nan=False)
-    html = (HERE/"report.html").read_text(encoding="utf8").replace("/*DATA*/",payload)
-    page.write_text(html.replace("/*VIEWER*/",(HERE/"viewer.js").read_text(encoding="utf8")),encoding="utf8")
+    render_page("report.html","viewer.js",payload,page)
 
 
 if __name__=="__main__":

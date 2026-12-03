@@ -1,5 +1,7 @@
 # Phase 3.1 · Simplifying the extracted medial sheet
 
+The follow-up allows the rim to enclose the original footprint. At the 2% setting the quadric 3D collapse kept 1,561 scapula faces and 2,390 hip faces. The comparison includes edge-on coverage, opening loss, a single-sheet outline and the earlier strict results. [Enclosure experiment](ENCLOSURE.md) · [Interactive views](../../docs/sheet-enclosure.html)
+
 The target is the fewest triangles observed at a fixed tolerance for the **same** MATTopo sheet, including its open rims, the curves along which sheets join, and the medial radius. The model being simplified is the extracted structure. The Phase 2 patches live on the bone surface and are separate from the sheet's native junctions. [Interactive comparison](../../docs/phase3-1.html) · [All measurements](../../benchmarks/phase3-1/matrix.csv) · [Full-precision medial meshes](../../benchmarks/phase3-1/geometry.zip) · [Hashes and native process exits](../../benchmarks/phase3-1/manifest.json)
 
 The scapula starts with 4,831 faces, 1,738 open rim edges and 1,438 edges shared by at least three faces. The hip bone starts with 4,871 faces, 1,743 rim edges and 1,722 junction edges. The accepted CGAL rib (196 edges) and femur (150 edges) have zero sheet faces. Each of the four approaches ran at 0.5%, 1% and 2% of the source bone's bounding-box diagonal on each sheet. Six additional runs combine two of their rules. Independent generation reproduced all 30 candidate files byte for byte.

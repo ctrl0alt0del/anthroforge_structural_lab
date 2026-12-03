@@ -67,8 +67,8 @@ def publish_reports(hosted):
     docs = Path("docs")
     routes = {"phase3-results.html": "phase2.html", "phase2-results.html": "phase3-unguided.html",
               "structural-simplification.html": "phase3.html", "phase4-results.html": "phase4.html",
-              "phase4-transfer.html": "phase4-transfer.html","phase3-1.html":"phase3-1.html"}
-    stages = ("classify","simplify","simplify","coordinates","coordinates","simplify")
+              "phase4-transfer.html": "phase4-transfer.html","phase3-1.html":"phase3-1.html","sheet-enclosure.html":"sheet-enclosure.html"}
+    stages = ("classify","simplify","simplify","coordinates","coordinates","simplify","simplify")
     for (source,target),phase in zip(routes.items(),stages,strict=True):
         page = (docs / source).read_text(encoding="utf8")
         for local, public in routes.items():

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Enclosing the medial sheet · Phase 3.1</title><style>/*STYLE*/</style></head><body>
+<p><a href="phase3-1.html">← Four-paper comparison</a></p>
+<h1>Enclosing the medial sheet</h1>
+<p>How many faces can we remove if the rim may extend beyond the original? Compare the broad view with the two edge-on views to see what survives in depth.</p>
+<div class="controls">
+<label>Bone<select id="bone"><option value="scapula">Right scapula</option><option value="pelvis">Right hip bone</option></select></label>
+<label>Setting<select id="level"><option value="0.005">0.5% of bone diagonal</option><option value="0.01">1% of bone diagonal</option><option value="0.02" selected>2% of bone diagonal</option></select></label>
+<label>Candidate<select id="method"><option value="Collapse">Bounded 3D collapse</option><option value="Quadric" selected>Quadric 3D collapse</option><option value="Enclosing">Single enclosing sheet</option><option value="SourceCover">Original-face cover</option><option value="Combined">Earlier strict result</option></select></label>
+<label>Starting view<select id="pose"><option value="0">Broad</option><option value="1">Edge-on A</option><option value="2">Edge-on B</option></select></label>
+<label>Display<select id="view"><option value="solid">Triangle sheets</option><option value="overlay">Projected footprints</option><option value="rims">Rims and junctions</option></select></label><button id="reset">Reset angle</button></div>
+<div class="stage"><section class="panel"><h3 id="left-label">Original MATTopo</h3><canvas id="original" aria-label="Original medial sheet"></canvas></section><section class="panel"><h3 id="right-label">Candidate</h3><canvas id="candidate" aria-label="Candidate medial sheet"></canvas></section></div>
+<p class="caption"><span id="key" class="legend"></span> · Drag either view to rotate both.</p>
+<p id="quality" role="status"></p><p id="detail"></p>
+<h2>Measurements at this setting</h2>
+<div class="scroll"><table><thead><tr><th>Candidate</th><th>Faces</th><th>Reduction</th><th>Missing in preset</th><th>Added in preset</th><th>Worst 3D error</th><th>Radius error</th><th>Crossings</th><th>Enclosure check</th></tr></thead><tbody id="results"></tbody></table></div>
+<p class="caption">The preset columns measure projected triangle area in the selected starting view, including interior gaps. Dragging changes the image. The table keeps its measured camera angle. Distance and radius errors are sampled maxima relative to the bone diagonal.</p>
+<details><summary>How to interpret the candidates</summary>
+<p>The enclosure check allows a missing broad-view fraction below 0.000001% for numerical precision. It also requires both 3D distance directions and radius error within the selected setting, unchanged Betti numbers, zero isolated points, zero free edges and zero detected crossings. Individual junction correspondence and edge-on coverage are reported separately.</p>
+<p>The two 3D collapse methods keep a collapse only when the surviving triangles cover its previous broad-view area. They check mesh links, folding and intersections. The bounded version limits accumulated travel and radius change. The quadric version ranks contractions by plane error and limits radius change. Both allow junctions to simplify. Equal Betti numbers count components, independent loops and enclosed cavities. They do not establish that every branch stayed in the same place.</p>
+<p>The single enclosing sheet fits a concave contour around the broad-view footprint, triangulates its interior and assigns one median depth per location. It reduces or merges layers seen along the same ray. Its positive area budget is twice the selected fraction and it protects at least 95% of the area of each resolved projected opening. Its setting controls the contour and triangle spacing. Its 3D error is measured independently.</p>
+<p>The original-face cover retains a subset of the input triangles. Every source face has a surviving triangle that represents all three vertices within the selected distance and radius limits. Source faces reconnect the pieces when necessary. New holes in the remaining sheet are counted. The earlier strict result preserves individual rim and junction arcs at the same setting.</p>
+<p id="floor"></p></details>
+<p><a href="../benchmarks/phase3-1/enclosure.json">All measurements</a> · <a href="../benchmarks/phase3-1/enclosure.zip">Meshes and source-face correspondence</a></p>
+<script>const data=/*DATA*/;
+/*VIEWER*/</script></body></html>
