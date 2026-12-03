@@ -1,14 +1,15 @@
-import {$,S,api,names} from "./state.js";
+import {$,S,api,names,sheetReport} from "./state.js";
 const tools={
  pick:["Point selection and guarded removal","/feature-editor","case"],radius:["Medial reduction, radius and ridge editing","/mesh-editor","case"],
  branch:["Terminal branch removal","/terminal-trial","case"],extract:["Extraction comparison","/studies/phase1-report.html","specimen"],
  loft:["CGAL cross-sections and guided loft","/studies/phase1-report.html","specimen"],classify:["Dimensional classification","/studies/phase3-results.html","specimen"],
  simplify:["Seven simplifiers and the acromion comparison","/studies/structural-simplification.html","specimen"],
+ sheet:["Phase 3.1 · Shape-preserving sheet simplification","/studies/phase3-1.html","specimen"],
  coords:["Historical coordinate and bend experiments","/studies/phase4-results.html","specimen"],transfer:["Phase 3 to Phase 4 results","/studies/phase4-transfer.html","specimen"],
  historical:["Unguided simplification benchmark","/studies/phase2-results.html","specimen"],pilot:["Guided-input pilot","/studies/guided-pilot.html","specimen"],
  trial:["Point and ridge marking trial","/guided-input/","specimen"]};
 function openTool(){
- const key=$("study").value,[,path,param]=tools[key],url=new URL(path,location.origin);
+ const key=$("study").value,[,path,param]=tools[key],url=new URL(key==="sheet"?sheetReport():path,location.origin);
  url.searchParams.set(param,S.bone);url.searchParams.set("method",$("method").value);if(key==="loft")url.hash="loft";
  $("tool-actions").hidden=!["radius","pick","branch"].includes(key);$("tool-note").textContent="";
  $("study-view").src=url.href;
@@ -35,6 +36,7 @@ function attached(){
  if(!path.startsWith("/studies/")&&!["/feature-editor","/terminal-trial","/mesh-editor"].includes(path))return;
  if(path.endsWith("phase1-report.html")){choose(doc,"specimen",S.bone);choose(doc,"loft-case",S.bone);}
  if(path.endsWith("phase3-results.html"))choose(doc,"specimen",S.bone);
+ if(path.endsWith("structural-simplification.html"))doc.querySelector('a[href="phase3-1.html"]').href=sheetReport()+"?specimen="+S.bone;
  if(path.endsWith("phase4-transfer.html")){choose(doc,"arm",$("arm").value);choose(doc,"policy",$("policy").value);}
  doc.querySelectorAll('a[href="/"]').forEach(a=>{a.onclick=e=>{e.preventDefault();$("drawer").close();};});
 }

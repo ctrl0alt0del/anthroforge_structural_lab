@@ -67,13 +67,14 @@ def publish_reports(hosted):
     docs = Path("docs")
     routes = {"phase3-results.html": "phase2.html", "phase2-results.html": "phase3-unguided.html",
               "structural-simplification.html": "phase3.html", "phase4-results.html": "phase4.html",
-              "phase4-transfer.html": "phase4-transfer.html"}
-    stages = ("classify","simplify","simplify","coordinates","coordinates")
+              "phase4-transfer.html": "phase4-transfer.html","phase3-1.html":"phase3-1.html"}
+    stages = ("classify","simplify","simplify","coordinates","coordinates","simplify")
     for (source,target),phase in zip(routes.items(),stages,strict=True):
         page = (docs / source).read_text(encoding="utf8")
         for local, public in routes.items():
             page = page.replace(f'href="{local}"', f'href="{public}"')
         (hosted / target).write_bytes(editor_entry(page,phase).encode("utf8"))
+    shutil.copytree("benchmarks/phase3-1",hosted/"benchmarks/phase3-1",dirs_exist_ok=True)
 
 
 def build(hosted=None):

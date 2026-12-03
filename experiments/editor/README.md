@@ -1,5 +1,7 @@
 # Unified Structural Lab editor
 
+**Phase 3.1** opens from the sheet method sweep or **Experiments & tools**. Rotate the original and simplified MATTopo sheets together, inspect their rims and junctions, or overlay their projected footprints. The report includes both bones and all tested tolerances. [Open the comparison on the atlas](http://127.0.0.1:63371/phase3-1.html)
+
 [Open the local workspace](http://127.0.0.1:63372/). Choose the rib, femur, right hip bone or scapula. All four phases share the source coordinates and specimen. The live workspace and its experiments run from the editor service. The separate atlas also links into it.
 
 ![The unified editor showing the two-patch acromion candidate on the original scapula](studio-workspace.png)

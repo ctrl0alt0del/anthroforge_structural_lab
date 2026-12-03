@@ -1,5 +1,7 @@
 # Structural mesh decomposition — research roadmap
 
+[Phase 3.1](phase3-1.html) tests tolerance-driven simplification of the original extracted sheets before intrinsic parameterization. The [experiment matrix](../benchmarks/phase3-1/matrix.csv) includes both routed sheet inputs, four research approaches, a combined control and the previous E11 result.
+
 This roadmap consolidates the original eight-phase research plan into a portable Markdown document and reconciles its status with the measured Phase 0 and Phase 1 results. Expected outputs are hypotheses for evaluation, never anatomical rules supplied to the extractor.
 
 ## Objective

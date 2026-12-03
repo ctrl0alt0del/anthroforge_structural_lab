@@ -3,6 +3,7 @@ export const names={scapula:"Right scapula",pelvis:"Right hip bone",rib:"Rib",fe
 export const phases={extract:"Structural extraction",classify:"Dimensional classification",simplify:"Structural simplification",coordinates:"Intrinsic coordinates"};
 export const kinds=["Compact","Curve","Sheet"];
 export const S={bone:"scapula",phase:"classify",mode:"feature",data:null,point:null,face:null,patch:null,preview:null,applied:null,coord:null,revision:0};
+export const sheetReport=()=>S.data?.sheet_report || "http://127.0.0.1:63371/phase3-1.html";
 export const pct=n=>(Number(n)*100).toFixed(2)+"%";
 export const num=n=>n==null?"—":Number(n).toLocaleString();
 export const packed=(s,T)=>new T(Uint8Array.from(atob(s),v=>v.charCodeAt(0)).buffer);

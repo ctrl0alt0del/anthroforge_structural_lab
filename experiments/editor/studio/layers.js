@@ -1,4 +1,4 @@
-import {$,S,api,note,stats,num,pct,kinds,sweep} from "./state.js";
+import {$,S,api,note,stats,num,pct,kinds,sweep,sheetReport} from "./state.js";
 import * as v from "./scene.js";
 const dimensions=[["0D · compact",v.colors[0]],["1D · curve",v.colors[1]],["2D · sheet",v.colors[2]]];
 export function classification(){
@@ -22,6 +22,8 @@ export async function extraction(ticket){
  note("Showing the archived extraction in the original bone coordinate system.");
 }
 export async function simplification(ticket){
+ $("sheet-report").hidden=S.data.info.extractor!=="mattopo";
+ $("sheet-report").href=sheetReport()+"?specimen="+S.bone;
  const params=sweep(),solid=$("representation").value==="solid";
  const p=await api("model",{...params,solid});if(ticket!==S.revision)return;
  const r=S.data.settings.find(r=>r.arm===params.arm&&r.method===params.method&&r.setting===params.setting);

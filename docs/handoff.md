@@ -1,5 +1,7 @@
 # Structural Lab research handoff
 
+Phase 3.1 compares four published approaches to simplifying an extracted sheet and a supplemental combination on the routed scapula and hip. The measurements include rim drift, junction correspondence, medial radius, crossings and face count at three tolerances. [Interactive results](phase3-1.html) · [Implementation provenance and replay](../experiments/sheet_simplification/README.md)
+
 The [unified editor](http://127.0.0.1:63372/) carries one of the four bones through Phases 1–4. The selected reduced model, or the actual surface produced by a guarded edit, can be passed into live coordinate checks. The atlas deep-links to the matching phase and specimen. See the [controls, tested outcomes and launch command](../experiments/editor/README.md#unified-structural-lab-editor).
 
 Current order: **extraction → dimensional classification (Phase 2) → structural simplification and feature rejection (Phase 3) → intrinsic coordinates (Phase 4)**. Keep the connected dimensions, native candidate boundaries and source correspondence available when examining a feature. Compare original and simplified inputs with the same Phase 4 measurements. [Current roadmap](roadmap.md) · [Scapula boundary experiment](phase4-results.md#can-patch-boundaries-help-simplification)

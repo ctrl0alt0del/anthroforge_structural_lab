@@ -15,6 +15,10 @@ ASSETS = {"/studio/"+f:HERE/"studio"/f for f in FILES}
 REPORTS = {"extraction":"phase1-report","classification":"phase3-results","simplification":"structural-simplification",
            "coordinates":"phase4-results","transfer":"phase4-transfer","unguided":"phase2-results","pilot":"guided-pilot"}
 ASSETS.update({"/studies/"+v+".html":ROOT/"docs"/(v+".html") for v in REPORTS.values()})
+SHEET_REPORT = "/studies/phase3-1.html"
+ASSETS[SHEET_REPORT] = ROOT/"docs/phase3-1.html"
+for filename in ("manifest.json","matrix.csv","geometry.zip"):
+    ASSETS["/benchmarks/phase3-1/"+filename] = ROOT/"benchmarks/phase3-1"/filename
 TRIAL = ROOT/"runs/phase1-web-site/dist/guided-input"
 ASSETS.update({"/guided-input/"+n:TRIAL/n for n in ("index.json","index.html","trial.js",
                *(name+".json" for name in (*BONES,"bent_plate","branch","curved_tube","ring","plate_control")))})
@@ -77,7 +81,7 @@ def download(data):
 
 def studio_api(route,data):
     name = choice(data,"case",BONES)
-    handlers = {"source":lambda:source(name),"bindings":lambda:bindings(name),"extract":lambda:medial(extraction(name,data["route"])),
+    handlers = {"source":lambda:dict(source(name),sheet_report=SHEET_REPORT),"bindings":lambda:bindings(name),"extract":lambda:medial(extraction(name,data["route"])),
                 "model":lambda:shape(data),"pick":lambda:describe(feature_args(data)),
                 "preview":lambda:edit_geometry(data),"coordinates":lambda:local_coordinates(data),
                 "check":lambda:check_displayed(local_coordinates(data),data["controls"])}

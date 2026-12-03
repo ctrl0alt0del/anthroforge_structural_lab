@@ -1,0 +1,1434 @@
+{
+  "levels": [
+    0.005,
+    0.01,
+    0.02
+  ],
+  "spacing": 0.0025,
+  "sources": {
+    "scapula": "220a7e409cd402e77d876ec610e9b78ac8402fa862a4e8be210c0e42747beb95",
+    "pelvis": "876d9089c7f808d87efc2b44caa33a8eb4acfb989de30beec13b32217d42a986"
+  },
+  "replay": {
+    "candidates": 30,
+    "byte_identical": 30,
+    "different": []
+  },
+  "controls": {
+    "disk": {
+      "input_triangles": 648,
+      "centres": 23,
+      "triangles": 21,
+      "crossings": 0,
+      "abstract_betti": [
+        1,
+        0,
+        0
+      ],
+      "sheet": 0.00737007623860895,
+      "radius": 1.471961680016039e-17,
+      "rim": 0.00737007623860895,
+      "junction": 0.0,
+      "matched": 0.00737007623860895,
+      "samples": 378980
+    },
+    "scapula": {
+      "envelope_patch": {
+        "input_triangles": 889,
+        "centres": 55,
+        "triangles": 65,
+        "crossings": 2,
+        "abstract_betti": [
+          1,
+          2,
+          0
+        ],
+        "sheet": 0.013557575261660133,
+        "radius": 0.012981129243743533,
+        "rim": 0.12721320902795605,
+        "junction": null,
+        "matched": null,
+        "samples": 222030
+      },
+      "hu_native": [
+        {
+          "key": "whole",
+          "tolerance": 1.017400292602,
+          "mode": "native",
+          "exit": 3
+        },
+        {
+          "key": "patch0",
+          "tolerance": 1.392227079177,
+          "mode": "native",
+          "exit": -11
+        }
+      ],
+      "hu_failed_patches": [
+        {
+          "key": "patch0",
+          "tolerance": 1.392227079177,
+          "mode": "locked",
+          "exit": -11
+        },
+        {
+          "key": "patch0",
+          "tolerance": 2.784454158353,
+          "mode": "locked",
+          "exit": -11
+        }
+      ]
+    },
+    "pelvis": {
+      "envelope_patch": {
+        "input_triangles": 571,
+        "centres": 51,
+        "triangles": 57,
+        "crossings": 0,
+        "abstract_betti": [
+          1,
+          2,
+          0
+        ],
+        "sheet": 0.014399823596832987,
+        "radius": 0.02042455392235526,
+        "rim": 0.08122473903213576,
+        "junction": null,
+        "matched": null,
+        "samples": 124859
+      },
+      "hu_native": [
+        {
+          "key": "whole",
+          "tolerance": 1.022421575894,
+          "mode": "native",
+          "exit": 3
+        },
+        {
+          "key": "patch0",
+          "tolerance": 1.607855579319,
+          "mode": "native",
+          "exit": -11
+        }
+      ],
+      "hu_failed_patches": [
+        {
+          "key": "patch1",
+          "tolerance": 1.849791336559,
+          "mode": "locked",
+          "exit": -11
+        },
+        {
+          "key": "patch1",
+          "tolerance": 3.699582673118,
+          "mode": "locked",
+          "exit": -11
+        },
+        {
+          "key": "patch1",
+          "tolerance": 7.399165346236,
+          "mode": "locked",
+          "exit": -11
+        },
+        {
+          "key": "patch4",
+          "tolerance": 3.592981744809,
+          "mode": "locked",
+          "exit": -11
+        },
+        {
+          "key": "patch4",
+          "tolerance": 7.185963489618,
+          "mode": "locked",
+          "exit": -11
+        },
+        {
+          "key": "patch4",
+          "tolerance": 14.371926979235,
+          "mode": "locked",
+          "exit": -11
+        }
+      ]
+    },
+    "hu_author_control": {
+      "original": 168,
+      "simplified": 90
+    }
+  },
+  "rows": [
+    {
+      "specimen": "scapula",
+      "method": "Original",
+      "level": null,
+      "file": "Original.ma",
+      "centres": 2378,
+      "triangles": 4831,
+      "crossings": 0,
+      "abstract_betti": [
+        1,
+        0,
+        0
+      ],
+      "sheet": 3.3589120570826003e-15,
+      "radius": 3.155462002801812e-15,
+      "rim": 7.80247688507185e-16,
+      "junction": 7.761642136844029e-16,
+      "matched": 7.865168136392128e-16,
+      "samples": 445538,
+      "free_edges": 0,
+      "isolated": 0,
+      "solid_iou": 1.0,
+      "view_lost": 0.0,
+      "view_added": 0.0,
+      "failures": [],
+      "sha256": "e30cbba03d3177c57b56aecbb469f7293a2747066b032a947ef7461e037d4049",
+      "member": "scapula/Original.ma",
+      "details": {}
+    },
+    {
+      "specimen": "scapula",
+      "method": "E11",
+      "level": null,
+      "file": "E11.ma",
+      "centres": 595,
+      "triangles": 1311,
+      "crossings": 31,
+      "abstract_betti": [
+        1,
+        0,
+        0
+      ],
+      "sheet": 0.04862837091285087,
+      "radius": 0.02605784736660864,
+      "rim": 0.06615878575277555,
+      "junction": 0.19053207143367293,
+      "matched": null,
+      "samples": 437176,
+      "free_edges": 5,
+      "isolated": 0,
+      "solid_iou": 0.8499831346975489,
+      "view_lost": 0.10380177250056412,
+      "view_added": 0.0011204568974237273,
+      "failures": [],
+      "sha256": "b338524839c0930bbad56d16ebcfb6ac3a888f9709bd4ab12d15ac57175e41c3",
+      "member": "scapula/E11.ma",
+      "details": {}
+    },
+    {
+      "specimen": "scapula",
+      "method": "Cohen",
+      "level": 0.005,
+      "file": "Cohen-0.ma",
+      "centres": 1087,
+      "triangles": 2561,
+      "crossings": 109,
+      "abstract_betti": [
+        1,
+        0,
+        0
+      ],
+      "sheet": 0.013380156071963417,
+      "radius": 0.010829878650773696,
+      "rim": 0.12129168760069642,
+      "junction": 0.11981784629496017,
+      "matched": null,
+      "samples": 472690,
+      "free_edges": 0,
+      "isolated": 0,
+      "solid_iou": 0.8942128543186699,
+      "view_lost": 0.008916969475330496,
+      "view_added": 0.0022875994989067765,
+      "failures": [
+        "sheet",
+        "radius",
+        "rim",
+        "junction",
+        "curve correspondence",
+        "crossings"
+      ],
+      "sha256": "3d57a40d8fea713e49626a45c0cf8a998753c568e5b855ac45882fd9d9205e6d",
+      "member": "scapula/Cohen-0.ma",
+      "details": {
+        "engine": "wildmeshing 2.0.0 QSlim with exact envelope predicates",
+        "source": "220a7e409cd402e77d876ec610e9b78ac8402fa862a4e8be210c0e42747beb95",
+        "frac": 0.005
+      }
+    },
+    {
+      "specimen": "scapula",
+      "method": "Cohen",
+      "level": 0.01,
+      "file": "Cohen-1.ma",
+      "centres": 923,
+      "triangles": 2332,
+      "crossings": 186,
+      "abstract_betti": [
+        1,
+        0,
+        0
+      ],
+      "sheet": 0.023748422865476078,
+      "radius": 0.018693446877361186,
+      "rim": 0.12129168760069642,
+      "junction": 0.12129168760069642,
+      "matched": null,
+      "samples": 494966,
+      "free_edges": 0,
+      "isolated": 0,
+      "solid_iou": 0.8539787491667007,
+      "view_lost": 0.019281195776499973,
+      "view_added": 0.002894513651677962,
+      "failures": [
+        "sheet",
+        "radius",
+        "rim",
+        "junction",
+        "curve correspondence",
+        "crossings"
+      ],
+      "sha256": "2f452904de27fe05be454ca5230c44824fbe98ddcd9f9a30fda9cd58f8be089f",
+      "member": "scapula/Cohen-1.ma",
+      "details": {
+        "engine": "wildmeshing 2.0.0 QSlim with exact envelope predicates",
+        "source": "220a7e409cd402e77d876ec610e9b78ac8402fa862a4e8be210c0e42747beb95",
+        "frac": 0.01
+      }
+    },
+    {
+      "specimen": "scapula",
+      "method": "Cohen",
+      "level": 0.02,
+      "file": "Cohen-2.ma",
+      "centres": 895,
+      "triangles": 2292,
+      "crossings": 169,
+      "abstract_betti": [
+        1,
+        0,
+        0
+      ],
+      "sheet": 0.028247360077925266,
+      "radius": 0.02189168777486087,
+      "rim": 0.12129168760069642,
+      "junction": 0.12129168760069642,
+      "matched": null,
+      "samples": 558122,
+      "free_edges": 0,
+      "isolated": 0,
+      "solid_iou": 0.8172933706132901,
+      "view_lost": 0.01907889105890958,
+      "view_added": 0.004769722764727395,
+      "failures": [
+        "sheet",
+        "radius",
+        "rim",
+        "junction",
+        "curve correspondence",
+        "crossings"
+      ],
+      "sha256": "c83a5084a6c2c575548614e0537a7bccc7d518f926ac7be5b9196c21333b4b8c",
+      "member": "scapula/Cohen-2.ma",
+      "details": {
+        "engine": "wildmeshing 2.0.0 QSlim with exact envelope predicates",
+        "source": "220a7e409cd402e77d876ec610e9b78ac8402fa862a4e8be210c0e42747beb95",
+        "frac": 0.02
+      }
+    },
+    {
+      "specimen": "scapula",
+      "method": "Vivodtzev",
+      "level": 0.005,
+      "file": "Vivodtzev-0.ma",
+      "centres": 1556,
+      "triangles": 3518,
+      "crossings": 0,
+      "abstract_betti": [
+        1,
+        0,
+        0
+      ],
+      "sheet": 0.012158873508540849,
+      "radius": 0.01094816352134793,
+      "rim": 0.012158873508540849,
+      "junction": 0.00808553168753106,
+      "matched": 0.012560551175641047,
+      "samples": 452881,
+      "free_edges": 0,
+      "isolated": 0,
+      "solid_iou": 0.9630285688331743,
+      "view_lost": 0.005668422567869342,
+      "view_added": 0.0021903376154498557,
+      "failures": [
+        "sheet",
+        "radius",
+        "rim",
+        "junction",
+        "curve correspondence"
+      ],
+      "sha256": "4cd4e630dda236e8fa9d9745e6e0ead2813d66d6200362981874728ced920298",
+      "member": "scapula/Vivodtzev-0.ma",
+      "details": {
+        "attempts": 2,
+        "locked": 18,
+        "source": "220a7e409cd402e77d876ec610e9b78ac8402fa862a4e8be210c0e42747beb95",
+        "frac": 0.005
+      }
+    },
+    {
+      "specimen": "scapula",
+      "method": "Vivodtzev",
+      "level": 0.01,
+      "file": "Vivodtzev-1.ma",
+      "centres": 1512,
+      "triangles": 3448,
+      "crossings": 0,
+      "abstract_betti": [
+        1,
+        0,
+        0
+      ],
+      "sheet": 0.012158873508540849,
+      "radius": 0.01094816352134793,
+      "rim": 0.012158873508540849,
+      "junction": 0.009140511963946624,
+      "matched": 0.014486908243243984,
+      "samples": 453891,
+      "free_edges": 0,
+      "isolated": 0,
+      "solid_iou": 0.9492446408311936,
+      "view_lost": 0.006080812953726687,
+      "view_added": 0.0025793851492775387,
+      "failures": [
+        "sheet",
+        "radius",
+        "rim",
+        "curve correspondence"
+      ],
+      "sha256": "53528ee6a63d6d4d673a710e1b8e523255b4145bbe74a5a5a64bcc12bb297262",
+      "member": "scapula/Vivodtzev-1.ma",
+      "details": {
+        "attempts": 2,
+        "locked": 38,
+        "source": "220a7e409cd402e77d876ec610e9b78ac8402fa862a4e8be210c0e42747beb95",
+        "frac": 0.01
+      }
+    },
+    {
+      "specimen": "scapula",
+      "method": "Vivodtzev",
+      "level": 0.02,
+      "file": "Vivodtzev-2.ma",
+      "centres": 1490,
+      "triangles": 3422,
+      "crossings": 0,
+      "abstract_betti": [
+        1,
+        0,
+        0
+      ],
+      "sheet": 0.013983190336051802,
+      "radius": 0.01094816352134793,
+      "rim": 0.015897219278093892,
+      "junction": 0.009140511963946624,
+      "matched": 0.018465313263777965,
+      "samples": 460898,
+      "free_edges": 0,
+      "isolated": 0,
+      "solid_iou": 0.9289977452584111,
+      "view_lost": 0.006111936756432901,
+      "view_added": 0.0032524373827994306,
+      "failures": [],
+      "sha256": "1a0e35bcc47e39dd7b9a9c2b34d0cf8259e58710eabdb8113d7f541a52eddedf",
+      "member": "scapula/Vivodtzev-2.ma",
+      "details": {
+        "attempts": 2,
+        "locked": 45,
+        "source": "220a7e409cd402e77d876ec610e9b78ac8402fa862a4e8be210c0e42747beb95",
+        "frac": 0.02
+      }
+    },
+    {
+      "specimen": "scapula",
+      "method": "Hu",
+      "level": 0.005,
+      "file": "Hu-0.ma",
+      "centres": 2012,
+      "triangles": 4099,
+      "crossings": 113,
+      "abstract_betti": [
+        1,
+        0,
+        0
+      ],
+      "sheet": 0.005115342453105734,
+      "radius": 0.0075993122228524,
+      "rim": 7.80247688507185e-16,
+      "junction": 0.008836799851221641,
+      "matched": null,
+      "samples": 539373,
+      "free_edges": 0,
+      "isolated": 0,
+      "solid_iou": 0.9073095268789481,
+      "view_lost": 0.0,
+      "view_added": 0.00017118091488418054,
+      "failures": [
+        "sheet",
+        "radius",
+        "junction",
+        "curve correspondence",
+        "crossings"
+      ],
+      "sha256": "0482054116194d3f3c6951b74678c4c4402e3b5bac1cbec33360fae9970243cd",
+      "member": "scapula/Hu-0.ma",
+      "details": {
+        "patches": 1287,
+        "attempted": 16,
+        "failed": 0,
+        "replaced": 15,
+        "source": "220a7e409cd402e77d876ec610e9b78ac8402fa862a4e8be210c0e42747beb95",
+        "frac": 0.005
+      }
+    },
+    {
+      "specimen": "scapula",
+      "method": "Hu",
+      "level": 0.01,
+      "file": "Hu-1.ma",
+      "centres": 2211,
+      "triangles": 4497,
+      "crossings": 30,
+      "abstract_betti": [
+        1,
+        0,
+        0
+      ],
+      "sheet": 0.012164631276266595,
+      "radius": 0.011581437407592935,
+      "rim": 7.80247688507185e-16,
+      "junction": 0.05863368133976497,
+      "matched": null,
+      "samples": 595762,
+      "free_edges": 0,
+      "isolated": 0,
+      "solid_iou": 0.9557071626907115,
+      "view_lost": 0.0,
+      "view_added": 0.0014355853998241504,
+      "failures": [
+        "sheet",
+        "radius",
+        "junction",
+        "curve correspondence",
+        "crossings"
+      ],
+      "sha256": "e1dbf36837f86a70afaee96c07e0ca079dce32075bbfe54fc3300c0d6af6999d",
+      "member": "scapula/Hu-1.ma",
+      "details": {
+        "patches": 1287,
+        "attempted": 16,
+        "failed": 1,
+        "replaced": 14,
+        "source": "220a7e409cd402e77d876ec610e9b78ac8402fa862a4e8be210c0e42747beb95",
+        "frac": 0.01
+      }
+    },
+    {
+      "specimen": "scapula",
+      "method": "Hu",
+      "level": 0.02,
+      "file": "Hu-2.ma",
+      "centres": 2211,
+      "triangles": 4497,
+      "crossings": 30,
+      "abstract_betti": [
+        1,
+        0,
+        0
+      ],
+      "sheet": 0.012420243772640723,
+      "radius": 0.011616963981475147,
+      "rim": 7.80247688507185e-16,
+      "junction": 0.05918640970453897,
+      "matched": null,
+      "samples": 602673,
+      "free_edges": 0,
+      "isolated": 0,
+      "solid_iou": 0.9542643398953847,
+      "view_lost": 0.0,
+      "view_added": 0.0015095044312514103,
+      "failures": [
+        "junction",
+        "curve correspondence",
+        "crossings"
+      ],
+      "sha256": "a34eea02bb82b3a17087a0b0af4f95e5e0f1c613645228592b86d112c03929fd",
+      "member": "scapula/Hu-2.ma",
+      "details": {
+        "patches": 1287,
+        "attempted": 16,
+        "failed": 1,
+        "replaced": 14,
+        "source": "220a7e409cd402e77d876ec610e9b78ac8402fa862a4e8be210c0e42747beb95",
+        "frac": 0.02
+      }
+    },
+    {
+      "specimen": "scapula",
+      "method": "Gueziec",
+      "level": 0.005,
+      "file": "Gueziec-0.ma",
+      "centres": 1676,
+      "triangles": 3463,
+      "crossings": 0,
+      "abstract_betti": [
+        1,
+        0,
+        0
+      ],
+      "sheet": 0.011823984120510908,
+      "radius": 0.009361509854979206,
+      "rim": 0.017301736238402445,
+      "junction": 0.06264414815073943,
+      "matched": null,
+      "samples": 428319,
+      "free_edges": 4,
+      "isolated": 0,
+      "solid_iou": 0.9943128108970882,
+      "view_lost": 0.0023809709070254205,
+      "view_added": 0.0019491281444766922,
+      "failures": [
+        "sheet",
+        "radius",
+        "rim",
+        "junction",
+        "curve correspondence",
+        "complex topology"
+      ],
+      "sha256": "f78c7ba05ed8b6584fc89c20e314ee53a5c94b44b6667ac5dc5aed362639ecab",
+      "member": "scapula/Gueziec-0.ma",
+      "details": {
+        "attempts": 2,
+        "locked": 36,
+        "source": "220a7e409cd402e77d876ec610e9b78ac8402fa862a4e8be210c0e42747beb95",
+        "frac": 0.005
+      }
+    },
+    {
+      "specimen": "scapula",
+      "method": "Gueziec",
+      "level": 0.01,
+      "file": "Gueziec-1.ma",
+      "centres": 1171,
+      "triangles": 2453,
+      "crossings": 0,
+      "abstract_betti": [
+        1,
+        0,
+        0
+      ],
+      "sheet": 0.010762408119876292,
+      "radius": 0.007910407899900064,
+      "rim": 0.02852136719643315,
+      "junction": 0.12130946802413915,
+      "matched": null,
+      "samples": 412468,
+      "free_edges": 2,
+      "isolated": 0,
+      "solid_iou": 0.9791055378818297,
+      "view_lost": 0.007142912721076261,
+      "view_added": 0.004053875302484458,
+      "failures": [
+        "sheet",
+        "rim",
+        "junction",
+        "curve correspondence",
+        "complex topology"
+      ],
+      "sha256": "cc1a852989928963755bb760112161632f6f3d3d735bba83b577bf7df418f33d",
+      "member": "scapula/Gueziec-1.ma",
+      "details": {
+        "attempts": 3,
+        "locked": 183,
+        "source": "220a7e409cd402e77d876ec610e9b78ac8402fa862a4e8be210c0e42747beb95",
+        "frac": 0.01
+      }
+    },
+    {
+      "specimen": "scapula",
+      "method": "Gueziec",
+      "level": 0.02,
+      "file": "Gueziec-2.ma",
+      "centres": 874,
+      "triangles": 1893,
+      "crossings": 0,
+      "abstract_betti": [
+        1,
+        0,
+        0
+      ],
+      "sheet": 0.015485785109363305,
+      "radius": 0.01447085210795093,
+      "rim": 0.11722420771231545,
+      "junction": 0.13248229527834027,
+      "matched": null,
+      "samples": 403334,
+      "free_edges": 0,
+      "isolated": 0,
+      "solid_iou": 0.9446466809421842,
+      "view_lost": 0.014285825442152521,
+      "view_added": 0.00522879885464406,
+      "failures": [
+        "rim",
+        "junction",
+        "curve correspondence"
+      ],
+      "sha256": "75000cb0431243c862d5eb8aa0f81a6941dafced0f9271427b7de3bbc856bd75",
+      "member": "scapula/Gueziec-2.ma",
+      "details": {
+        "attempts": 4,
+        "locked": 392,
+        "source": "220a7e409cd402e77d876ec610e9b78ac8402fa862a4e8be210c0e42747beb95",
+        "frac": 0.02
+      }
+    },
+    {
+      "specimen": "scapula",
+      "method": "Combined",
+      "level": 0.005,
+      "file": "Combined-0.ma",
+      "centres": 2013,
+      "triangles": 4277,
+      "crossings": 0,
+      "abstract_betti": [
+        1,
+        0,
+        0
+      ],
+      "sheet": 0.004912398571009428,
+      "radius": 0.0043325646346890085,
+      "rim": 0.004912398571009428,
+      "junction": 0.003353147901615489,
+      "matched": 0.004912398571009428,
+      "samples": 438460,
+      "free_edges": 0,
+      "isolated": 0,
+      "solid_iou": 0.9985425452741256,
+      "view_lost": 0.0009570569332161004,
+      "view_added": 0.0008636855250974564,
+      "failures": [],
+      "sha256": "dee12aaf9274955e24c36bc574d8c133f20411029ae3dde6f603e11d4febb713",
+      "member": "scapula/Combined-0.ma",
+      "details": {
+        "attempts": 1,
+        "locked": 0,
+        "source": "220a7e409cd402e77d876ec610e9b78ac8402fa862a4e8be210c0e42747beb95",
+        "frac": 0.005
+      }
+    },
+    {
+      "specimen": "scapula",
+      "method": "Combined",
+      "level": 0.01,
+      "file": "Combined-1.ma",
+      "centres": 1765,
+      "triangles": 3884,
+      "crossings": 0,
+      "abstract_betti": [
+        1,
+        0,
+        0
+      ],
+      "sheet": 0.006840528234631416,
+      "radius": 0.005992513995955288,
+      "rim": 0.008477084435676706,
+      "junction": 0.009140511963946624,
+      "matched": 0.009140511963946624,
+      "samples": 433649,
+      "free_edges": 0,
+      "isolated": 0,
+      "solid_iou": 0.9934577849266127,
+      "view_lost": 0.003050132665209035,
+      "view_added": 0.0017623853282394042,
+      "failures": [],
+      "sha256": "547895ba2cfca42b7f5725e99291d129523b22a9c08b75bc8ae134b112ac97af",
+      "member": "scapula/Combined-1.ma",
+      "details": {
+        "attempts": 1,
+        "locked": 0,
+        "source": "220a7e409cd402e77d876ec610e9b78ac8402fa862a4e8be210c0e42747beb95",
+        "frac": 0.01
+      }
+    },
+    {
+      "specimen": "scapula",
+      "method": "Combined",
+      "level": 0.02,
+      "file": "Combined-2.ma",
+      "centres": 1582,
+      "triangles": 3583,
+      "crossings": 0,
+      "abstract_betti": [
+        1,
+        0,
+        0
+      ],
+      "sheet": 0.012067302059767538,
+      "radius": 0.01094816352134793,
+      "rim": 0.012067302059767538,
+      "junction": 0.009140511963946624,
+      "matched": 0.014486908243243984,
+      "samples": 432536,
+      "free_edges": 0,
+      "isolated": 0,
+      "solid_iou": 0.9816068659512075,
+      "view_lost": 0.004886437024875699,
+      "view_added": 0.0031396135979894022,
+      "failures": [],
+      "sha256": "87d2649cccddeca4f16d5cf99fb148b0656fe88823a55292fcb1978068976e60",
+      "member": "scapula/Combined-2.ma",
+      "details": {
+        "attempts": 1,
+        "locked": 0,
+        "source": "220a7e409cd402e77d876ec610e9b78ac8402fa862a4e8be210c0e42747beb95",
+        "frac": 0.02
+      }
+    },
+    {
+      "specimen": "pelvis",
+      "method": "Original",
+      "level": null,
+      "file": "Original.ma",
+      "centres": 2187,
+      "triangles": 4871,
+      "crossings": 0,
+      "abstract_betti": [
+        1,
+        1,
+        0
+      ],
+      "sheet": 4.5938622050098076e-15,
+      "radius": 1.2177758801357184e-15,
+      "rim": 7.591035761743326e-16,
+      "junction": 8.182012274917479e-16,
+      "matched": 8.238311188599649e-16,
+      "samples": 520848,
+      "free_edges": 0,
+      "isolated": 0,
+      "solid_iou": 1.0,
+      "view_lost": 0.0,
+      "view_added": 0.0,
+      "failures": [],
+      "sha256": "21a9fff367c56b15197a65d1485d74ded4c808fb5ba3c389c27238a969b9f0af",
+      "member": "pelvis/Original.ma",
+      "details": {}
+    },
+    {
+      "specimen": "pelvis",
+      "method": "E11",
+      "level": null,
+      "file": "E11.ma",
+      "centres": 547,
+      "triangles": 1384,
+      "crossings": 73,
+      "abstract_betti": [
+        1,
+        1,
+        0
+      ],
+      "sheet": 0.04798555159877731,
+      "radius": 0.030662453647337554,
+      "rim": 0.06426724331472863,
+      "junction": 0.07783420007583348,
+      "matched": null,
+      "samples": 495581,
+      "free_edges": 1,
+      "isolated": 0,
+      "solid_iou": 0.9121901306915957,
+      "view_lost": 0.10197575470232889,
+      "view_added": 0.003833797912255892,
+      "failures": [],
+      "sha256": "96112a1c6798788c153dceb04ed4b64af57199299d54c9104542e0fd31f2ad2a",
+      "member": "pelvis/E11.ma",
+      "details": {}
+    },
+    {
+      "specimen": "pelvis",
+      "method": "Cohen",
+      "level": 0.005,
+      "file": "Cohen-0.ma",
+      "centres": 1282,
+      "triangles": 3139,
+      "crossings": 106,
+      "abstract_betti": [
+        1,
+        1,
+        0
+      ],
+      "sheet": 0.017229690516480087,
+      "radius": 0.015121848123111039,
+      "rim": 0.06661616098020869,
+      "junction": 0.0791826494831313,
+      "matched": null,
+      "samples": 535876,
+      "free_edges": 0,
+      "isolated": 0,
+      "solid_iou": 0.9508695956944693,
+      "view_lost": 0.00805179305665683,
+      "view_added": 0.0017656723860282999,
+      "failures": [
+        "sheet",
+        "radius",
+        "rim",
+        "junction",
+        "curve correspondence",
+        "crossings"
+      ],
+      "sha256": "1503f1d03f40589161a02c3ccd5803aa546d9e640cb6bf3ad574695e45e0f05a",
+      "member": "pelvis/Cohen-0.ma",
+      "details": {
+        "engine": "wildmeshing 2.0.0 QSlim with exact envelope predicates",
+        "source": "876d9089c7f808d87efc2b44caa33a8eb4acfb989de30beec13b32217d42a986",
+        "frac": 0.005
+      }
+    },
+    {
+      "specimen": "pelvis",
+      "method": "Cohen",
+      "level": 0.01,
+      "file": "Cohen-1.ma",
+      "centres": 1091,
+      "triangles": 2879,
+      "crossings": 212,
+      "abstract_betti": [
+        1,
+        1,
+        0
+      ],
+      "sheet": 0.020553263049944228,
+      "radius": 0.019135716417658103,
+      "rim": 0.06661616098020869,
+      "junction": 0.0791826494831313,
+      "matched": null,
+      "samples": 547847,
+      "free_edges": 0,
+      "isolated": 0,
+      "solid_iou": 0.9317402486069438,
+      "view_lost": 0.015139005828353756,
+      "view_added": 0.005027261654663909,
+      "failures": [
+        "sheet",
+        "radius",
+        "rim",
+        "junction",
+        "curve correspondence",
+        "crossings"
+      ],
+      "sha256": "094f290ff6d0ad412062d84ec81a98db0d138d9d2f2692e69f4625f098284fea",
+      "member": "pelvis/Cohen-1.ma",
+      "details": {
+        "engine": "wildmeshing 2.0.0 QSlim with exact envelope predicates",
+        "source": "876d9089c7f808d87efc2b44caa33a8eb4acfb989de30beec13b32217d42a986",
+        "frac": 0.01
+      }
+    },
+    {
+      "specimen": "pelvis",
+      "method": "Cohen",
+      "level": 0.02,
+      "file": "Cohen-2.ma",
+      "centres": 1034,
+      "triangles": 2816,
+      "crossings": 257,
+      "abstract_betti": [
+        1,
+        1,
+        0
+      ],
+      "sheet": 0.026969261724610206,
+      "radius": 0.025563190997738655,
+      "rim": 0.06661616098020869,
+      "junction": 0.0791826494831313,
+      "matched": null,
+      "samples": 563665,
+      "free_edges": 0,
+      "isolated": 0,
+      "solid_iou": 0.8981659517822808,
+      "view_lost": 0.02246600126975823,
+      "view_added": 0.007929176918738198,
+      "failures": [
+        "sheet",
+        "radius",
+        "rim",
+        "junction",
+        "curve correspondence",
+        "crossings"
+      ],
+      "sha256": "4928d16734e3c005a1d8ca43f349323f117e0438ecc8a4b3c482ecebc8f55e52",
+      "member": "pelvis/Cohen-2.ma",
+      "details": {
+        "engine": "wildmeshing 2.0.0 QSlim with exact envelope predicates",
+        "source": "876d9089c7f808d87efc2b44caa33a8eb4acfb989de30beec13b32217d42a986",
+        "frac": 0.02
+      }
+    },
+    {
+      "specimen": "pelvis",
+      "method": "Vivodtzev",
+      "level": 0.005,
+      "file": "Vivodtzev-0.ma",
+      "centres": 1645,
+      "triangles": 4003,
+      "crossings": 0,
+      "abstract_betti": [
+        1,
+        1,
+        0
+      ],
+      "sheet": 0.020561272058403426,
+      "radius": 0.0191431730494487,
+      "rim": 0.020561272058403426,
+      "junction": 0.011386980595766847,
+      "matched": 0.020561272058403426,
+      "samples": 514948,
+      "free_edges": 0,
+      "isolated": 0,
+      "solid_iou": 0.9875534029012559,
+      "view_lost": 0.009686674895571923,
+      "view_added": 0.002365129060297167,
+      "failures": [
+        "sheet",
+        "radius",
+        "rim",
+        "junction",
+        "curve correspondence"
+      ],
+      "sha256": "f8da9d5e83ed9138143fd7dc293af851bca67557d7b81268368e1c389becb45c",
+      "member": "pelvis/Vivodtzev-0.ma",
+      "details": {
+        "attempts": 2,
+        "locked": 20,
+        "source": "876d9089c7f808d87efc2b44caa33a8eb4acfb989de30beec13b32217d42a986",
+        "frac": 0.005
+      }
+    },
+    {
+      "specimen": "pelvis",
+      "method": "Vivodtzev",
+      "level": 0.01,
+      "file": "Vivodtzev-1.ma",
+      "centres": 1616,
+      "triangles": 3957,
+      "crossings": 0,
+      "abstract_betti": [
+        1,
+        1,
+        0
+      ],
+      "sheet": 0.020561272058403426,
+      "radius": 0.0191431730494487,
+      "rim": 0.020561272058403426,
+      "junction": 0.02165801422158019,
+      "matched": 0.02165801422158019,
+      "samples": 522759,
+      "free_edges": 0,
+      "isolated": 0,
+      "solid_iou": 0.9792787901049236,
+      "view_lost": 0.010294305979035365,
+      "view_added": 0.0034196278463974016,
+      "failures": [
+        "sheet",
+        "radius",
+        "rim",
+        "junction",
+        "curve correspondence"
+      ],
+      "sha256": "3ace77038d50534a973a26722ed9fcd7a5f273c30c67be0bb6e1bd7aaa1306d0",
+      "member": "pelvis/Vivodtzev-1.ma",
+      "details": {
+        "attempts": 2,
+        "locked": 60,
+        "source": "876d9089c7f808d87efc2b44caa33a8eb4acfb989de30beec13b32217d42a986",
+        "frac": 0.01
+      }
+    },
+    {
+      "specimen": "pelvis",
+      "method": "Vivodtzev",
+      "level": 0.02,
+      "file": "Vivodtzev-2.ma",
+      "centres": 1589,
+      "triangles": 3914,
+      "crossings": 0,
+      "abstract_betti": [
+        1,
+        1,
+        0
+      ],
+      "sheet": 0.020561272058403426,
+      "radius": 0.0191431730494487,
+      "rim": 0.020561272058403426,
+      "junction": 0.0353937528091879,
+      "matched": 0.03801340986719412,
+      "samples": 530073,
+      "free_edges": 0,
+      "isolated": 0,
+      "solid_iou": 0.9689872165274864,
+      "view_lost": 0.010504115815029469,
+      "view_added": 0.0028664928242311287,
+      "failures": [
+        "sheet",
+        "rim",
+        "junction",
+        "curve correspondence"
+      ],
+      "sha256": "1facc162176feb87d8c4ad2fe5a6c18b2f1b1e35d1d420a12b75e04bd9cb0526",
+      "member": "pelvis/Vivodtzev-2.ma",
+      "details": {
+        "attempts": 2,
+        "locked": 70,
+        "source": "876d9089c7f808d87efc2b44caa33a8eb4acfb989de30beec13b32217d42a986",
+        "frac": 0.02
+      }
+    },
+    {
+      "specimen": "pelvis",
+      "method": "Hu",
+      "level": 0.005,
+      "file": "Hu-0.ma",
+      "centres": 2020,
+      "triangles": 4537,
+      "crossings": 28,
+      "abstract_betti": [
+        1,
+        1,
+        0
+      ],
+      "sheet": 0.004951614048315604,
+      "radius": 0.012848979457269549,
+      "rim": 7.591035761743326e-16,
+      "junction": 0.07395853147854231,
+      "matched": null,
+      "samples": 579093,
+      "free_edges": 0,
+      "isolated": 0,
+      "solid_iou": 0.959165623043206,
+      "view_lost": 0.00011171692565919799,
+      "view_added": 0.0,
+      "failures": [
+        "radius",
+        "junction",
+        "curve correspondence",
+        "crossings"
+      ],
+      "sha256": "54b02bd619770d15eef2f2885a282c3fcef514f330c45a47f10748f0a6486537",
+      "member": "pelvis/Hu-0.ma",
+      "details": {
+        "patches": 1586,
+        "attempted": 17,
+        "failed": 2,
+        "replaced": 15,
+        "source": "876d9089c7f808d87efc2b44caa33a8eb4acfb989de30beec13b32217d42a986",
+        "frac": 0.005
+      }
+    },
+    {
+      "specimen": "pelvis",
+      "method": "Hu",
+      "level": 0.01,
+      "file": "Hu-1.ma",
+      "centres": 2019,
+      "triangles": 4535,
+      "crossings": 29,
+      "abstract_betti": [
+        1,
+        1,
+        0
+      ],
+      "sheet": 0.00927994358409523,
+      "radius": 0.00978317644666038,
+      "rim": 7.591035761743326e-16,
+      "junction": 0.07272617667380654,
+      "matched": null,
+      "samples": 602908,
+      "free_edges": 0,
+      "isolated": 0,
+      "solid_iou": 0.9601383212826156,
+      "view_lost": 0.00011171692565919799,
+      "view_added": 0.0,
+      "failures": [
+        "junction",
+        "curve correspondence",
+        "crossings"
+      ],
+      "sha256": "5292da8d50f5aa72614627a299edb9e4c27fad1220a7de9f29ce4bb28c975cd1",
+      "member": "pelvis/Hu-1.ma",
+      "details": {
+        "patches": 1586,
+        "attempted": 17,
+        "failed": 2,
+        "replaced": 15,
+        "source": "876d9089c7f808d87efc2b44caa33a8eb4acfb989de30beec13b32217d42a986",
+        "frac": 0.01
+      }
+    },
+    {
+      "specimen": "pelvis",
+      "method": "Hu",
+      "level": 0.02,
+      "file": "Hu-2.ma",
+      "centres": 2018,
+      "triangles": 4533,
+      "crossings": 33,
+      "abstract_betti": [
+        1,
+        1,
+        0
+      ],
+      "sheet": 0.018350111630287463,
+      "radius": 0.01728266920379912,
+      "rim": 7.591035761743326e-16,
+      "junction": 0.05435609847126009,
+      "matched": null,
+      "samples": 650550,
+      "free_edges": 0,
+      "isolated": 0,
+      "solid_iou": 0.9405788248757065,
+      "view_lost": 0.00011171692565919799,
+      "view_added": 0.0,
+      "failures": [
+        "junction",
+        "curve correspondence",
+        "crossings"
+      ],
+      "sha256": "5be18cc3e0a6068c870291e45bd52a796393cbbafed1360b4e4d7c0f06f66c61",
+      "member": "pelvis/Hu-2.ma",
+      "details": {
+        "patches": 1586,
+        "attempted": 17,
+        "failed": 2,
+        "replaced": 15,
+        "source": "876d9089c7f808d87efc2b44caa33a8eb4acfb989de30beec13b32217d42a986",
+        "frac": 0.02
+      }
+    },
+    {
+      "specimen": "pelvis",
+      "method": "Gueziec",
+      "level": 0.005,
+      "file": "Gueziec-0.ma",
+      "centres": 1720,
+      "triangles": 3836,
+      "crossings": 0,
+      "abstract_betti": [
+        1,
+        1,
+        0
+      ],
+      "sheet": 0.006621733698955005,
+      "radius": 0.006522069471520944,
+      "rim": 0.026155595276805315,
+      "junction": 0.03333875835107615,
+      "matched": null,
+      "samples": 504355,
+      "free_edges": 1,
+      "isolated": 0,
+      "solid_iou": 0.9974738039151978,
+      "view_lost": 0.0020599511170330165,
+      "view_added": 0.0008528633593007065,
+      "failures": [
+        "sheet",
+        "radius",
+        "rim",
+        "junction",
+        "curve correspondence",
+        "complex topology"
+      ],
+      "sha256": "21ce43275aef03d1d2add805337bde3133614a1eb1071ff507c7ede196a8189b",
+      "member": "pelvis/Gueziec-0.ma",
+      "details": {
+        "attempts": 3,
+        "locked": 91,
+        "source": "876d9089c7f808d87efc2b44caa33a8eb4acfb989de30beec13b32217d42a986",
+        "frac": 0.005
+      }
+    },
+    {
+      "specimen": "pelvis",
+      "method": "Gueziec",
+      "level": 0.01,
+      "file": "Gueziec-1.ma",
+      "centres": 1255,
+      "triangles": 2823,
+      "crossings": 0,
+      "abstract_betti": [
+        1,
+        1,
+        0
+      ],
+      "sheet": 0.009319765042875159,
+      "radius": 0.009250255832544347,
+      "rim": 0.03812757525539832,
+      "junction": 0.045162784143670386,
+      "matched": null,
+      "samples": 486715,
+      "free_edges": 0,
+      "isolated": 0,
+      "solid_iou": 0.9893247369657306,
+      "view_lost": 0.007953700146321924,
+      "view_added": 0.003931890822590797,
+      "failures": [
+        "rim",
+        "junction",
+        "curve correspondence"
+      ],
+      "sha256": "370eda63ca063096122ce9937dae111bab8b075ab8b88f046df484c089b22670",
+      "member": "pelvis/Gueziec-1.ma",
+      "details": {
+        "attempts": 3,
+        "locked": 173,
+        "source": "876d9089c7f808d87efc2b44caa33a8eb4acfb989de30beec13b32217d42a986",
+        "frac": 0.01
+      }
+    },
+    {
+      "specimen": "pelvis",
+      "method": "Gueziec",
+      "level": 0.02,
+      "file": "Gueziec-2.ma",
+      "centres": 1000,
+      "triangles": 2336,
+      "crossings": 0,
+      "abstract_betti": [
+        1,
+        1,
+        0
+      ],
+      "sheet": 0.018320902835159334,
+      "radius": 0.016029818100856328,
+      "rim": 0.05549082052904741,
+      "junction": 0.06486638573613039,
+      "matched": null,
+      "samples": 474875,
+      "free_edges": 1,
+      "isolated": 0,
+      "solid_iou": 0.9698014696403249,
+      "view_lost": 0.02069760408066507,
+      "view_added": 0.0067248139640707465,
+      "failures": [
+        "rim",
+        "junction",
+        "curve correspondence",
+        "complex topology"
+      ],
+      "sha256": "4499e78d419f40a967c301e16a43fb607425f0b0b9313fc3251a18b9f5937632",
+      "member": "pelvis/Gueziec-2.ma",
+      "details": {
+        "attempts": 5,
+        "locked": 447,
+        "source": "876d9089c7f808d87efc2b44caa33a8eb4acfb989de30beec13b32217d42a986",
+        "frac": 0.02
+      }
+    },
+    {
+      "specimen": "pelvis",
+      "method": "Combined",
+      "level": 0.005,
+      "file": "Combined-0.ma",
+      "centres": 1976,
+      "triangles": 4545,
+      "crossings": 0,
+      "abstract_betti": [
+        1,
+        1,
+        0
+      ],
+      "sheet": 0.004586682350432094,
+      "radius": 0.004353082643264133,
+      "rim": 0.004586682350432094,
+      "junction": 0.003133776796134597,
+      "matched": 0.004928876133149009,
+      "samples": 516104,
+      "free_edges": 0,
+      "isolated": 0,
+      "solid_iou": 0.9993824401738919,
+      "view_lost": 0.0007711192673549519,
+      "view_added": 0.0003705732168207543,
+      "failures": [],
+      "sha256": "4dcca9cec4e49105b8aa9d44fe2221025e9ee5533a2164192e896f68d89e17a5",
+      "member": "pelvis/Combined-0.ma",
+      "details": {
+        "attempts": 1,
+        "locked": 0,
+        "source": "876d9089c7f808d87efc2b44caa33a8eb4acfb989de30beec13b32217d42a986",
+        "frac": 0.005
+      }
+    },
+    {
+      "specimen": "pelvis",
+      "method": "Combined",
+      "level": 0.01,
+      "file": "Combined-1.ma",
+      "centres": 1794,
+      "triangles": 4248,
+      "crossings": 0,
+      "abstract_betti": [
+        1,
+        1,
+        0
+      ],
+      "sheet": 0.008799490929601122,
+      "radius": 0.00799736629812372,
+      "rim": 0.009367325564193956,
+      "junction": 0.006679154620519891,
+      "matched": 0.009367325564193956,
+      "samples": 512961,
+      "free_edges": 0,
+      "isolated": 0,
+      "solid_iou": 0.9971754393084696,
+      "view_lost": 0.002544966062577827,
+      "view_added": 0.0013569519262995268,
+      "failures": [],
+      "sha256": "9cbb2aaf26591aa24cbf4bb97174de16ed2504e4a3f733ea9ca3c3421b84e117",
+      "member": "pelvis/Combined-1.ma",
+      "details": {
+        "attempts": 1,
+        "locked": 0,
+        "source": "876d9089c7f808d87efc2b44caa33a8eb4acfb989de30beec13b32217d42a986",
+        "frac": 0.01
+      }
+    },
+    {
+      "specimen": "pelvis",
+      "method": "Combined",
+      "level": 0.02,
+      "file": "Combined-2.ma",
+      "centres": 1643,
+      "triangles": 3996,
+      "crossings": 0,
+      "abstract_betti": [
+        1,
+        1,
+        0
+      ],
+      "sheet": 0.016452445089551994,
+      "radius": 0.015101383755032415,
+      "rim": 0.016452445089551994,
+      "junction": 0.01181428335976366,
+      "matched": 0.019977298413205315,
+      "samples": 512498,
+      "free_edges": 0,
+      "isolated": 0,
+      "solid_iou": 0.9915523045054376,
+      "view_lost": 0.00808721549649999,
+      "view_added": 0.0020054550557358467,
+      "failures": [],
+      "sha256": "a756f5d1dfda0fafd4291aa1559ea33c970bf62d2b3c58261ec642c57f020e36",
+      "member": "pelvis/Combined-2.ma",
+      "details": {
+        "attempts": 2,
+        "locked": 13,
+        "source": "876d9089c7f808d87efc2b44caa33a8eb4acfb989de30beec13b32217d42a986",
+        "frac": 0.02
+      }
+    }
+  ]
+}
