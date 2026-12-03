@@ -1,4 +1,27 @@
-# Phase 3 feature removal
+# Unified Structural Lab editor
+
+[Open the local workspace](http://127.0.0.1:63372/). Choose the rib, femur, right hip bone or scapula. All four phases share the source coordinates and specimen. The live workspace and its experiments run from the editor service. The separate atlas also links into it.
+
+![The unified editor showing the two-patch acromion candidate on the original scapula](studio-workspace.png)
+
+| Workspace | Controls and outputs |
+|---|---|
+| **Extraction** | Inspect the recorded CGAL graph or MATTopo medial mesh in a rotatable viewport, with an optional source shell. The recommended route is CGAL for rib and femur and MATTopo for hip bone and scapula. Switching extraction displays compares the existing results. The final classification and sweeps use the accepted route identified in the inspector. |
+| **Classification** | Compare initial E17 with the final area vote, color native patches or connected regions, and toggle candidate edges. Click a face to read its labels. **Use this point for feature selection** carries the corresponding source vertex to the feature editor. |
+| **Simplification** | The feature editor selects a clicked patch, connected short-attachment patch group, dimensional region, protrusion or raised detail. Boundary offsets and relief fit radius use the original surface. Export the selection as OBJ, preview the checked removal, apply, undo and export the edited object. The method sweep displays and exports the exact E07–E13 models for both guidance arms at all 224 published settings. |
+| **Coordinates** | Calculate on the original, the selected Phase 3 result or an applied edit. Curves expose all branches or tree diameters, measured rings, local width and per-station width, height and transverse guide offset. Compact regions expose a size edit. Sheets expose chart and solver choices, UV picking, thickness and bend. **Check displayed mesh** counts crossing pairs on the currently displayed and exportable coordinate triangles, including edits. The separate baseline and test-edit counts refer to the research protocol. |
+
+**Save workspace** downloads a versioned JSON file with the source fingerprint, route, picked point, applied recipe, simplification settings, camera and coordinate edits. **Open workspace** reconstructs those choices against the local archives. A file opened for editing keeps changes separate from the default per-bone feature history. OBJ exports use the study source coordinate system. MA exports preserve native medial vertices, radii and connectivity.
+
+**Experiments & tools** includes the guided loft, classification comparisons, simplifier and transfer matrices, historical coordinate charts, guided pilot, terminal branch and medial-radius editors. In a live tool, apply the edit and choose **Use applied edit in Phase 4** to carry its source-identified recipe into the main workspace. Worked bump and ridge variants remain available in the tools. The four anatomical baselines support the complete workflow.
+
+For the scapula, **Use saved acromion point** with connected patches selects patches 5 and 10 and covers 12.44% of the source. The guarded cut removed 440 medial centres, exported 1,938, and had zero native sheet crossings. The reconstructed edited surface still yielded 2,696 opposing-wall middle-sheet crossings and 54.24% facing coverage in the live test. These counts concern different meshes. For the rib, E07 with a 5% cutoff gave 34 valid sections and zero baseline and protocol-width-edit crossings. A changed coordinate chart can be inspected and exported even when the whole region fails its research screen.
+
+### Start the workspace
+
+From the repository root use the lab Python environment, Release intersection and homology executables and the pinned local Three.js install described under [Running locally](#running-locally). The accepted Phase 2/3 archives supply the native workspace. The guarded feature and advanced tools also need the expanded [Phase 2 case files](../guided/README.md). For the optional blind-input trial, build its local files once with `python experiments/guided/publish_trial.py`. Start the editor with `.venv/Scripts/python.exe experiments/editor/serve.py --port 63372`. Existing direct example URLs and specialized tool routes are supported.
+
+## Existing feature-removal tools
 
 For the eight original surfaces, selecting a feature shows the Phase 2 dimensions, connected region IDs and number of native CGAL patches touched. These describe the selected source faces. For the rib and femur this readout uses the CGAL-centred Phase 2 run. For pelvis and scapula it uses MATTopo-centred E17. Controls retain the earlier classification. The editor’s own medial-removal prototype uses its original MATTopo input. Feature extent and removal still use the picker and its existing geometry checks. The ridge and added-bump variants have no matching classification.
 

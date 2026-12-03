@@ -52,16 +52,28 @@ def dataset(hosted):
                 stages=stages(), summary=summary, source=SOURCE, media=media(hosted), loft=loft_data(hosted))
 
 
+def editor_entry(page,phase):
+    link = '<a id="lab-workspace" href="http://127.0.0.1:63372/?phase='+phase+'">Open structural lab editor →</a>'
+    bar = '<div style="padding:7px 4vw;background:#e5ede4;font:600 14px/1.5 system-ui">'+link+'</div>'
+    script = """<script>document.getElementById("lab-workspace").addEventListener("click",function(){
+const bone=document.querySelector("#bone,#specimen")?.value||new URLSearchParams(location.search).get("specimen");
+const u=new URL(this.href);if(["scapula","pelvis","femur","rib"].includes(bone))u.searchParams.set("specimen",bone);
+const method=document.getElementById("method")?.value;if(/^E(0[7-9]|1[0-3])$/.test(method)){u.searchParams.set("method",method);u.searchParams.set("mode","sweep");}
+this.href=u.href;});</script>"""
+    return page.replace("<body>","<body>"+bar,1).replace("</body>",script+"</body>",1)
+
+
 def publish_reports(hosted):
     docs = Path("docs")
     routes = {"phase3-results.html": "phase2.html", "phase2-results.html": "phase3-unguided.html",
               "structural-simplification.html": "phase3.html", "phase4-results.html": "phase4.html",
               "phase4-transfer.html": "phase4-transfer.html"}
-    for source, target in routes.items():
+    stages = ("classify","simplify","simplify","coordinates","coordinates")
+    for (source,target),phase in zip(routes.items(),stages,strict=True):
         page = (docs / source).read_text(encoding="utf8")
         for local, public in routes.items():
             page = page.replace(f'href="{local}"', f'href="{public}"')
-        (hosted / target).write_bytes(page.encode("utf8"))
+        (hosted / target).write_bytes(editor_entry(page,phase).encode("utf8"))
 
 
 def build(hosted=None):
@@ -74,7 +86,7 @@ def build(hosted=None):
     content = json.dumps(data, separators=(",", ":")).replace("<", "\\u003c")
     page = page.replace("{{dataset}}", content).replace("{{classification}}", "phase2.html" if hosted else "phase3-results.html")
     target = hosted/"index.html" if hosted else Path("docs/phase1-report.html")
-    target.write_bytes(page.encode("utf8"))
+    target.write_bytes((editor_entry(page,"extract") if hosted else page).encode("utf8"))
     if hosted:
         publish_reports(hosted)
     print(f"{target} / {len(data['media'])} figures / {target.stat().st_size:,} bytes")

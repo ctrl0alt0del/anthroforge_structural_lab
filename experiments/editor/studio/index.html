@@ -1,0 +1,200 @@
+<!doctype html><html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Structural Lab · AnthroForge</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/studio/studio.css">
+<script type="importmap">{"imports":{"three":"/lib/three.module.js"}}</script>
+</head>
+<body>
+<header>
+<div class="brand"><i aria-hidden="true"></i>AnthroForge <span>/</span> <strong>Structural Lab</strong>
+</div>
+<div class="file-actions">
+<button id="open-project">Open workspace</button> <button id="save-project">Save workspace</button> <input id="project-file" type="file" accept=".json" hidden>
+<button id="library">Experiments & tools <span aria-hidden="true">↗</span></button>
+</div>
+</header>
+<main>
+<div class="heading">
+<div><p class="eyebrow">Specimen workspace</p>
+<h1 id="name">Right scapula</h1>
+</div>
+<label class="bone">Specimen<select id="bone">
+<option value="scapula">Right scapula</option>
+<option value="pelvis">Right hip bone</option>
+<option value="femur">Right femur</option>
+<option value="rib">Rib</option>
+</select></label>
+</div>
+<nav aria-label="Research phases" id="phases">
+<button data-phase="extract">1 <span>Extraction</span></button>
+<button data-phase="classify">2 <span>Classification</span></button>
+<button data-phase="simplify">3 <span>Simplification</span></button>
+<button data-phase="coordinates">4 <span>Coordinates</span></button>
+</nav>
+<div class="layout">
+<section class="display" aria-label="Specimen viewport">
+<div class="viewhead">
+<div class="readout"><i></i><strong id="view-title">Dimensional classification</strong>
+</div>
+<div>
+<button id="compare" hidden>Show source selection</button> <button id="fit">Fit view</button>
+</div>
+</div>
+<div class="stage"><canvas id="canvas" aria-label="Interactive bone, drag to rotate, scroll to zoom, click a source face to inspect"></canvas>
+<div id="legend">
+</div>
+</div>
+<div class="viewfoot"><span id="view-state">Loading geometry…</span><span>Drag to orbit · Scroll to zoom</span>
+</div>
+<div class="metrics" id="metrics">
+</div>
+</section>
+<aside>
+<div class="panel-title">
+<h2 id="inspector">Classification</h2>
+</div>
+<div data-pane="extract">
+<label>Bone meta type<select id="route">
+<option value="routed">Recommended route</option>
+<option value="cgal">Long or curved · CGAL graph</option>
+<option value="mattopo">Flat or mixed · MATTopo sheet</option>
+</select></label><p class="help" id="route-note"></p>
+<label class="toggle">
+<input type="checkbox" id="skin" checked> Show source shell</label>
+</div>
+<div data-pane="classify">
+<label>Surface field<select id="field">
+<option value="dimension">Final patch-voted dimension</option>
+<option value="initial">Initial E17 dimension</option>
+<option value="segments">Native CGAL patches</option>
+<option value="region">Connected dimensional regions</option>
+</select></label>
+<label class="toggle">
+<input id="boundaries" type="checkbox" checked> Candidate boundaries</label><p class="help">Pick a point on the surface to inspect its dimension and patch.</p><p id="face-info" class="box">No surface point selected.</p>
+<button id="to-feature" disabled>Use this point for feature selection →</button>
+</div>
+<div data-pane="simplify">
+<div class="seg" aria-label="Simplification controls">
+<button data-mode="feature">Feature edit</button>
+<button data-mode="sweep">Method sweep</button>
+</div>
+<div id="feature-controls">
+<label>Selection method<select id="pick-mode">
+<option value="neck">Connected patches · short attachment</option>
+<option value="patch">Clicked CGAL patch</option>
+<option value="region">Dimensional region</option>
+<option value="auto">Automatic protrusion or relief</option>
+<option value="part">Protruding part</option>
+<option value="relief">Raised detail</option>
+</select></label>
+<label>Boundary offset <output id="reach-out">0%</output>
+<input id="reach" type="range" min="-6" max="16" step=".5" value="0"></label>
+<label id="radius-row">Relief fit radius <output id="scale-out">25%</output>
+<input id="scale" type="range" min="2" max="40" value="25"></label>
+<button id="acromion">Use saved acromion point</button><p class="help" id="picked">Click the source surface to select a feature.</p>
+<div class="actions">
+<button id="preview" disabled>Preview removal</button>
+<button id="apply" class="primary" disabled>Apply removal</button>
+</div>
+<div class="actions">
+<button id="clear" disabled>Clear selection</button>
+<button id="patch-save" disabled>Export selection OBJ</button>
+</div>
+<div id="applied-actions" hidden>
+<button id="undo">Undo applied removal</button>
+<button id="edit-save">Export edited OBJ</button>
+<button id="native-save">Export edited MA</button>
+</div>
+</div>
+<div id="sweep-controls">
+<div id="sweep-holder">
+</div>
+<label>Display<select id="representation">
+<option value="guide">Medial structure</option>
+<option value="solid">Represented solid</option>
+</select></label>
+<button id="save-ma">Export this model (.ma)</button>
+</div>
+</div>
+<div data-pane="coordinates">
+<label>Coordinate input<select id="coord-input">
+<option value="reduced">Phase 3 simplification</option>
+<option value="original">Original source and guide</option>
+<option value="edit">Applied feature edit</option>
+<option value="tool">Applied tool edit</option>
+</select></label>
+<div id="coord-holder">
+</div>
+<label>Dimensional region<select id="coord-region">
+</select></label>
+<label id="policy-row">Path policy<select id="policy">
+<option value="branches">All branches</option>
+<option value="diameter">Longest tree path</option>
+</select></label>
+<label id="solver-row">Sheet solver<select id="solver">
+<option value="uniform">Uniform circular</option>
+<option value="harmonic">Cotangent harmonic</option>
+<option value="spectral">Laplace–Beltrami</option>
+</select></label>
+<button id="build" class="primary">Calculate coordinates</button><p id="benchmark" class="help"></p>
+<div id="coord-edit" hidden>
+<label id="piece-row"><span id="piece-label">Path</span>
+<select id="piece">
+</select></label>
+<label id="station-row">Section station <output id="station-out"></output>
+<input id="station" type="range" min="0" value="0"></label>
+<details id="station-tools">
+<summary>Edit selected station</summary>
+<label>Section width (%) <output id="local-width-out"></output>
+<input id="local-width" type="range" min="60" max="150" value="100"></label>
+<label>Section height (%) <output id="local-height-out"></output>
+<input id="local-height" type="range" min="60" max="150" value="100"></label>
+<label>Guide offset (% of section width) <output id="local-offset-out"></output>
+<input id="local-offset" type="range" min="-50" max="50" value="0"></label>
+<button id="reset-station">Reset this station</button></details>
+<label id="bend-row">Local bend <output id="bend-out"></output>
+<input id="bend" type="range" min="0" max="100" value="0"></label>
+<label><span id="size-label">Width</span> <output id="size-out"></output>
+<input id="size" type="range" min="100" max="110" value="100"></label><canvas id="profile" width="320" height="150" aria-label="Local cross-section or UV chart"></canvas><p id="coord-result" class="box"></p>
+<button id="check-edit">Check displayed mesh</button> <span id="edit-check" role="status"></span>
+<button id="export-coord">Export displayed geometry (.obj)</button>
+</div>
+</div>
+</aside>
+</div>
+<div id="status" role="status" aria-live="polite">Loading the original source and Phase 2 fields…</div>
+</main>
+<template id="sweep-template">
+<div id="sweep-fields">
+<label>Simplification method<select id="method">
+<option value="E07">E07 · Terminal length</option>
+<option value="E08">E08 · Relative radius</option>
+<option value="E09" selected>E09 · Surface coverage</option>
+<option value="E10">E10 · Scale axis</option>
+<option value="E11">E11 · Scale persistence</option>
+<option value="E12">E12 · Removal cost</option>
+<option value="E13">E13 · Combined score</option>
+</select></label>
+<label>Guidance<select id="arm">
+<option value="patches">Dimensions and patch boundaries</option>
+<option value="regions">Dimensional regions only</option>
+</select></label>
+<label>Setting<select id="setting">
+</select></label>
+</div>
+</template>
+<dialog id="drawer">
+<div class="drawer-head">
+<h2>Experiments & tools</h2>
+<button id="close">Return to editor</button>
+</div>
+<label>Tool or study<select id="study">
+</select></label>
+<div id="tool-actions" hidden>
+<button id="use-tool">Use applied edit in Phase 4</button> <span id="tool-note" role="status"></span>
+</div><iframe title="Selected experiment or editing tool" id="study-view"></iframe>
+</dialog>
+<script type="module" src="/studio/studio.js"></script>
+</body></html>

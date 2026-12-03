@@ -7,12 +7,13 @@ import os
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, urlsplit
 
 from model import CASES_BY_ID, recipe, result, specimen
 from display import inputs, section, view
 from part_edit import part_operation
 from pruning import catalogue, comparison, exported, selection, signature
+from lab_service import ASSETS as STUDIO_ASSETS, studio_api
 
 HERE = Path(__file__).resolve().parent
 THREE = Path(os.environ.get("AFLAB_THREE",HERE/"node_modules/three"))
@@ -55,6 +56,8 @@ def part_response(route, key, data):
 
 
 def operation(route, data):
+    if route.startswith("/api/lab/"):
+        return studio_api(route,data)
     key = data["case"]
     if key not in CASES_BY_ID:
         raise ValueError("Unknown editor specimen.")
@@ -65,16 +68,30 @@ def operation(route, data):
     if route=="/api/export":
         return "application/octet-stream",result(key,recipe(key,data["draft"]))[1]
     if route=="/api/input":
-        response = inputs(key)
-    else:
-        return legacy_preview(route,key,data)
-    return "application/json",json.dumps(response,separators=(",",":"),allow_nan=False).encode()
+        return "application/json",json.dumps(inputs(key),separators=(",",":"),allow_nan=False).encode()
+    return legacy_preview(route,key,data)
 
 
 def legacy_preview(route, key, data):
     if route!="/api/preview":
         raise ValueError("Unknown editor operation.")
     return "application/json",json.dumps(preview(key,data),separators=(",",":"),allow_nan=False).encode()
+
+
+def asset_path(url):
+    parts = urlsplit(url)
+    route = parts.path
+    if route=="/" and not ({"example","case"} & parse_qs(parts.query).keys()):
+        return STUDIO_ASSETS["/studio/index.html"]
+    if route=="/feature-editor":
+        return HERE/"pick.html"
+    if route in STUDIO_ASSETS:
+        return STUDIO_ASSETS[route]
+    if route in ASSETS:
+        return HERE/ASSETS[route]
+    if route.startswith("/lib/") and route[5:] in LIBRARIES:
+        return THREE/LIBRARIES[route[5:]]
+    return None
 
 
 class Editor(BaseHTTPRequestHandler):
@@ -94,15 +111,11 @@ class Editor(BaseHTTPRequestHandler):
             pass
 
     def do_GET(self):
-        route = urlsplit(self.path).path
-        if route in ASSETS:
-            path = HERE/ASSETS[route]
-        elif route.removeprefix("/lib/") in LIBRARIES and route.startswith("/lib/"):
-            path = THREE/LIBRARIES[route[5:]]
-        else:
+        path = asset_path(self.path)
+        if path is None:
             return self.send_error(404)
         if not path.is_file():
-            return self.send_error(503,"Missing viewer asset. Install the pinned three package.")
+            return self.send_error(503,"Missing local asset. See experiments/editor/README.md for setup.")
         self.send_bytes(200,mimetypes.guess_type(path)[0] or "application/octet-stream",path.read_bytes())
 
     def request_data(self):

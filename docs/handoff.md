@@ -1,5 +1,7 @@
 # Structural Lab research handoff
 
+The [unified editor](http://127.0.0.1:63372/) carries one of the four bones through Phases 1–4. The selected reduced model, or the actual surface produced by a guarded edit, can be passed into live coordinate checks. The atlas deep-links to the matching phase and specimen. See the [controls, tested outcomes and launch command](../experiments/editor/README.md#unified-structural-lab-editor).
+
 Current order: **extraction → dimensional classification (Phase 2) → structural simplification and feature rejection (Phase 3) → intrinsic coordinates (Phase 4)**. Keep the connected dimensions, native candidate boundaries and source correspondence available when examining a feature. Compare original and simplified inputs with the same Phase 4 measurements. [Current roadmap](roadmap.md) · [Scapula boundary experiment](phase4-results.md#can-patch-boundaries-help-simplification)
 
 Current Phase 2 ran twice with CGAL for rib/femur and MATTopo for hip bone/scapula. Six connected regions across the four bones reached the editor. The femur changed to one 1D and one 0D region, including the exploratory head cap. The historical ten-specimen Phase 4 archive used the earlier labels. [Four-bone results](phase3-results.md#current-four-bone-result) · [Phase 2 matrix](../benchmarks/dimensional-classification/metrics.csv)

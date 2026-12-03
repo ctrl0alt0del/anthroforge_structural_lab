@@ -151,5 +151,7 @@ function bind() {
     el("display").onchange=()=>{if(el("display").value!=="edit")controls("inspect");show();};
     document.querySelectorAll("[data-tool]").forEach(b=>b.onclick=()=>controls(b.dataset.tool));
 }
+const requestedCase=new URLSearchParams(location.search).get("case");
+if([...el("case").options].some(o=>o.value===requestedCase)) el("case").value=requestedCase;
 try {viewer.start(mark);bind();load();}
 catch(error) {status("3D viewer could not start. "+error.message,true);}
