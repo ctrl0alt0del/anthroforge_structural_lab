@@ -4,14 +4,20 @@ const key = (size, deviation) => [$("policy").value,size,deviation].join("/");
 const sourceKey = () => key("0","0");
 const fitKey = () => key($("size").value,$("deviation").value);
 const traceMode = () => ["rim","junction"].includes($("detail").value) && $("view").value === "rims";
-const previousKey = () => traceMode() || $("ref").value === "islands" ? key($("size").value,"0") : sourceKey();
+const eligible = () => fitKey() === "free/0.08/0.015";
+const treatment = () => eligible() && $("corner").value !== "selected";
+const viewKey = () => treatment() ? "turn/"+$("corner").value : fitKey();
+const previousKey = () => ({fit:fitKey(),islands:key($("size").value,"0"),input:sourceKey()})[$("ref").value];
+const turnRow = () => bone().turns.find(r => r.stage === $("corner").value);
+const example = () => treatment() && turnRow().examples[$("detail").value];
+const stageNames = {selected:"As fitted",localized:"Round tips only",relaxed:"Relax sharp controls",rounded:"Relax and round tips"};
 const record = k => bone().rows.find(r => r.key === k);
 const packed = k => bone().meshes[k];
-let preferredReference = "input";
+let preferredReference = "fit", preferredCorner = "rounded";
 
 function lineMesh(k) {
  const raw = shape($("bone").value,k), source = packed(k);
- if (!traceMode()) return {...raw, controls:$("dots").checked ? source.controls : null};
+ if (!traceMode()) return {...raw, controls:example() ? [example().center] : ($("dots").checked ? source.controls : null)};
  const kind = $("detail").value, trace = source.traces[kind], path = trace.path;
  const pairs = path.slice(1).flatMap((v,i) => [path[i],v]);
  return {...raw, rim:kind === "rim" ? pairs : [], j:kind === "junction" ? pairs : [],
@@ -26,6 +32,7 @@ function focusBox(coordinates, ids) {
 }
 function focusDetail() {
  const detail = $("detail").value;
+ if (example()) return focusBox(shape($("bone").value,fitKey()).v,example().neighborhood);
  if (detail.startsWith("g")) {
   const ids = bone().islands[Number(detail.slice(1))].ids;
   return focusBox(shape($("bone").value,sourceKey()).v,ids);
@@ -36,6 +43,7 @@ function focusDetail() {
 function inspectOptions() {
  const last = $("detail").value, items = [new Option("Whole sheet","")];
  if ($("view").value === "rims") items.push(new Option("Longest rim","rim"),new Option("Longest junction","junction"));
+ if (treatment()) items.push(new Option("Reduced sharp bend","improved"),new Option("Remaining sharp bend","remaining"));
  bone().islands.forEach((g,i) => items.push(new Option("Original island "+(i+1)+" · "+percent(g.span/bone().diagonal),"g"+i)));
  $("detail").replaceChildren(...items);
  if (items.some(o => o.value === last)) $("detail").value = last;
@@ -47,8 +55,27 @@ function orient() {
 }
 function counts(k) {
  if (traceMode()) return packed(k).traces[$("detail").value].controls.length+" controls on this path";
+ if (k.startsWith("turn/")) return pretty(turnRow().triangles)+" faces · "+packed(k).controls.length+" curve controls";
  const r = record(k);
  return pretty(r.triangles)+" faces · "+r.controls+" curve controls";
+}
+function cornerReadout() {
+ const r = turnRow(), raw = bone().turns.find(x => x.stage === "selected"), spot = example();
+ let note = "";
+ if (spot) note = "Marked "+spot.kind+" bend, "+spot.before.toFixed(0)+"° before and "+spot.after.toFixed(0)+"° after. ";
+ if (spot && spot.reason) note += "Local rounding was limited by "+spot.reason+". ";
+ if (traceMode()) note += "Both panels follow the same "+$("detail").value+". ";
+ $("quality").textContent = note+"Turns over 45° fell from "+raw.sharp+" to "+r.sharp+" across the same long paths. Sharp length changed from "+percent(raw.sharp_length)+" to "+percent(r.sharp_length)+".";
+ $("outcome").textContent = "The largest mapped displacement since island removal is "+percent(r.fit_distance)+" of the bone diagonal. The edge-on A view misses "+percent(r.original.views[1].missing)+" of the original MATTopo area, compared with "+percent(raw.original.views[1].missing)+" before rounding. The intersection check found "+r.crossings+" crossings.";
+}
+function cornerTable() {
+ $("corner-results").hidden = !eligible();
+ if (!eligible()) return;
+ const body = $("corner-rows"); body.replaceChildren();
+ for (const r of bone().turns) {
+  const tr = body.insertRow(); tr.setAttribute("aria-current",String(r.stage === $("corner").value));
+  for (const v of [stageNames[r.stage],r.triangles,r.sharp,r.acute,percent(r.sharp_length),percent(r.original.views[1].missing)]) tr.insertCell().textContent = v;
+ }
 }
 function readout(r) {
  const detail = $("detail").value, a = r.baseline, b = r.original;
@@ -73,18 +100,27 @@ function tableRows() {
  }
 }
 function labels() {
- const paired = traceMode() || $("ref").value === "islands";
- $("left-label").textContent = (paired ? "After island removal" : "5% starting sheet")+" · "+counts(previousKey());
- $("right-label").textContent = "Selected sheet · "+counts(fitKey());
- $("ref").disabled = traceMode();
+ $("left-label").textContent = $("ref").selectedOptions[0].text+" · "+counts(previousKey());
+ $("right-label").textContent = (treatment() ? stageNames[$("corner").value] : "Selected sheet")+" · "+counts(viewKey());
+ $("ref").disabled = traceMode() || Boolean(example());
  $("dots").disabled = $("view").value !== "rims";
  const legends = {overlay:"Orange · reference only. Green · shared. Blue · selected only.",solid:"Triangulated medial sheets.",rims:"Orange · open rim. Teal · junction. Dark dots · editable controls when enabled."};
  $("key").textContent = legends[$("view").value]+" Drag either view to rotate both.";
 }
+function configureCorner() {
+ $("corner").disabled = !eligible();
+ $("corner-availability").hidden = eligible();
+ $("corner").title = eligible() ? "" : "Tested with 8% island diameter, 1.5% deviation and unrestricted footprint.";
+ $("corner").value = eligible() ? preferredCorner : "selected";
+}
 function refreshDetail() {
- $("ref").value = traceMode() ? "islands" : preferredReference;
- base = lineMesh(previousKey()); current = lineMesh(fitKey()); focusPoints = focusDetail();
- labels(); readout(record(fitKey())); tableRows(); schedule();
+ configureCorner(); inspectOptions();
+ const ref = preferredReference === "fit" && !treatment() ? "input" : preferredReference;
+ $("ref").querySelector("option[value=fit]").disabled = !treatment();
+ $("ref").value = example() || (traceMode() && treatment()) ? "fit" : (traceMode() ? "islands" : ref);
+ base = lineMesh(previousKey()); current = lineMesh(viewKey()); focusPoints = focusDetail();
+ labels(); if (treatment()) cornerReadout(); else readout(record(fitKey()));
+ cornerTable(); tableRows(); schedule();
 }
 function fromQuery(id, query) {
  const select = $(id), value = query.get(id === "bone" ? "specimen" : id);
@@ -92,15 +128,16 @@ function fromQuery(id, query) {
 }
 function handleChange(id) {
  if (id === "ref") preferredReference = $("ref").value;
- if (id === "view" || id === "bone") inspectOptions();
+ if (id === "corner") preferredCorner = $("corner").value;
  if (id === "pose" || id === "bone") orient();
  refreshDetail();
 }
 function startDetail() {
  const query = new URLSearchParams(location.search);
- const ids = ["bone","policy","size","deviation","ref","view","pose"];
+ const ids = ["bone","policy","size","deviation","ref","view","pose","corner"];
  for (const id of ids) fromQuery(id,query);
  preferredReference = $("ref").value;
+ preferredCorner = $("corner").value; configureCorner();
  inspectOptions(); fromQuery("detail",query);
  $("dots").checked = query.get("dots") === "1";
  for (const id of [...ids,"detail","dots"]) $(id).onchange = () => handleChange(id);

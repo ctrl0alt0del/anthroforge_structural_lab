@@ -13,6 +13,7 @@ from enclosing_publish import write_member
 from rim_fair import strokes
 from rim_publish import check_artifact
 from sheet_report import display, encoded, render_page
+from turn_view_data import attach_turns
 
 POLICIES = {"bounded": ("qualified", "qualified-repeat"), "free": ("primary", "repeat")}
 
@@ -98,8 +99,13 @@ def generate(work, staged):
             records[name] = stats
             viewer[name] = dict(**stats, meshes=geometry)
     write_json(staged / "detail-cleanup.json", dict(bones=records, settings=24, verified_meshes=48))
+    render_detail(viewer, staged / "detail-cleanup.html", STORE)
+
+
+def render_detail(viewer, target, corner_folder):
+    attach_turns(viewer, corner_folder)
     payload = json.dumps(dict(bones=viewer), allow_nan=False, separators=(",", ":"))
-    render_page("detail_report.html", "detail_view.js", payload, staged / "detail-cleanup.html")
+    render_page("detail_report.html", "detail_view.js", payload, target)
 
 
 def publish(work):

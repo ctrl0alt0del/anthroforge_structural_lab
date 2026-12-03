@@ -4,6 +4,29 @@ This study starts from the archived 5% rim-network sheets and tests two independ
 
 ![5% input beside the footprint-limited result, first for the scapula and then for the hip](../../benchmarks/phase3-1/detail-cleanup.png)
 
+## Rounding the sharp turns that survive the fit
+
+The atlas now opens at 8% island diameter, 1.5% curve deviation and **Allow larger changes**. On those sheets, open rims accounted for 47 of the 52 sharp turns on the scapula and 38 of 43 on the hip. We compared moving existing curve controls, rounding individual corners with a quadratic Bézier segment, and doing both. All treatments act on the sheet geometry. [Inspect a reduced scapular bend](../../docs/detail-cleanup.html?specimen=scapula&corner=rounded&detail=improved) · [Inspect a remaining hip bend](../../docs/detail-cleanup.html?specimen=pelvis&corner=rounded&detail=remaining)
+
+| Bone | Corner treatment | Faces | Turns >45° | Turns >90° | Sharp length | Edge-on A area missing |
+|---|---|---:|---:|---:|---:|---:|
+| Scapula | As fitted | 468 | 52 | 17 | 6.42% | 20.72% |
+| Scapula | Relax sharp controls | 468 | 18 | 6 | 2.55% | 22.28% |
+| Scapula | Round tips only | 626 | 15 | 7 | 4.87% | 20.97% |
+| Scapula | Relax and round tips | 522 | 11 | 3 | 2.05% | 22.38% |
+| Hip | As fitted | 473 | 43 | 19 | 7.07% | 15.04% |
+| Hip | Relax sharp controls | 473 | 27 | 7 | 3.15% | 18.00% |
+| Hip | Round tips only | 635 | 16 | 6 | 5.70% | 15.43% |
+| Hip | Relax and round tips | 505 | 21 | 5 | 2.94% | 18.11% |
+
+The angle is the 3D change of direction between consecutive segments. All rows follow the same paths of at least 4% of the bone diagonal. The sharp-length column measures the fraction of the sampled path bending more than 45°, using points 1% of the diagonal on either side. This second measure lets us compare curves with different numbers of segments. The final column measures missing projected area against the original MATTopo sheet in the same edge-on view.
+
+![Rim close-ups from the interactive comparison. The marked scapular turn changes from 162° to 26° and the hip turn from 87° to 18°.](../../benchmarks/phase3-1/turn-fit.png)
+
+Relaxation moves existing two-valent controls toward their neighbours along the traced curves. Shared branch attachments and point contacts stay pinned. Candidate steps are shortened where they would invert or intersect a face, exceed the fit allowance, or worsen a control-chain turn beyond 90°. The local rounding pass trims each eligible corner and samples a quadratic Bézier curve through the trimmed span. All incident sheets use the same new edge samples. The minimum tested trim is 0.15% of the bone diagonal. Position and medial radius share a cumulative 1.5% limit relative to corresponding points on the sheet immediately after island removal. [Farin, B-Spline Curves](https://www.cs.cmu.edu/afs/cs/academic/class/15456-f15/Handouts/CAGD-chapter8.pdf)
+
+On the hip, rounding tips alone gave the fewest turns over 45°. Relaxing first used 130 fewer faces and gave the lowest sharp length. In the combined result, one hip hairpin still turns 130° because the tested roundings exceeded the position allowance. A scapular bend at a shared attachment went from 78° to 82° as the neighbouring controls moved. The hip still has a separate four-edge group. Rounding adds no editable controls and removes no additional islands. Each of the eight results reproduced byte for byte, retained the input homology and had zero detected triangle crossings. [Measurements](../../benchmarks/phase3-1/turn-fit.json) · [Geometry, control weights and corner-level decisions](../../benchmarks/phase3-1/turn-fit.zip)
+
 ## What changed on the two specimens
 
 | Specimen and stage | Sheet faces | Small islands | Unique curve controls | Turns over 45° on long paths | Original edge-on A area missing |
@@ -54,3 +77,14 @@ foreach ($bone in @('scapula','pelvis')) {
 ```
 
 Each mesh in the ZIP has an adjacent JSON file. Vertex and face maps point into the archived 5% sheet. Each curve lists its incident-face count, ordered control vertex IDs, and the mesh vertices and interpolation weights for every chord. The tests reconstruct their 3D positions and radii from those controls and verify that every native rim and junction edge appears exactly once.
+
+To reproduce just the corner comparison, use the environment and variables above with the committed island-study archive. The publisher checks both runs and writes the new ZIP, measurements and updated interactive comparison.
+
+```powershell
+foreach ($run in @('verified','replay-verified')) {
+    foreach ($bone in @('scapula','pelvis')) {
+        & $py "$src/turn_run.py" "$w/$run" $bone
+    }
+}
+& $py "$src/turn_publish.py" $w
+```

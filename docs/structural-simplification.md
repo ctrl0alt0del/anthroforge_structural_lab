@@ -1,6 +1,6 @@
 # Phase 3 · Simplification with candidate boundaries
 
-The [5% sheet detail study](detail-cleanup.html) measures removal of small open-rim and junction islands separately from fitting the long curves. [Measurements and reproduction](../experiments/sheet_simplification/DETAIL-CLEANUP.md)
+The 5% sheet detail study tests removal of small rim and junction islands, then fits and rounds the surviving curves. At 1.5% curve deviation with unrestricted footprint, relaxing and rounding reduced the measured sharp length from 6.42% to 2.05% on the scapula and from 7.07% to 2.94% on the hip. Both meshes retained their topology and showed greater edge-on footprint loss. [Inspect the curves](detail-cleanup.html) · [Measurements and reproduction](../experiments/sheet_simplification/DETAIL-CLEANUP.md)
 
 The rim and junction experiment reconstructs low-poly patches from the native curves on the original MATTopo sheet. At the 2% cleanup setting, the scapula used 853 faces and the hip used 1,064. Both lost about 10% of their projected area in one edge-on view. [Inspect the shapes](rim-network.html) · [See the measured tradeoffs](../experiments/sheet_simplification/RIM-NETWORK.md)
 
