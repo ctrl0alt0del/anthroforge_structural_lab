@@ -6,6 +6,36 @@ This study starts from the archived 5% rim-network sheets and tests two independ
 
 ## Inward notches and outward bulges
 
+### Stronger relaxation at the four marked hip bumps
+
+On the 473-face hip, the marked outline crosses between open rims and junctions. The earlier bump detector traced each edge type separately. The follow-up uses the four marked paths as human input and fits them in 3D using the same settings at every location. The screenshot angle is used for display and for a separate projected measurement. [Inspect all eight trials](../../docs/seam-relax.html) · [Source paths and shoulders](../../benchmarks/phase3-1/hip-seam-sites.json)
+
+| Marked path | Previous sheet | Full strength, pinned at 1.5% | Full strength, shared at 1.5% with flap removed | Full strength, shared at 3% with flap removed |
+|---|---:|---:|---:|---:|
+| Right step | 2.65% | 2.65% | 1.95% | 0.49% |
+| Bottom notch | 1.06% | 1.06% | 0.17% | 0.17% |
+| Left spike | 3.90% | 3.89% | 2.40% | 1.87% |
+| Top retained path | 2.19% | 2.19% | 1.46% | 0.20% |
+
+Each height is the maximum sampled 3D distance to a fixed cubic Bézier guide between the shoulders, expressed as a percentage of the hip diagonal. The earlier single-rim study measured distance to a straight chord on different paths. The split comparisons in the atlas also show half strength, removal alone, and full strength with the flap retained at each limit.
+
+![Matched hip regions in the screenshot orientation at both displacement limits](../../benchmarks/phase3-1/seam-relax.png)
+
+The guide uses the exterior rim directions blended with the shoulder-to-shoulder direction. Editable points target positions ordered along that guide. The SLSQP solver balances the requested correction against changes to triangle edges and the motion of nearby points. Half strength requests half the correction. Full strength requests the complete correction. Points on neighbouring faces within 4% of the diagonal are eligible to accommodate the motion. Both endpoints, the supplied exterior points, point contacts and the other marked paths are fixed. Each candidate is checked against the cumulative displacement since island cleanup, both face orientations, a 10% minimum oriented triangle area relative to the bump-reduced input, and the native self-intersection check. The original radius values and interpolation weights accompany the retained mesh. The 3% setting is a separate experimental allowance. Its largest measured displacement was 2.82%. For context on constrained surface fairing, see [CGAL’s meshing and remeshing manual](https://doc.cgal.org/latest/PMP_Remeshing/).
+
+The nine-face top flap contained a three-face junction internally. It reduced to its attachment in 13 elementary collapses that fixed the entire surviving complex. Across 2,140 samples its carrier lay within 1.05% of the diagonal in position and 0.78% in medial radius. Removal alone left the top carrier path at 2.19%. Relaxing and removing the flap produced 464 faces. All eight outputs retained Betti numbers (1, 1, 0) and had zero detected crossings. In the broad view 98.64% of the previous opening stayed clear in the full 1.5% trial and 98.19% in the full 3% trial. A larger proposed motion at the left spike produced a local embedding failure, so the accepted 3% solution retains a visible zigzag there. These results apply to the marked paths on one hip. [Measurements and collapse sequence](../../benchmarks/phase3-1/seam-relax.json) · [Meshes, control weights and source mappings](../../benchmarks/phase3-1/seam-relax.zip)
+
+The same environment as the replay instructions below runs this study from the repository root. The publisher compares both complete runs byte for byte.
+
+```powershell
+foreach ($side in @('verified','replay-verified')) {
+    & $py "$src/seam_study.py" "$w/seams/$side"
+}
+& $py "$src/seam_publish.py" "$w/seams"
+```
+
+### Single-rim bump reduction
+
 The default treatment follows a stretch of rim through a departure from its local direction and back again. Its **height** is the greatest 3D distance from the stretch to the segment between its shoulders. The same original shoulders define the measurement for the fitted sheet, the earlier rounded sheet and the bump treatment. [Inspect a hip notch](../../docs/detail-cleanup.html?specimen=pelvis&corner=bumps&detail=b8&pose=profile) · [Inspect a scapular bulge](../../docs/detail-cleanup.html?specimen=scapula&corner=bumps&detail=b8&pose=profile)
 
 | Bone | Measured stretches | Mean height as fitted | After tip rounding | After bump reduction | Original stretches below 0.25% | Freshly detected stretches | Faces |

@@ -78,10 +78,16 @@ function controlDots(ctx,p,ids){
   ctx.beginPath();ctx.arc(p[id*3],p[id*3+1],2.2,0,2*Math.PI);ctx.fill();
  }
 }
+function guideLine(ctx,p,edges){
+ ctx.beginPath();ctx.strokeStyle="#42483f";ctx.lineWidth=1.15;
+ ctx.moveTo(p[3*edges[0]],p[3*edges[0]+1]);
+ for(let i=1;i<edges.length;i+=2)ctx.lineTo(p[3*edges[i]],p[3*edges[i]+1]);
+ ctx.stroke();
+}
 function markedStretch(ctx,p,model){
  ctx.save();
  ctx.globalAlpha=.85;ctx.setLineDash([5,4]);
- lines(ctx,p,model.guide,"#42483f");
+ guideLine(ctx,p,model.guide);
  ctx.setLineDash([]);ctx.strokeStyle="#792e83";ctx.lineWidth=3;
  ctx.beginPath();
  for(let i=0;i<model.highlight.length;i+=2){

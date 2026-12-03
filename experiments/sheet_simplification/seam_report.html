@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Relaxation at the four marked hip bumps · Phase 3.1</title><style>/*STYLE*/</style></head><body>
+<p><a href="detail-cleanup.html?specimen=pelvis">← Island and bump study</a></p>
+<h1>Relaxation at the four marked hip bumps</h1>
+<p>Compare the same hip sheet in the orientation of the marked screenshot. Orange edges are open rims. Teal edges are shared by three or more faces. Drag either view to rotate both.</p>
+<div class="controls"><input type="hidden" id="bone" value="pelvis">
+<label>Marked area<select id="site"><option value="whole">Whole hip</option><option value="right">Right step</option><option value="bottom">Bottom notch</option><option value="left">Left spike</option><option value="top">Top flap</option></select></label>
+<label>Reference<select id="ref"></select></label><label>Relaxation result<select id="stage"></select></label>
+<label>Display<select id="view"><option value="rims">Rims and junctions</option><option value="solid">Sheet triangles</option><option value="overlay">Footprint difference</option></select></label>
+<label><span>Selected area</span><span><input type="checkbox" id="mark" checked> Highlight path and guide</span></label>
+<button id="reset" type="button">Reset angle</button></div>
+<div class="stage"><section class="panel"><h3 id="left-label"></h3><canvas id="original" aria-label="Reference hip sheet in 3D"></canvas></section><section class="panel"><h3 id="right-label"></h3><canvas id="candidate" aria-label="Relaxed hip sheet in 3D"></canvas></section></div>
+<p id="quality" role="status"></p><p id="outcome"></p>
+<h2>Height of each marked bump</h2><p>Values are the maximum sampled 3D distance from the marked path to the same smooth guide through its shoulders, as a percentage of the hip diagonal. On the top flap the measurement follows the path on the retained sheet. Select a location to see the guide and remaining geometry.</p>
+<div class="scroll"><table><thead><tr><th>Relaxation result</th><th>Right step</th><th>Bottom notch</th><th>Left spike</th><th>Top flap</th><th>Faces</th><th>Crossings</th></tr></thead><tbody id="scores"></tbody></table></div>
+<details><summary>How relaxation and flap removal were tested</summary><p>Four marked paths and their shoulders were selected on the archived hip sheet. Half and full strength request 50% and 100% of the correction toward the guide. The solver moves shared controls and nearby incident faces together. The pinned comparison keeps junction attachments fixed. The 1.5% and 3% limits measure total displacement from the post-island sheet. Each solution is checked for face compression, folds and triangle crossings.</p><p>The top patch contained nine faces. Thirteen elementary collapses removed it while fixing its attachment to the surviving sheet. The flap-only comparison shows what removing that patch changes. The opening check measures how much of the starting sheet’s largest opening stays clear in its broad projection.</p></details>
+<p><a href="../benchmarks/phase3-1/seam-relax.json">Measurements and collapse record</a> · <a href="../benchmarks/phase3-1/seam-relax.zip">Medial meshes, control weights and source mappings</a></p>
+<script>const data=/*DATA*/;
+/*VIEWER*/</script></body></html>

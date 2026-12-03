@@ -1,5 +1,7 @@
 # Structural Lab research handoff
 
+The four marked hip bumps now have a mixed rim–junction relaxation comparison. With the separate 3% travel limit, the right step fell from 2.65% to 0.49% of the hip diagonal and the top carrier path from 2.19% to 0.20%. Removing the nine-face top flap left 464 faces. The left zigzag still measures 1.87%. [Inspect the trials](seam-relax.html) · [Methods and results](../experiments/sheet_simplification/DETAIL-CLEANUP.md#stronger-relaxation-at-the-four-marked-hip-bumps)
+
 The detail study opens with unrestricted footprint change, 8% island diameter and 1.5% curve deviation. The current treatment fits a whole inward notch or outward bulge between its shoulders. A fresh scan detected four excursions on the scapula (previously 11) and five on the hip (previously 10). The meshes have 468 and 473 faces. Select any measured stretch to inspect its profile and compare it with the earlier rounding experiment. [Interactive experiment](detail-cleanup.html) · [Methods, measurements and replay](../experiments/sheet_simplification/DETAIL-CLEANUP.md)
 
 The earlier footprint-limited preset produced 524 scapula faces and 531 hip faces with one connected rim-and-junction network each. Their whole networks use 201 and 176 control points. That preset limits footprint change to 2% in three views of the 5% input.

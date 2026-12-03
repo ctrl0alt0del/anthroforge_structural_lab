@@ -1,5 +1,7 @@
 # Phase 3 · Simplification with candidate boundaries
 
+On four manually marked hip contours the current test moves shared rim and junction attachments. At full relaxation with a separate 3% movement limit, three marked paths came within 0.5% of their local guide. The left spike remained at 1.87%. [Matched views of the four sites](seam-relax.html) · [Eight-run comparison](../benchmarks/phase3-1/seam-relax.json)
+
 The 5% sheet detail study tests removal of small rim and junction islands, then fits the surviving curves. At 1.5% curve deviation with unrestricted footprint, straightening whole inward notches and outward bulges reduced mean excursion height from 1.15% to 0.65% of the diagonal on the scapula and from 1.77% to 0.91% on the hip. The atlas compares the same stretches after the earlier tip-rounding treatment. [Inspect the curves](detail-cleanup.html) · [Measurements and reproduction](../experiments/sheet_simplification/DETAIL-CLEANUP.md)
 
 The rim and junction experiment reconstructs low-poly patches from the native curves on the original MATTopo sheet. At the 2% cleanup setting, the scapula used 853 faces and the hip used 1,064. Both lost about 10% of their projected area in one edge-on view. [Inspect the shapes](rim-network.html) · [See the measured tradeoffs](../experiments/sheet_simplification/RIM-NETWORK.md)

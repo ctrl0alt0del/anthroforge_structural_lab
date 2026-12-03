@@ -20,8 +20,10 @@ ASSETS[SHEET_REPORT] = ROOT/"docs/phase3-1.html"
 ASSETS["/studies/sheet-enclosure.html"] = ROOT/"docs/sheet-enclosure.html"
 ASSETS["/studies/rim-network.html"] = ROOT/"docs/rim-network.html"
 ASSETS["/studies/detail-cleanup.html"] = ROOT/"docs/detail-cleanup.html"
+ASSETS["/studies/seam-relax.html"] = ROOT/"docs/seam-relax.html"
 for filename in ("manifest.json","matrix.csv","geometry.zip","enclosure.json","enclosure.zip","rim-network.zip","rim-network.json",
-                 "detail-cleanup.zip","detail-cleanup.json","turn-fit.zip","turn-fit.json","bump-fit.zip","bump-fit.json"):
+                 "detail-cleanup.zip","detail-cleanup.json","turn-fit.zip","turn-fit.json","bump-fit.zip","bump-fit.json",
+                 "seam-relax.zip","seam-relax.json"):
     ASSETS["/benchmarks/phase3-1/"+filename] = ROOT/"benchmarks/phase3-1"/filename
 TRIAL = ROOT/"runs/phase1-web-site/dist/guided-input"
 ASSETS.update({"/guided-input/"+n:TRIAL/n for n in ("index.json","index.html","trial.js",

@@ -3,6 +3,7 @@
 @media(max-width:600px){.panel h3{min-height:3.8em}}</style></head><body>
 <p><a href="rim-network.html">← Rim and junction reconstruction</a></p>
 <h1>Small islands and zigzag curves</h1>
+<p><a href="seam-relax.html">Compare stronger relaxation on the four marked hip bumps →</a></p>
 <p>Compare edits to the archived 5% MATTopo reconstruction. Orange traces are open rims. Teal traces are junctions where at least three faces meet.</p>
 <div class="controls">
 <label>Specimen<select id="bone"><option value="scapula">Right scapula</option><option value="pelvis">Right hip bone</option></select></label>
@@ -110,10 +111,16 @@ function controlDots(ctx,p,ids){
   ctx.beginPath();ctx.arc(p[id*3],p[id*3+1],2.2,0,2*Math.PI);ctx.fill();
  }
 }
+function guideLine(ctx,p,edges){
+ ctx.beginPath();ctx.strokeStyle="#42483f";ctx.lineWidth=1.15;
+ ctx.moveTo(p[3*edges[0]],p[3*edges[0]+1]);
+ for(let i=1;i<edges.length;i+=2)ctx.lineTo(p[3*edges[i]],p[3*edges[i]+1]);
+ ctx.stroke();
+}
 function markedStretch(ctx,p,model){
  ctx.save();
  ctx.globalAlpha=.85;ctx.setLineDash([5,4]);
- lines(ctx,p,model.guide,"#42483f");
+ guideLine(ctx,p,model.guide);
  ctx.setLineDash([]);ctx.strokeStyle="#792e83";ctx.lineWidth=3;
  ctx.beginPath();
  for(let i=0;i<model.highlight.length;i+=2){
