@@ -1,0 +1,10 @@
+specimen,region,surface,extraction_sha256,policy,passed,complete_paths,station_faults,stations,missing,outside,outside_guide,wrong_region_stations,coverage,baseline_crossings,edited_crossings,edges,path_errors,unique_axes,center_distance,center_error,axis_gaps,reason
+rib,0,source,3e8c3a0bc4955e4c28af966ab297123e2f2571fd12f7740a2fcff39044620c85,branches,False,3,0,38,0,0,0,0,1.0,848,636,196,,,,,,
+rib,0,source,3e8c3a0bc4955e4c28af966ab297123e2f2571fd12f7740a2fcff39044620c85,diameter,True,1,0,34,0,0,0,0,0.9965497490815651,0,0,193,,,,,,
+femur,0,source,af2d257113f980c61f35e98bbfbdc797f30079b9e0930d3ec72d4378edb46fa4,branches,False,3,0,34,0,0,0,0,0.9982910963268484,592,576,139,,,,,,
+femur,0,source,af2d257113f980c61f35e98bbfbdc797f30079b9e0930d3ec72d4378edb46fa4,diameter,False,1,0,29,0,0,0,0,0.91250908193906,94,90,130,,,,,,
+femur,1,source,,compact,True,,,,,,,,,,0,,,True,-0.0400223176808869,1.788165883588841e-15,"[0.10582201206515533, 0.12467890380603033]",
+pelvis,1,restored-0%,,branches,False,,,,,,,,,,,,,,,,,no free 1D guide
+pelvis,1,restored-0%,,diameter,False,,,,,,,,,,,,,,,,,no free 1D guide
+pelvis,1,restored-5%,,branches,False,,,,,,,,,,,,,,,,,no free 1D guide
+pelvis,1,restored-5%,,diameter,False,,,,,,,,,,,,,,,,,no free 1D guide

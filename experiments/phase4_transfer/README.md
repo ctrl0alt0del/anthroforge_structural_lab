@@ -1,5 +1,30 @@
 # Transfer the final Phase 3 structures to Phase 4
 
+## Retest the current editor sheets at 5%
+
+The [current retest](../../docs/phase4-transfer.html#sheet-retest) compares the editor's uncut, patch-guided 5% MATTopo sheets against the 0% extractions. Each bone uses an identical 216-sample grid and the editor's continuous medial reconstruction at both settings. Frozen Phase 2 source labels transfer to the skin through the editor. The wall screen uses the same three-corner pairing, facing-area denominator and triangle-intersection checker as the earlier transfer. Both reduced reconstructions failed the necessary physical gates before the full UV or solid edit screen. The runner also replays the original skins, checks any 1D region on each restored input, and reruns the original CGAL graph and compact controls.
+
+The supplemental native-sheet experiment splits the 5% medial triangles with the existing disk partitioner, orients each chart consistently, and evaluates all three UV maps in original and rotated poses. Every triangle occurs once. The local screen counts folds, collapses and planar intersections, and requires aligned UV error below 0.001. For passing uniform charts the original Phase 4 bend displaces the chart interior with its rim pinned. The test applies each displacement and its reverse separately to the full indexed medial mesh and counts crossings. A two-sided pass requires peak movement above the existing 1e-9 threshold and zero crossing pairs in both directions. This measures bending of the sheet alone. The test does not construct an edited volume or assign thickness at the junctions.
+
+Run from the repository root in the lab environment with the Release intersection checker. The publisher checks both runs row for row, verifies the source wall controls and routed curve/compact controls against the previous archive, and checks equal grids for 0% and 5%. Figures come from the measured candidate masks and the actual medial triangles. The three [experiment matrices](../../benchmarks/phase4-sheet-5pct) include the original/reduced medial hashes, restored geometry and label-array hashes, all guide and compact controls, and per-chart UV and bend results.
+
+~~~powershell
+$env:OPENBLAS_NUM_THREADS='1'
+$env:OMP_NUM_THREADS='1'
+$env:VTK_SMP_MAX_THREADS='2'
+python tools/inventory.py verify --require-all
+foreach ($run in 'runs/phase4-sheet-5pct/first','runs/phase4-sheet-5pct/replay') {
+    foreach ($bone in 'pelvis','scapula','rib','femur') {
+        python experiments/phase4_transfer/sheet_retest.py $run $bone
+    }
+}
+python experiments/phase4_transfer/publish_retest.py runs/phase4-sheet-5pct/first runs/phase4-sheet-5pct/replay benchmarks/phase4-sheet-5pct
+python -c "import sys; from pathlib import Path; sys.path.insert(0,'experiments/phase4_transfer'); from publish import web; web(Path('benchmarks/phase4-transfer'),Path('docs/phase4-transfer.html'))"
+python tools/inventory.py verify --require-all
+~~~
+
+## Earlier seven-method transfer
+
 This comparison keeps the [Phase 4 protocol and thresholds](../phase4/README.md) fixed and runs the complete [Phase 3 matrix](../../benchmarks/structural-simplification/sweep.csv). There are 28 settings per bone in each of two arms. The controls are the original graph with the final dimensions, the original source skin with the final dimensions, and the original medial solid reconstructed on the same grid as the simplified solids. The initial Phase 4 archive still documents its historical face classifications.
 
 ## Inputs and measurements

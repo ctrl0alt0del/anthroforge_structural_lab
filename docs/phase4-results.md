@@ -1,5 +1,11 @@
 # Phase 4 · Intrinsic coordinates and local edits
 
+## Current editor sheet at 5% tolerance
+
+The uncut, patch-guided hip went from 4,871 to 143 medial faces and the scapula from 4,831 to 194. Both simplified sheets had zero crossing pairs. Against the same editor reconstruction at 0%, opposite-wall coverage rose from 70.12% to 77.21% on the hip and from 80.26% to 85.08% on the scapula. The reconstructed middle still crossed itself 4,422 and 3,929 times, respectively. Both fail the unchanged Phase 4 physical screen. [Illustrated comparison](phase4-transfer.html#sheet-retest) · [Full matrix](../benchmarks/phase4-sheet-5pct/walls.csv)
+
+Working directly on those native triangles, uniform UV passed on all 31 hip and 34 scapula charts. With chart rims pinned, only 15 hip and 22 scapula charts could move. An isolated bend in both directions kept the full medial mesh crossing-free on 14 and 21 of those charts. The local check leaves joined or thickened solid edits unvalidated. The CGAL rib longest path and compact femoral head repeated their passes, and the femoral shaft still intersected itself. [Per-chart checks](../benchmarks/phase4-sheet-5pct/uv.csv) · [Curve and compact controls](../benchmarks/phase4-sheet-5pct/controls.csv) · [Retest protocol](../experiments/phase4_transfer/README.md#retest-the-current-editor-sheets-at-5)
+
 ## Does the final Phase 3 improve Phase 4?
 
 **Yes on the rib. The femur, hip bone and scapula still fail as whole editable bones.** The paired experiment used all 224 Phase 3 outputs, the final region masks, and the existing Phase 4 criteria. The rib change removes the branch overlap that the ordinary loft builder previously encountered. Final Phase 2 classification separately adds a passing compact region on the femur. [Interactive four-bone comparison](phase4-transfer.html) · [Live comparison](http://127.0.0.1:63371/phase4-transfer.html) · [Protocol](../experiments/phase4_transfer/README.md)

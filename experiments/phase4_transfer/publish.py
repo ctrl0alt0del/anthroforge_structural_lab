@@ -11,6 +11,7 @@ from zipfile import ZipFile
 import numpy as np
 
 from archive import BASE, ROOT, npz, settings, write_rows
+from retest_report import section
 
 BONES = ("rib","femur","pelvis","scapula")
 HERE = Path(__file__).resolve().parent
@@ -99,7 +100,7 @@ def web(out, page):
     data = json.dumps(study,separators=(",",":"))
     figure = base64.b64encode((out/"lofts.png").read_bytes()).decode()
     template = (HERE/"report.html").read_text(encoding="utf8")
-    page.write_bytes(template.replace("/*STUDY*/",data).replace("/*FIGURE*/",figure).encode())
+    page.write_bytes(template.replace("/*STUDY*/",data).replace("/*FIGURE*/",figure).replace("<!--SHEET_RETEST-->",section()).encode())
 
 
 if __name__=="__main__":

@@ -19,6 +19,10 @@ def physical(surface, ids, rid):
     selected = np.flatnonzero(ids == rid)
     candidates = facing_faces(surface,selected)
     kept,skin,shifts = corner_pairs(surface,ids,candidates)
+    return physical_result(surface,candidates,kept,skin,shifts)
+
+
+def physical_result(surface, candidates, kept, skin, shifts):
     verts,faces = np.unique(surface.faces[kept],return_inverse=True)
     coverage = surface.area_faces[kept].sum()/surface.area_faces[candidates].sum()
     crossing = crossed((skin+shifts)[verts],faces.reshape(-1,3)) if len(verts) else None

@@ -1,0 +1,11 @@
+{
+  "phase2_sha256": "c9e18feefcf1eca5b064dfaa261ba31da2a23c2a10514559c965a30ebd8a877a",
+  "independent_replay": "All rows of all three matrices identical",
+  "sha256": {
+    "walls.csv": "a7608432610e61c6c78778fe5417856e7b12b12b54de94072e42806c4929ad21",
+    "controls.csv": "797de9925b55d7b9e134fa0c627cc786cac04379ff04acfa4d72cd0f86caac61",
+    "uv.csv": "b64df489705ba891cdad1c8c1f4de8b864f5cd1fbcce36c0e3d0feeb775961ca",
+    "pelvis.png": "34a74e8ffb3f84b5134deb9feeff83fca747c6c1ba738abddee32618e0831be2",
+    "scapula.png": "bc7f604ebe4801ad0dc04b1c955e5feddcebcfa391c627361d25015cdd8db5cf"
+  }
+}

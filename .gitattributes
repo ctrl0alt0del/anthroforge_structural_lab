@@ -27,3 +27,5 @@ benchmarks/structural-simplification/*.json text eol=lf
 experiments/phase4_transfer/*.py text eol=lf
 benchmarks/phase4-transfer/*.csv text eol=lf
 benchmarks/phase4-transfer/*.json text eol=lf
+benchmarks/phase4-sheet-5pct/*.csv text eol=lf
+benchmarks/phase4-sheet-5pct/*.json text eol=lf

@@ -1,5 +1,7 @@
 # Structural Lab research handoff
 
+The current 5% sheet retest reproduced on both runs. Scapula cleared the opposite-wall area gate (85.08%), hip reached 77.21%, and both recovered middle surfaces crossed. Direct uniform UV passed on every simplified medial chart. The isolated native bend moved without intersections in both directions on 14 of 15 movable hip charts and 21 of 22 scapula charts. Coupled or thickened solid edits remain open. [Illustrated retest](phase4-transfer.html#sheet-retest) · [Phase 4 results](phase4-results.md#current-editor-sheet-at-5-tolerance)
+
 Phase 3 now has one feature and sheet panel with fixed dimensional and patch guidance. At 5% the guided hip has 143 faces and the scapula has 194. Applying the saved acromion cut produces a 174-face sheet. The restored surface, export and Phase 4 sheet input use the same resolution and applied edit. [Editor workflow](../experiments/editor/README.md)
 
 The four marked hip bumps now have a mixed rim–junction relaxation comparison. With the separate 3% travel limit, the right step fell from 2.65% to 0.49% of the hip diagonal and the top carrier path from 2.19% to 0.20%. Removing the nine-face top flap left 464 faces. The left zigzag still measures 1.87%. [Inspect the trials](seam-relax.html) · [Methods and results](../experiments/sheet_simplification/DETAIL-CLEANUP.md#stronger-relaxation-at-the-four-marked-hip-bumps)
