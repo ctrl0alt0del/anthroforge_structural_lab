@@ -1,5 +1,7 @@
 # Phase 3.1 · Rebuilding a sheet from its rims and junctions
 
+The [5% follow-up](DETAIL-CLEANUP.md) compares physical island removal, curve fitting and their combined effect, with direct coverage measurements against this study’s 5% meshes.
+
 This experiment tests whether the detected curve network can serve as a simpler scaffold for the original MATTopo sheet. The scapula and hip use identical settings. The original and the previous 2% enclosing collapse remain available in the viewer. [Interactive results](../../docs/rim-network.html) · [Measurements](../../benchmarks/phase3-1/rim-network.json) · [Curves, patch assignments and meshes](../../benchmarks/phase3-1/rim-network.zip)
 
 ## What the scattered marks represent

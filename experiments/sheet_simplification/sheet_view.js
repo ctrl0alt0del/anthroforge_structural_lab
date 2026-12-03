@@ -72,6 +72,12 @@ function lines(ctx,p,edges,color){
  }
  ctx.stroke();
 }
+function controlDots(ctx,p,ids){
+ ctx.fillStyle="#263830";
+ for(const id of ids){
+  ctx.beginPath();ctx.arc(p[id*3],p[id*3+1],2.2,0,2*Math.PI);ctx.fill();
+ }
+}
 function compare(ctx,a,b){
  const ca=document.createElement("canvas");ca.width=ctx.canvas.width;ca.height=ctx.canvas.height;
  const tmp=ca.getContext("2d");
@@ -87,6 +93,7 @@ function panel(canvas,model,orig,other,right){
  if(mode==="rims"){lines(ctx,b,model.rim,colors.rim);lines(ctx,b,model.j,colors.junction);}
  else if(right&&mode==="overlay")compare(ctx,a,b);
  else triangles(ctx,model,b,pose.k);
+ if(mode==="rims"&&model.controls)controlDots(ctx,b,model.controls);
 }
 function draw(){
  frame=0;if(!base)return;

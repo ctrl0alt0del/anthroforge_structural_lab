@@ -1,5 +1,7 @@
 # Structural Lab research handoff
 
+Starting from the 5% sheets, physical island removal and curve fitting produced 524 scapula faces and 531 hip faces with one connected rim-and-junction network each. Their whole networks use 201 and 176 control points. The displayed preset limits footprint change to 2% in three views of the 5% input. [Interactive experiment](detail-cleanup.html) · [Methods, negative results and replay](../experiments/sheet_simplification/DETAIL-CLEANUP.md)
+
 The Phase 3.1 curve experiment rebuilt the scapula with 853 faces and the hip with 1,064 at the 2% cleanup setting. Four and two small rim/junction groups remain. Both preserved source homology and had zero detected crossings, while the first edge-on view lost about 10% of the original footprint. The viewer can isolate individual original groups and compare the same paths before and after fairing. [Interactive comparison](rim-network.html) · [Method and replay](../experiments/sheet_simplification/RIM-NETWORK.md)
 
 Phase 3.1 also tested enclosing boundaries. At 2%, quadric 3D contraction removed 67.7% of scapula faces and 50.9% of hip faces with full broad-view coverage and zero detected crossings. The rim and junction arcs changed. Read the [edge-on views and full benchmark](sheet-enclosure.html) and [methods and replay](../experiments/sheet_simplification/ENCLOSURE.md).

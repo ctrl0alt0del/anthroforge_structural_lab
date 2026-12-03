@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Small islands and zigzag curves · Phase 3.1</title><style>/*STYLE*/</style></head><body>
+<p><a href="rim-network.html">← Rim and junction reconstruction</a></p>
+<h1>Small islands and zigzag curves</h1>
+<p>Compare edits to the archived 5% MATTopo reconstruction. Orange traces are open rims. Teal traces are junctions where at least three faces meet.</p>
+<div class="controls">
+<label>Specimen<select id="bone"><option value="scapula">Right scapula</option><option value="pelvis">Right hip bone</option></select></label>
+<label>Island diameter<select id="size"><option value="0">Off</option><option value="0.04">4% of diagonal</option><option value="0.08" selected>8% of diagonal</option><option value="0.12">12% of diagonal</option></select></label>
+<label>Curve deviation<select id="deviation"><option value="0">Off</option><option value="0.0075">0.75% of diagonal</option><option value="0.015" selected>1.5% of diagonal</option></select></label>
+<label>Footprint change<select id="policy"><option value="bounded">Limit to 2% in each view</option><option value="free">Allow larger changes</option></select></label>
+<label>Compare against<select id="ref"><option value="input">5% starting sheet</option><option value="islands">After island removal</option></select></label>
+<label>Display<select id="view"><option value="rims">Rims and junctions</option><option value="solid">Sheet triangles</option><option value="overlay">Footprint difference</option></select></label>
+<label>Inspect<select id="detail"><option value="">Whole sheet</option></select></label>
+<label>Orientation<select id="pose"><option value="0">Broad</option><option value="1">Edge-on A</option><option value="2">Edge-on B</option></select></label>
+<label><span>Editable points</span><span><input type="checkbox" id="dots"> Show controls</span></label><button id="reset">Reset angle</button></div>
+<div class="stage"><section class="panel"><h3 id="left-label"></h3><canvas id="original" aria-label="Reference in 3D"></canvas></section><section class="panel"><h3 id="right-label"></h3><canvas id="candidate" aria-label="Edited sheet in 3D"></canvas></section></div>
+<p class="legend caption" id="key"></p><p id="quality" role="status"></p><p id="outcome"></p>
+<h2>Measured settings</h2><div class="scroll"><table><thead><tr><th>Diameter</th><th>Deviation</th><th>Faces</th><th>Small islands</th><th>Curve controls</th><th>Sharp turns</th><th>3D error¹</th><th>Edge-on A missing¹</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="caption">¹ Relative to the 5% starting sheet. Island count uses a fixed 8% diameter at every setting. A sharp turn exceeds 45° on a 3D path at least 4% of the diagonal long. Switch the left panel to “After island removal” to compare the same paths before and after fitting.</p>
+<details><summary>What is measured and protected?</summary>
+<p>The diameter is the largest 3D distance between vertices of an attached sheet patch. A patch can be removed if it is a disk attached along a tree or at one point, and nearby connected faces support its sampled positions and radii within 3% of the diagonal. Removing several patches can expose a new rim. The island inspector shows which original marked edges survive.</p>
+<p>Each fitted chord shares its endpoints across incident sheets. Intermediate mesh vertices follow the chord with stored weights. Branch attachments, point contacts and sustained corners constrain the fit. The downloaded curves contain control IDs, mesh vertex IDs and weights. The face indices trace back to the 5% input.</p>
+<p>The footprint limit allows up to 1.2% lost or added area during general flap removal. A final pass dedicated to small islands and the subsequent curve fit share a 2% total limit, checked separately in three fixed views against the 5% input. Rotate to inspect other angles. Each setting also measures spatial and radius error against the original MATTopo sheet. The download includes all three measured projections.</p></details>
+<p><a href="../benchmarks/phase3-1/detail-cleanup.zip">Download editable curves, medial meshes and source mappings</a> · <a href="../benchmarks/phase3-1/detail-cleanup.json">Download measurements</a></p>
+<script>const data=/*DATA*/;
+/*VIEWER*/</script></body></html>

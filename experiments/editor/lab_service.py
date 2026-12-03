@@ -19,7 +19,9 @@ SHEET_REPORT = "/studies/phase3-1.html"
 ASSETS[SHEET_REPORT] = ROOT/"docs/phase3-1.html"
 ASSETS["/studies/sheet-enclosure.html"] = ROOT/"docs/sheet-enclosure.html"
 ASSETS["/studies/rim-network.html"] = ROOT/"docs/rim-network.html"
-for filename in ("manifest.json","matrix.csv","geometry.zip","enclosure.json","enclosure.zip","rim-network.zip","rim-network.json"):
+ASSETS["/studies/detail-cleanup.html"] = ROOT/"docs/detail-cleanup.html"
+for filename in ("manifest.json","matrix.csv","geometry.zip","enclosure.json","enclosure.zip","rim-network.zip","rim-network.json",
+                 "detail-cleanup.zip","detail-cleanup.json"):
     ASSETS["/benchmarks/phase3-1/"+filename] = ROOT/"benchmarks/phase3-1"/filename
 TRIAL = ROOT/"runs/phase1-web-site/dist/guided-input"
 ASSETS.update({"/guided-input/"+n:TRIAL/n for n in ("index.json","index.html","trial.js",
