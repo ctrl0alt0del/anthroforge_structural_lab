@@ -14,6 +14,7 @@ from rim_fair import strokes
 from rim_publish import check_artifact
 from sheet_report import display, encoded, render_page
 from turn_view_data import attach_turns
+from bump_publish import attach_bumps
 
 POLICIES = {"bounded": ("qualified", "qualified-repeat"), "free": ("primary", "repeat")}
 
@@ -102,8 +103,9 @@ def generate(work, staged):
     render_detail(viewer, staged / "detail-cleanup.html", STORE)
 
 
-def render_detail(viewer, target, corner_folder):
+def render_detail(viewer, target, corner_folder, bump_folder=STORE):
     attach_turns(viewer, corner_folder)
+    attach_bumps(viewer, bump_folder, corner_folder)
     payload = json.dumps(dict(bones=viewer), allow_nan=False, separators=(",", ":"))
     render_page("detail_report.html", "detail_view.js", payload, target)
 

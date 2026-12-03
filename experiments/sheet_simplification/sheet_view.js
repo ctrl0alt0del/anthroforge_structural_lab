@@ -78,6 +78,18 @@ function controlDots(ctx,p,ids){
   ctx.beginPath();ctx.arc(p[id*3],p[id*3+1],2.2,0,2*Math.PI);ctx.fill();
  }
 }
+function markedStretch(ctx,p,model){
+ ctx.save();
+ ctx.globalAlpha=.85;ctx.setLineDash([5,4]);
+ lines(ctx,p,model.guide,"#42483f");
+ ctx.setLineDash([]);ctx.strokeStyle="#792e83";ctx.lineWidth=3;
+ ctx.beginPath();
+ for(let i=0;i<model.highlight.length;i+=2){
+  const a=3*model.highlight[i],b=3*model.highlight[i+1];
+  ctx.moveTo(p[a],p[a+1]);ctx.lineTo(p[b],p[b+1]);
+ }
+ ctx.stroke();ctx.restore();
+}
 function compare(ctx,a,b){
  const ca=document.createElement("canvas");ca.width=ctx.canvas.width;ca.height=ctx.canvas.height;
  const tmp=ca.getContext("2d");
@@ -94,6 +106,7 @@ function panel(canvas,model,orig,other,right){
  else if(right&&mode==="overlay")compare(ctx,a,b);
  else triangles(ctx,model,b,pose.k);
  if(mode==="rims"&&model.controls)controlDots(ctx,b,model.controls);
+ if(mode==="rims"&&model.highlight)markedStretch(ctx,b,model);
 }
 function draw(){
  frame=0;if(!base)return;

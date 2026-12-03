@@ -4,6 +4,23 @@ This study starts from the archived 5% rim-network sheets and tests two independ
 
 ![5% input beside the footprint-limited result, first for the scapula and then for the hip](../../benchmarks/phase3-1/detail-cleanup.png)
 
+## Inward notches and outward bulges
+
+The default treatment follows a stretch of rim through a departure from its local direction and back again. Its **height** is the greatest 3D distance from the stretch to the segment between its shoulders. The same original shoulders define the measurement for the fitted sheet, the earlier rounded sheet and the bump treatment. [Inspect a hip notch](../../docs/detail-cleanup.html?specimen=pelvis&corner=bumps&detail=b8&pose=profile) · [Inspect a scapular bulge](../../docs/detail-cleanup.html?specimen=scapula&corner=bumps&detail=b8&pose=profile)
+
+| Bone | Measured stretches | Mean height as fitted | After tip rounding | After bump reduction | Original stretches below 0.25% | Freshly detected stretches | Faces |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Scapula | 11 | 1.15% | 1.01% | 0.65% | 6 of 11 | 4 | 468 |
+| Hip | 10 | 1.77% | 1.26% | 0.91% | 3 of 10 | 5 | 473 |
+
+![The same inward notch on the hip and outward bulge on the scapula, before and after fitting the entire stretch.](../../benchmarks/phase3-1/bump-fit.png)
+
+Lengths use the bone diagonal. The detector considers shoulder spacings of 0.5–13%, follows less than 18% of arc, requires at least 4% excess length over the chord and at least 0.25% excursion height. The flanks on either side must support the direction between the shoulders. Competing stretches with overlapping interiors are ranked by excess length. Scanning the edited sheet afresh can produce different shoulder pairs. The matched-height and fresh-detection columns answer different questions.
+
+The algorithm pulls intermediate editable controls toward the chord in 3D. It compares two ways to place them along that chord, using original arc fractions or monotone projected positions. The same rule handles both signs of a zigzag. Existing control weights carry every affected mesh vertex. Partial moves must stay within the cumulative 1.5% position allowance, preserve face orientation, retain at least 10% of each triangle’s previous oriented area and pass the crossing check. The treatment keeps its two shoulders fixed and skips a span whose interior contains a branch attachment or point contact. The underlying idea of generalizing a small bend by its baseline also appears in Wang–Müller cartographic simplification. The lab uses its own flanking-direction test and checks on shared 3D sheets. [Esri’s explanation of the Wang–Müller method](https://pro.arcgis.com/en/pro-app/3.6/tool-reference/cartography/how-simplify-line-works.htm)
+
+Of the 21 measured stretches, 14 projected outward relative to the adjoining sheet, two inward, and five had an ambiguous side. All qualifying stretches were open rims on these specimens. The tests included junction paths, but these data establish no junction improvement. The 3.44% scapular bulge still measures 3.16%. A hip bulge at a shared attachment measures 2.38% in the fitted and targeted sheets and 1.78% in the rounded comparison. Each candidate retained its editable control count, medial radii and mesh connectivity. Both had zero detected triangle crossings. Missing original projected area in edge-on view A changed from 20.72% to 21.24% on the scapula and from 15.04% to 15.34% on the hip. Independent runs reproduced both meshes, their editing weights and all measurements. [Every measured stretch](../../benchmarks/phase3-1/bump-fit.json) · [Medial meshes and control weights](../../benchmarks/phase3-1/bump-fit.zip)
+
 ## Rounding the sharp turns that survive the fit
 
 The atlas now opens at 8% island diameter, 1.5% curve deviation and **Allow larger changes**. On those sheets, open rims accounted for 47 of the 52 sharp turns on the scapula and 38 of 43 on the hip. We compared moving existing curve controls, rounding individual corners with a quadratic Bézier segment, and doing both. All treatments act on the sheet geometry. [Inspect a reduced scapular bend](../../docs/detail-cleanup.html?specimen=scapula&corner=rounded&detail=improved) · [Inspect a remaining hip bend](../../docs/detail-cleanup.html?specimen=pelvis&corner=rounded&detail=remaining)
@@ -87,4 +104,15 @@ foreach ($run in @('verified','replay-verified')) {
     }
 }
 & $py "$src/turn_publish.py" $w
+```
+
+For the inward and outward bump experiment, run the following using the same environment. The published corner and island archives supply its comparison sheets.
+
+```powershell
+foreach ($run in @('verified','replay-verified')) {
+    foreach ($bone in @('scapula','pelvis')) {
+        & $py "$src/bump_run.py" "$w/bumps/$run" $bone
+    }
+}
+& $py "$src/bump_publish.py" "$w/bumps"
 ```
