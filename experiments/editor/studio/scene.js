@@ -5,6 +5,7 @@ const world=new T.Scene(),content=new T.Group(),cam=new T.OrthographicCamera(-1,
 const ray=new T.Raycaster(),target=new T.Vector3();let renderer,orbit,sourceMesh,press,extent=1;
 let surfaceCache=null;
 let picked=null;
+let handlesMesh=null,selectHandle=null;
 export const colors=["#a688cc","#e4a451","#51a89b"],palette=["#75a89e","#c9a561","#7facc0","#b58baf","#adc681","#e0aa8e","#739694","#debf65","#9c94c6","#b2b892","#629bb1","#cc8a73"];
 export function init(click){
  const canvas=$("canvas");renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));
@@ -22,8 +23,10 @@ function resize(){
  cam.updateProjectionMatrix();draw();
 }
 function hit(e,click){
- if(!sourceMesh||!S.data)return;const box=$("canvas").getBoundingClientRect();
+ if(!S.data)return;const box=$("canvas").getBoundingClientRect();
  ray.setFromCamera(new T.Vector2(2*(e.clientX-box.left)/box.width-1,1-2*(e.clientY-box.top)/box.height),cam);
+ if(handlesMesh){ray.params.Points.threshold=extent*.022/cam.zoom;const item=ray.intersectObject(handlesMesh)[0];if(item){selectHandle(item.index);return;}}
+ if(!sourceMesh)return;
  const item=ray.intersectObject(sourceMesh)[0];if(!item)return;
  const ids=[item.face.a,item.face.b,item.face.c],pos=sourceMesh.geometry.attributes.position;
  const idx=ids.sort((a,b)=>target.fromBufferAttribute(pos,a).distanceToSquared(item.point)-target.fromBufferAttribute(pos,b).distanceToSquared(item.point))[0];
@@ -39,7 +42,7 @@ export function fit(){
  orbit.target.copy(centre);orbit.minZoom=.25;orbit.maxZoom=18;orbit.update();resize();
 }
 export function clear(){
- sourceMesh=null;picked=null;
+ sourceMesh=null;picked=null;handlesMesh=null;selectHandle=null;
  for(const o of [...content.children]){content.remove(o);if(o.geometry!==surfaceCache?.g)o.geometry.dispose();o.material.dispose();}
 }
 export function mark(id){
@@ -50,6 +53,13 @@ export function mark(id){
  picked.renderOrder=5;content.add(picked);draw();
 }
 export function draw(){if(renderer)renderer.render(world,cam);}
+export function fitHandles(points,index,select){
+ const data=new Float32Array(points.flat()),g=geo(data,null);
+ handlesMesh=new T.Points(g,new T.PointsMaterial({color:"#f3b358",size:6,sizeAttenuation:false,depthTest:false}));
+ handlesMesh.renderOrder=4;content.add(handlesMesh);selectHandle=select;
+ const mark=new T.Points(geo(data.slice(index*3,index*3+3),null),new T.PointsMaterial({color:"#be361d",size:12,sizeAttenuation:false,depthTest:false}));
+ mark.renderOrder=5;content.add(mark);
+}
 export const cameraState=()=>({eye:cam.position.toArray(),target:orbit.target.toArray(),up:cam.up.toArray(),zoom:cam.zoom});
 export function restoreCamera(saved){
  if(!saved)return;

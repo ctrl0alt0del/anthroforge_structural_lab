@@ -1,0 +1,60 @@
+{
+  "replay": "Identical uncompressed parameters and measurements on all four specimens",
+  "packages": {
+    "scipy": "1.15.3",
+    "numpy": "2.2.6",
+    "vtk": "9.7.2",
+    "trimesh": "4.12.2",
+    "libigl": "2.6.3",
+    "matplotlib": "3.10.9"
+  },
+  "files": {
+    "matrix.csv": "f89ab67209abc6a06223699319e9cf8e55a1bf6e8866e2e9d222ef642b6041e5",
+    "rib.json.gz": "8010130aa86052ec3d536c5f7a6eaad3a8236fa30f338c26e32a244b3e3baadb",
+    "femur.json.gz": "c3a9a13b2f01ad54d74204e15833bcee95f1b3370ace8daec4579173815e397d",
+    "scapula.json.gz": "beda0d086e695ca0965f0fcde6f22fd716f575fccd0f2fe5924c6a6aceff4394",
+    "pelvis.json.gz": "5c85ca475bb43cc614a58b680982e21f7ca6238c3379b5ab1437e4f57c4754f8"
+  },
+  "bent_plate": {
+    "specimen": "bent_plate",
+    "guide": "fdbcd6f4a9b0991c9e106393738326372a21837fa21d787f30c79943819e87d5",
+    "skin": "4761b01551d1765dcb6a5fdf9154d37289753c21488b02645b9725d36d90e261",
+    "family": "Trimmed spline \u00b7 coarse",
+    "source_p95": 0.020150597930642736,
+    "fit_p95": 0.022582862979598856,
+    "max_error": 0.026988450371315177,
+    "interface_max": null,
+    "position_error": 0.026811004665229055,
+    "radius_error": 0.00013098964080913295,
+    "iou": 0.6539725224706756,
+    "chord_p95": 2.5,
+    "opening": {
+      "axis": 1,
+      "reference_pixels": 1,
+      "reference_opening_covered": 0.0
+    },
+    "opening_ok": true,
+    "baseline": {
+      "crossings": 0,
+      "watertight": true,
+      "winding": true,
+      "components": 1,
+      "euler": 2,
+      "medial_crossings": 0,
+      "collapsed_faces": 0
+    },
+    "edit": {
+      "crossings": 0,
+      "watertight": true,
+      "winding": true,
+      "components": 1,
+      "euler": 2,
+      "medial_crossings": 0,
+      "collapsed_faces": 0
+    },
+    "edit_handle": 6,
+    "expected_euler": 2,
+    "parameters": 48,
+    "passed": true
+  }
+}

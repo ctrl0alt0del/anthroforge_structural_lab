@@ -105,3 +105,9 @@ Applied steps persist per specimen and source signature in this browser. Export 
 ## Verified prototype outcomes
 
 The original scapula reached 1,189 of 2,378 medial vertices with zero detected final sheet crossings. On the worked femur, applying the supplied point at full estimated depth exported a mesh byte-for-byte equal to the guided pilot's archived output. A browser check exercised a manually drawn ridge stroke, both solid and sheet views, live depth feedback, apply, reload, undo and download. An unmarked 50% request on each of the ten available inputs produced a candidate that passed the endpoint checks.
+
+## Phase 5 primitive controls
+
+Open **5 · Primitive fitting**, choose a region and compare candidates. The published study uses the uncut 5% MATTopo sheets and the original CGAL guides. On a sheet bone choose **Current Phase 3 sheet and feature edit** to fit the selected resolution and applied feature. Changing to this input runs the comparison locally. The panel identifies the active input and reports a reason when a candidate fails.
+
+Click a gold handle or select it from the list. Change displacement or local size and release the slider to rebuild the solid and recheck the geometry. Sheet handles support normal and two in-plane directions. Switch between the medial control sheet and restored solid or overlay the original source. Undo reverts the last handle edit during the session. Save and open workspace retain candidate controls. Export primitive saves evaluated parameters, source identity and checks. [Open Phase 5](http://127.0.0.1:63372/?phase=fit&specimen=rib) · [Measured comparison](../../docs/phase5-results.html)

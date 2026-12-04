@@ -1,12 +1,13 @@
 import {$,S,names,phases,saveBlob,note} from "./state.js";
 import {cameraState,restoreCamera} from "./scene.js";
 import {coordinateState,restoreCoordinates} from "./phase4.js";
+import {fitState,validateFitState} from "./fits.js";
 const fields=["field","route","method","arm","setting","pick-mode","reach","scale","coord-input","coord-region","policy","solver"];
 export function savedWorkspace(){
  return {format:"anthroforge-structural-lab",version:2,specimen:S.bone,source:S.data.info.surface_sha256,
   phase:S.phase,mode:S.mode,sheetTolerance:Number($("sheet-tolerance").value)/100,controls:Object.fromEntries(fields.map(id=>[id,$(id).value])),
   boundaries:$("boundaries").checked,skin:$("skin").checked,point:S.point,face:S.face,
-  applied:S.applied,tool:S.toolEdit,camera:cameraState(),coordinates:coordinateState()};
+  applied:S.applied,tool:S.toolEdit,camera:cameraState(),coordinates:coordinateState(),primitive:fitState()};
 }
 function readProject(file){
  return file.text().then(text=>{
@@ -34,6 +35,7 @@ function validateSource(p,data){
 }
 export function validateSelection(p,data){
  validateSource(p,data);
+ validateFitState(p.primitive,data);
  const c=p.controls;
  if(!data.settings.some(r=>r.arm===c.arm&&r.method===c.method&&r.setting===c.setting))throw Error("Unknown saved simplification.");
  if(!data.regions.some(r=>String(r.id)===c["coord-region"]))throw Error("Unknown saved dimensional region.");

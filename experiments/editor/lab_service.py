@@ -9,15 +9,17 @@ from lab_feature import changed, criteria, describe, patch_obj
 from lab_tools import bindings, tool_recipe
 from lab_validation import check_displayed
 from lab_sheet import check_resolution, sheet_view, export_sheet
+from lab_primitives import catalogue as fits, preview as fit_preview, exported as fit_export
 
 HERE = Path(__file__).resolve().parent
-FILES = ("index.html","studio.css","studio.js","scene.js","layers.js","feature.js","phase4.js","studies.js","state.js","stations.js","project.js","sheet.js")
+FILES = ("index.html","studio.css","studio.js","scene.js","layers.js","feature.js","phase4.js","studies.js","state.js","stations.js","project.js","sheet.js","fits.js")
 ASSETS = {"/studio/"+f:HERE/"studio"/f for f in FILES}
 REPORTS = {"extraction":"phase1-report","classification":"phase3-results","simplification":"structural-simplification",
            "coordinates":"phase4-results","transfer":"phase4-transfer","unguided":"phase2-results","pilot":"guided-pilot"}
 ASSETS.update({"/studies/"+v+".html":ROOT/"docs"/(v+".html") for v in REPORTS.values()})
 SHEET_REPORT = "/studies/current-sheet.html"
 ASSETS[SHEET_REPORT] = ROOT/"docs/current-sheet.html"
+ASSETS["/studies/phase5-results.html"] = ROOT/"docs/phase5-results.html"
 ASSETS["/studies/phase3-1.html"] = ROOT/"docs/phase3-1.html"
 ASSETS["/studies/sheet-enclosure.html"] = ROOT/"docs/sheet-enclosure.html"
 ASSETS["/studies/rim-network.html"] = ROOT/"docs/rim-network.html"
@@ -102,7 +104,8 @@ def studio_api(route,data):
     handlers = {"source":lambda:dict(source(name),sheet_report=SHEET_REPORT),"bindings":lambda:bindings(name),"extract":lambda:medial(extraction(name,data["route"])),
                 "model":lambda:shape(data),"sheet":lambda:sheet_view(*sheet_args(data),solid=data.get("solid",False)),"pick":lambda:describe(feature_args(data)),
                 "preview":lambda:edit_geometry(data),"coordinates":lambda:local_coordinates(data),
-                "check":lambda:check_displayed(local_coordinates(data),data["controls"])}
+                "check":lambda:check_displayed(local_coordinates(data),data["controls"]),
+                "fits":lambda:fits(data),"fit-preview":lambda:fit_preview(data),"fit-export":lambda:fit_export(data)}
     action = route.removeprefix("/api/lab/")
     if action=="download":
         return download(data)

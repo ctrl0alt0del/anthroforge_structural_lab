@@ -29,3 +29,5 @@ benchmarks/phase4-transfer/*.csv text eol=lf
 benchmarks/phase4-transfer/*.json text eol=lf
 benchmarks/phase4-sheet-5pct/*.csv text eol=lf
 benchmarks/phase4-sheet-5pct/*.json text eol=lf
+benchmarks/phase5/*.csv text eol=lf
+benchmarks/phase5/*.json text eol=lf

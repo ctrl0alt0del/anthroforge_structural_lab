@@ -32,6 +32,7 @@
 <button data-phase="classify">2 <span>Classification</span></button>
 <button data-phase="simplify">3 <span>Simplification</span></button>
 <button data-phase="coordinates">4 <span>Coordinates</span></button>
+<button data-phase="fit">5 <span>Primitive fitting</span></button>
 </nav>
 <div class="layout">
 <section class="display" aria-label="Specimen viewport">
@@ -54,6 +55,24 @@
 <aside>
 <div class="panel-title">
 <h2 id="inspector">Classification</h2>
+</div>
+<div data-pane="fit" hidden>
+<label>Fitting input<select id="fit-input"><option value="benchmark">Published four-bone study</option><option value="active">Current Phase 3 sheet and feature edit</option></select></label>
+<p class="help" id="fit-origin"></p>
+<label>Region<select id="fit-region"></select></label>
+<label>Primitive candidate<select id="fit-candidate"></select></label>
+<p id="fit-verdict" class="box"></p>
+<p id="fit-seam" class="help" hidden></p>
+<div id="fit-edit" hidden>
+<label>Display<select id="fit-view"><option value="solid">Restored primitive</option><option value="sheet">Medial control sheet</option></select></label>
+<label class="toggle"><input type="checkbox" id="fit-overlay"> Overlay original bone</label>
+<label>Control point<select id="fit-handle"></select></label>
+<label id="fit-direction-row">Movement direction<select id="fit-direction"><option value="normal">Normal to sheet</option><option value="along">Along local sheet axis</option><option value="across">Across local sheet axis</option></select></label>
+<label>Move control <output id="fit-shift-value"></output><input type="range" id="fit-shift" min="-5" max="5" step="0.25" value="0"></label>
+<label><span id="fit-scale-label">Local size</span><output id="fit-scale-value"></output><input type="range" id="fit-scale" min="70" max="130" step="1" value="100"></label>
+<div class="actions"><button id="fit-undo">Undo edit</button><button id="fit-export">Export primitive</button></div>
+</div>
+<a href="/studies/phase5-results.html" target="_blank" rel="noopener">View the four-bone comparison ↗</a>
 </div>
 <div data-pane="extract">
 <label>Bone meta type<select id="route">

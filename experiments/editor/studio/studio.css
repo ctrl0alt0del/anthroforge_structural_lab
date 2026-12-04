@@ -153,6 +153,7 @@ nav {
   margin:0 0 13px;
   border-bottom:1px solid var(--line);
 }
+[data-pane="fit"] > a {display:inline-block;color:var(--teal);font-size:.9rem;margin-top:.4rem}
 
 nav button {
   background:transparent;

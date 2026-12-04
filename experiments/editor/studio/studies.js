@@ -1,5 +1,6 @@
 import {$,S,api,names,sheetReport} from "./state.js";
 const tools={
+ fit:["Phase 5 primitive fits and controls","/studies/phase5-results.html","specimen"],
  pick:["Point selection and guarded removal","/feature-editor","case"],radius:["Medial reduction, radius and ridge editing","/mesh-editor","case"],
  branch:["Terminal branch removal","/terminal-trial","case"],extract:["Extraction comparison","/studies/phase1-report.html","specimen"],
  loft:["CGAL cross-sections and guided loft","/studies/phase1-report.html","specimen"],classify:["Dimensional classification","/studies/phase3-results.html","specimen"],
@@ -43,6 +44,6 @@ function attached(){
 export function bindStudies(){
  $("study").replaceChildren(...Object.entries(tools).map(([k,[title]])=>new Option(title,k)));
  $("study-view").onload=()=>{try{attached();}catch{/* A separately opened reference can be cross-origin. */}};
- $("library").onclick=()=>{$("study").value=({extract:"extract",classify:"classify",simplify:"pick",coordinates:"transfer"})[S.phase];$("drawer").showModal();openTool();};
+ $("library").onclick=()=>{$("study").value=({extract:"extract",classify:"classify",simplify:"pick",coordinates:"transfer",fit:"fit"})[S.phase];$("drawer").showModal();openTool();};
  $("study").onchange=openTool;$("close").onclick=()=>$("drawer").close();$("use-tool").onclick=useTool;
 }

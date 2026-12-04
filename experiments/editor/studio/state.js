@@ -1,6 +1,6 @@
 export const $=id=>document.getElementById(id);
 export const names={scapula:"Right scapula",pelvis:"Right hip bone",rib:"Rib",femur:"Right femur"};
-export const phases={extract:"Structural extraction",classify:"Dimensional classification",simplify:"Structural simplification",coordinates:"Intrinsic coordinates"};
+export const phases={extract:"Structural extraction",classify:"Dimensional classification",simplify:"Structural simplification",coordinates:"Intrinsic coordinates",fit:"Primitive fitting"};
 export const kinds=["Compact","Curve","Sheet"];
 export const S={bone:"scapula",phase:"classify",mode:"feature",data:null,point:null,face:null,patch:null,preview:null,applied:null,coord:null,revision:0};
 export const sheetReport=()=>S.data?.sheet_report || "/studies/current-sheet.html";

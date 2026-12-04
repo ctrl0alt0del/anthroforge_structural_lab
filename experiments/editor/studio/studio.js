@@ -6,6 +6,7 @@ import {bindCoords,resetCoords,setupRegions,showCoords} from "./phase4.js";
 import {bindStudies,toolKey} from "./studies.js";
 import {bindProject,finishOpen,setControl,validateSelection} from "./project.js";
 import {bindSheet,currentSheet,sheetControls} from "./sheet.js";
+import {bindFits,enterFits,restoreFits} from "./fits.js";
 const url=new URL(location.href),cache=new Map();
 let boneVersion=0;
 function selection(box,value){
@@ -22,7 +23,7 @@ function chrome(){
  sheetControls();
  document.querySelectorAll("[data-pane]").forEach(p=>p.hidden=p.dataset.pane!==S.phase);
  document.querySelectorAll("[data-phase]").forEach(b=>{if(b.dataset.phase===S.phase)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current");});
- $("compare").hidden=true;$("view-title").textContent=phases[S.phase];$("inspector").textContent={extract:"Extraction route",classify:"Surface inspector",simplify:"Simplification",coordinates:"Coordinate editor"}[S.phase];
+ $("compare").hidden=true;$("view-title").textContent=phases[S.phase];$("inspector").textContent={extract:"Extraction route",classify:"Surface inspector",simplify:"Simplification",coordinates:"Coordinate editor",fit:"Primitive controls"}[S.phase];
  $("build").disabled=false;address();
 }
 async function render(){
@@ -31,7 +32,7 @@ async function render(){
  note("Loading selected model…");
  try{if(S.phase==="extract")await extraction(ticket);if(S.phase==="classify")classification();
   if(S.phase==="simplify")await (S.mode==="feature"?enterFeature():currentSheet(ticket));
-  if(S.phase==="coordinates")showCoords();if(ticket===S.revision)v.draw();
+  if(S.phase==="coordinates")showCoords();if(S.phase==="fit")await enterFits(ticket);if(ticket===S.revision)v.draw();
  }catch(e){if(ticket===S.revision)note(e.message,true);}
 }
 function phase(value){
@@ -71,7 +72,7 @@ async function openProject(p){
  setControl("sheet-tolerance",String(Number(p.sheetTolerance??.05)*100));
  for(const id of ["field","route","pick-mode","reach","scale","coord-input","coord-region","policy","solver"])setControl(id,c[id]);
  $("boundaries").checked=p.boundaries;$("skin").checked=p.skin;
- await render();await finishOpen(p);
+ restoreFits(p.primitive);await render();await finishOpen(p);
 }
 function bind(){
  document.addEventListener("lab-render",render);$("bone").onchange=()=>loadBone();
@@ -81,7 +82,7 @@ function bind(){
  for(const id of ["route","skin","field","boundaries"])$(id).onchange=signal;
  for(const id of ["method","arm","setting"])$(id).onchange=()=>{if(id!=="setting")settings(id==="arm"?$("setting").value:null);resetCoords();signal();};
  $("to-feature").onclick=toFeature;
- bindFeature();bindSheet();bindCoords();bindStudies();bindProject(openProject);
+ bindFeature();bindSheet();bindCoords();bindFits();bindStudies();bindProject(openProject);
 }
 function start(){
  $("coord-holder").append($("sweep-template").content.cloneNode(true));

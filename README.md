@@ -1,5 +1,7 @@
 # AnthroForge Structural Lab
 
+Phase 5 fits editable primitives to all four routed bones. The eight-station rib sweep and femoral-head ellipsoid pass the regional screen. The femoral shaft and both whole-sheet fits remain experimental. [Open primitive fitting](http://127.0.0.1:63372/?phase=fit&specimen=rib) · [Illustrated comparison](docs/phase5-results.html) · [Protocol and replay](experiments/phase5/README.md)
+
 The current MATTopo sheet simplifier produces low-poly sheets for the hip and scapula. The 5% Phase 4 retest measures wall pairing, direct UV coordinates and isolated bends on those sheets. [Interactive comparison](docs/current-sheet.html) · [Phase 4 retest at 5%](docs/phase4-transfer.html#sheet-retest) · [Algorithm and reproduction](experiments/sheet_simplification/CURRENT-SHEET.md)
 
 [Open the Structural Lab editor](http://127.0.0.1:63372/) to work through extraction, dimensional classification, feature editing and coordinate checks on one specimen. It serves its own 3D assets, all seven simplification experiments and the earlier interactive tools. [Editor controls and local startup](experiments/editor/README.md#unified-structural-lab-editor)

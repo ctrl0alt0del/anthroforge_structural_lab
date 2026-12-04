@@ -69,8 +69,8 @@ def publish_reports(hosted):
               "structural-simplification.html": "phase3.html", "phase4-results.html": "phase4.html",
               "phase4-transfer.html":"phase4-transfer.html","phase3-1.html":"phase3-1.html",
               "sheet-enclosure.html":"sheet-enclosure.html","rim-network.html":"rim-network.html","detail-cleanup.html":"detail-cleanup.html",
-              "seam-relax.html":"seam-relax.html","current-sheet.html":"current-sheet.html"}
-    stages = ("classify","simplify","simplify","coordinates","coordinates","simplify","simplify","simplify","simplify","simplify","simplify")
+              "seam-relax.html":"seam-relax.html","current-sheet.html":"current-sheet.html","phase5-results.html":"phase5.html"}
+    stages = ("classify","simplify","simplify","coordinates","coordinates","simplify","simplify","simplify","simplify","simplify","simplify","fit")
     for (source,target),phase in zip(routes.items(),stages,strict=True):
         page = (docs / source).read_text(encoding="utf8")
         for local, public in routes.items():
